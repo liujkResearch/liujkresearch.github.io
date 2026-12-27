@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>反复调优 Skill，为什么效果不见提升？ · AI Praxis</title>
+<meta name="description" content="把最近一次失败放在桌上。你能指出哪一条指令改变了最终交付吗？">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="practice">
+<a class="skip" href="read/skill.html#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a>
+<nav id="navigation" aria-label="主导航"><a href="index.html">首页</a><a href="editions/01.html">白皮书</a><a href="practice.html" aria-current="page">实践问题</a><a href="ideas.html">认识索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap reader">
+  <aside><a class="back" href="practice.html">← 实践问题</a>
+
+  <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 1-4 4a4 4 0 0 0 6 6l4-4m0-4 4-4a4 4 0 0 0-6-6L9 7"/></svg><span>复制链接</span></button></div></aside>
+  <article data-id="skill"><div class="article-head"><span class="meta">系统优化</span><h1>反复调优 Skill，为什么效果不见提升？</h1><p>把最近一次失败放在桌上。你能指出哪一条指令改变了最终交付吗？</p>
+
+  </div>
+
+  <div class="prose"><p>如果每次效果不理想，你都回到同一个文件里去改几句话，先做一次小实验。把这个文件恢复到上一个版本，拿一份你真正想交给别人使用的成果，试着找出它仍然不能用的原因。</p>
+
+<p>我想请你暂时保留两个解释。也许模型确实没理解要求。也许模型理解了要求，却在工作过程中失去了完成任务所需的条件。</p>
+
+<h3>一次容易被误判的改进</h3>
+
+<p>在一次租车需求预测试验里，三个独立的 Codex 会话分别使用普通环境、带完整说明的项目包和带精简说明的项目包。每个会话有 600 秒。任务要求交出能重跑的程序和这份程序生成的结果。</p>
+
+<p>带精简说明的会话修改了预测程序。研究结束后，用这份程序重跑，224 天的日均绝对误差从约 841.63 降到了 841.03 次。改善很小，方向是对的。可是交付目录里的结果还来自旧程序。</p>
+
+<blockquote>假如我只检查程序，能看到一次改进。假如我把目录交给下一个人，他会得到两份互相矛盾的答案。</blockquote>
+
+<p>这是一项项目级指令的对照研究，包含工具包和执行环境。它没有单独测量某个 Skill 的效果。它给我提供了一个可以在其他系统里调查的线索。</p>
+
+<a class="action " href="read/forecast.html">程序改好了，结果却留在昨天<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+
+<h3>把两件产物放在一起检查</h3>
+
+<p>下面是一个缩小的演示。程序用前两天租车量的平均值预测第三天，初始文件记录的是旧程序的结果。试着改进程序，再检查交付目录。三个数字都是演示数据。</p>
+
+<div class="experiment" id="lab">
+  <h3>预测文件和程序还一致吗？</h3>
+  <p>前两天分别租出 80、120 辆，第三天实际租出 105 辆。</p>
+  <div class="stats"><div>当前预测 <strong id="estimate">120</strong></div><div>文件中的预测 <strong id="saved">120</strong></div><div>程序误差 <strong id="error">15</strong></div></div>
+  <p id="model">旧程序使用前一天的租车量。</p>
+  <div class="controls"><button id="change">改用两天平均值</button><button id="verify">检查交付</button><button id="sync">重新导出</button></div>
+  <p id="result" role="status">先改动程序，看看文件会发生什么。</p></div>
+
+<p>真实试验之后，我把程序和结果的一致性检查做成了一个可独立运行的工具。把输入换成新的一批，故意留下旧输出，三个预约程序的副本都被它检出了。</p>
+
+<p>还可以往前走一步。假如程序本身算错了，文件也刚好保存了同一个错误，检查就会通过。于是我需要另外一项依据来判断业务结果。前面的工具解决了交接问题，也让我清楚地看到了下一处需要人的地方。</p>
+
+<a class="action " href="read/visibility.html">让一次失败可以被重放<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+
+<h3>先找出失败发生在哪一步</h3>
+
+<p>拿你自己的 Skill 做一次调查。冻结一份失败输入，尽量保留实际运行时的工具权限和时间预算。用同一个验收办法，各跑一遍原版和去掉 Skill 的版本。不要参与中途修正，先看最后留下了什么。</p>
+
+<p>如果两边都没拿到关键材料，先查工具能否把材料送进来。如果两边都得到了正确答案，交付时却丢了关键文件，就去查写入顺序。如果只有去掉 Skill 时才失败，继续细看指令中哪一句起了作用。</p>
+
+<p>这一轮比较只够提出猜想。接下来，换一份此前没有用来调优的输入，看看猜想是否还能解释结果。</p>
+
+<h3>带回 Codex 的第一轮调查</h3>
+
+<p>把下面这段话和一次失败的材料一起交给 Codex。你可以先改掉与自己情境不符的部分。</p>
+
+<div class="prompt"><div><strong>给 Codex 的任务</strong><button data-copy>复制任务 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg></button></div><pre contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="编辑 Codex 任务">请先调查这个 Skill 最近一次没有满足真实需求的案例，暂时不要修改原项目。
+
+先从使用者角度说明最终要拿到什么、什么情况会让成果无法使用。若缺关键材料，请向我索取。把失败输入、当前指令、模型、工具权限和预算记录下来。
+
+在隔离副本中，尽量固定条件，对照原版与不加载 Skill 的直接做法。保留实际工具返回、关键文件版本、时间消耗和最终交付物。用独立依据检查交付物，找出最早能解释失败的分歧。
+
+请同时考虑要求、指令、模型能力、运行环境、数据、工具、验收和人工交接。优先提出一个能够区分两种解释的最小实验。若需要代码检查器或可重放环境，先说明它能检出什么，哪些错误会漏过。
+
+在安全范围内运行实验，用一份未参与调优的输入复验。给我看证据、反例、成本和还无法判断的部分。只有确认改动有价值时才提出最小修改方案，并说明回退条件。不要发布或覆盖原文件。</pre></div>
+
+<h3>改进的办法也可以改进</h3>
+
+<p>如果你发现了一个能够反复暴露错误的检查，下一次你就可以用它筛选改动。再往后，可以专门找能骗过这项检查的例子，把检查本身也纳入改进。这就是我开始研究系统级 RSI 的原因。</p>
+
+<a class="action " href="read/system-loop.html">改进系统，也改进它的改进机制<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+
+<p>如果你发现主要问题确实只是一条含糊的指令，改清楚它就够了。那也是我们希望得到的结果。</p></div>
+
+  <div class="related"><h2>相关阅读</h2><a class="action " href="read/system-loop.html">改进系统，也改进它的改进机制<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/visibility.html">让一次失败可以被重放<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/infrastructure.html">让模型为自己构筑求解环境<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/forecast.html">程序改好了，结果却留在昨天<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <aside class="invitation"><h2>你有不同的发现吗？</h2><a class="action " href="contribute.html?from=skill">分享实践与反例<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside>
+  </article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>

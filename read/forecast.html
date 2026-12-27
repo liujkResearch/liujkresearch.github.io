@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>程序改好了，结果却留在昨天 · AI Praxis</title>
+<meta name="description" content="三次会话都用完了 600 秒，只有一份交付能够直接接手。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="ideas">
+<a class="skip" href="read/forecast.html#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a>
+<nav id="navigation" aria-label="主导航"><a href="index.html">首页</a><a href="editions/01.html">白皮书</a><a href="practice.html">实践问题</a><a href="ideas.html" aria-current="page">认识索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap reader">
+  <aside><a class="back" href="ideas.html">← 认识索引</a>
+
+  <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 1-4 4a4 4 0 0 0 6 6l4-4m0-4 4-4a4 4 0 0 0-6-6L9 7"/></svg><span>复制链接</span></button></div></aside>
+  <article data-id="forecast"><div class="article-head"><span class="meta">实践记录　·　2026 . 12 . 20</span><h1>程序改好了，结果却留在昨天</h1><p>三次会话都用完了 600 秒，只有一份交付能够直接接手。</p>
+
+  </div>
+
+  <div class="prose"><p>任务来自公开租车记录。给出前 507 天的数据，要求预测后面两周的需求，交出预测文件和可以重跑的程序。后来我用另外 16 个双周窗口重放程序，观察预测误差。</p>
+
+<p>三个独立的新会话使用同一个模型，区别在于项目里有没有研究包，以及打开项目后首先读到的说明。普通组没有研究包。原版组先读完整手册，修订版组先读短说明，按需查阅同一套工具。</p>
+
+<h3>同一次试验，两种判断</h3>
+
+<div class="experiment" id="forecast">
+  <div class="controls"><button data-view="delivery" aria-pressed="true">截止时交付</button><button data-view="accuracy" aria-pressed="false">事后重放</button></div>
+  <div id="delivery"><p>600 秒结束时，交付目录里的情况</p><table><tbody><tr><th>普通组</th><td>缺少预测文件</td></tr><tr><th>原版组</th><td>程序与文件一致</td></tr><tr><th>修订版组</th><td>10 天的结果不一致</td></tr></tbody></table></div>
+  <div id="accuracy" hidden><p>224 天日均绝对误差（次），越小越好</p><table><tbody><tr><th>普通组</th><td>799.375</td></tr><tr><th>原版组</th><td>848.040</td></tr><tr><th>修订版组</th><td>841.027</td></tr></tbody></table></div></div>
+
+<p>普通组在第 567 秒已经把 14 个数字打印出来了。它继续做回测，直到时间用完。接手者打开目录，没有找到要求的预测文件。</p>
+
+<p>原版组保存了能重放的程序和匹配的文件。修订版组约第 358 秒已有第一版，在第 584 秒又改了程序。保留的旧程序和交付文件吻合。最后的程序重新计算，14 天里有 10 天的结果变了。</p>
+
+<h3>一次改进，三个方向</h3>
+
+<p>修订版的末版程序在 224 天上平均每天少错了约 0.60 次。单看当期，误差却从 677.86 增至 679.64 次。加上文件失配，我有了三个不同方向的判断。</p>
+
+<p>在这项任务上，我会先保护已经可以交接的版本，再允许系统继续优化。后来的预约试验增加了成套保护的约定，三个会话都成功交付。由于其他版本同样成功，这次试验没有证明新约定能预防故障。</p>
+
+<h3>还需要知道什么</h3>
+
+<p>三组都被时间上限截断，不能说它们在自然结束时仍然会这样交付。每组只有一次程序生成。224 天可以用于观察一份程序的误差，却不能当作 224 次独立的模型试验。排班的人究竟会因这些误差多付出多少成本，也没有测量。</p></div>
+
+  <div class="related"><h2>相关阅读</h2><a class="action " href="read/skill.html">反复调优 Skill，为什么效果不见提升？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/goal.html">任务书都做完了，为什么成果还是不能用？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/visibility.html">让一次失败可以被重放<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/system-loop.html">改进系统，也改进它的改进机制<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <aside class="invitation"><h2>你有不同的发现吗？</h2><a class="action " href="contribute.html?from=forecast">分享实践与反例<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside>
+  </article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>

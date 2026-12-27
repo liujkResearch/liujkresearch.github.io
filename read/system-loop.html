@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>改进系统，也改进它的改进机制 · AI Praxis</title>
+<meta name="description" content="如果评价办法总是放过同一种错误，自动实验会把系统带到哪里？">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="ideas">
+<a class="skip" href="read/system-loop.html#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a>
+<nav id="navigation" aria-label="主导航"><a href="index.html">首页</a><a href="editions/01.html">白皮书</a><a href="practice.html">实践问题</a><a href="ideas.html" aria-current="page">认识索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap reader">
+  <aside><a class="back" href="ideas.html">← 认识索引</a>
+
+  <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 1-4 4a4 4 0 0 0 6 6l4-4m0-4 4-4a4 4 0 0 0-6-6L9 7"/></svg><span>复制链接</span></button></div></aside>
+  <article data-id="system-loop"><div class="article-head"><span class="meta">研究设想</span><h1>改进系统，也改进它的改进机制</h1><p>如果评价办法总是放过同一种错误，自动实验会把系统带到哪里？</p>
+
+  </div>
+
+  <div class="prose"><p>我把这里的系统级 RSI 理解为递归自我改进。模型参与改进它所在的应用系统，也参与改进决定下一次如何试验、如何判断成败的机制。这个设想不依赖模型自己更新权重。</p>
+
+<h3>第一轮，改变完成任务的方式</h3>
+
+<p>想象有一个预测系统。我们发现程序与结果偶尔失配。候选改动可以是缩短项目说明、保存一对相互匹配的文件、在运行环境中自动检查导出版本，也可以是让人提前决定何时停止调优。</p>
+
+<p>固定输入和预算，让候选方案分别运行。观察结果精度、交付完整性和人工时间。记录每一项变化发生的条件。把失败样例与可重放的检查保留在项目里。</p>
+
+<h3>第二轮，改变我们选择改动的方式</h3>
+
+<p>如果第一轮只按程序误差排序，可能会选中无法交接的方案。于是我们把交接检查加到评价里。若后来的系统开始产生两份一致的错误结果，就需要另一项独立的业务检验。</p>
+
+<p>这第二轮开始触及递归。系统也许可以主动发现评价的盲区，提出新反例，修改实验方法，再观察新方法是否能减少真实错误。</p>
+
+<h3>什么叫准备好了</h3>
+
+<p>我暂时用 RSI Ready 表示一组可以检验的准备条件。系统能否隔离试验、保留对照、重放失败、退回原版？是否有独立保留的新任务，能暴露对旧测试的过度适应？谁可以决定变更业务目标，谁可以叫停？</p>
+
+<p>从模型训练中借鉴反馈和探索，从自主研究（AutoResearch）中借鉴提出假设与反复试验，都需要回答同一个问题。代理指标改善之后，真实使用者得到了什么？</p>
+
+<p>目前我做过的对照和事后修订，离一个能够长期自我改进的系统还有距离。尤其是如何让改进机制自己暴露盲区，我还没有足够证据。</p></div>
+
+  <div class="related"><h2>相关阅读</h2><a class="action " href="read/skill.html">反复调优 Skill，为什么效果不见提升？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/visibility.html">让一次失败可以被重放<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/workflow.html">给旧工作流留一个出口<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/forecast.html">程序改好了，结果却留在昨天<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <aside class="invitation"><h2>你有不同的发现吗？</h2><a class="action " href="contribute.html?from=system-loop">分享实践与反例<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside>
+  </article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>

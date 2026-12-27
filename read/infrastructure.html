@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>让模型为自己构筑求解环境 · AI Praxis</title>
+<meta name="description" content="当推理需要一个目前看不见的事实，能不能先把它变成一次计算？">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body class="ideas">
+<a class="skip" href="read/infrastructure.html#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a>
+<nav id="navigation" aria-label="主导航"><a href="index.html">首页</a><a href="editions/01.html">白皮书</a><a href="practice.html">实践问题</a><a href="ideas.html" aria-current="page">认识索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap reader">
+  <aside><a class="back" href="ideas.html">← 认识索引</a>
+
+  <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l4-4m-5 1-4 4a4 4 0 0 0 6 6l4-4m0-4 4-4a4 4 0 0 0-6-6L9 7"/></svg><span>复制链接</span></button></div></aside>
+  <article data-id="infrastructure"><div class="article-head"><span class="meta">方法</span><h1>让模型为自己构筑求解环境</h1><p>当推理需要一个目前看不见的事实，能不能先把它变成一次计算？</p>
+
+  </div>
+
+  <div class="prose"><p>一名工程师能用肉眼看出两张表的差别。模型也可以读表，但当几千行记录交织在一起，逐行阅读会占用大量上下文。换一种做法，把所有可能的配对写进程序，按冲突的种类分组，只把值得判断的部分送回模型。</p>
+
+<p>这改变了它能够考虑的候选范围。更重要的是，它现在可以问一个原来很难问的问题。两种不同的答案，能否同时满足我们已有的条件？</p>
+
+<h3>从一个问题开始建</h3>
+
+<p>先请模型写出它最想知道的一件事。假如这件事可以由当下的材料直接推导出来，试着做一个独立的小工具，让它能反复改变输入，观察输出。先在一份已知结果的小样本上核实工具，再用它探索未知。</p>
+
+<p>大语言模型负责提出问题、寻找表示方法、解释结果。代码负责稳定地重复计算。原始材料和业务约束给结果提供可信基础。</p>
+
+<h3>什么时候停</h3>
+
+<p>如果数据里根本没有能够区分两种答案的字段，就保留歧义，去找另一个来源。如果一次调用现成工具已经足够，就直接用。只有下一个问题确实需要这项能力，才考虑把它留在项目中。</p>
+
+<p>有时，最需要建设的基础设施是一段能把旧工具的结果送到新工具手里的转换程序。这类工作很少出现在最初的需求里，却可能决定能否完成整个任务。</p></div>
+
+  <div class="related"><h2>相关阅读</h2><a class="action " href="read/tools.html">AI 为什么想不到给自己造工具？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/skill.html">反复调优 Skill，为什么效果不见提升？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/visibility.html">让一次失败可以被重放<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/papers.html">检查器放过了两篇文章的互换<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <aside class="invitation"><h2>你有不同的发现吗？</h2><a class="action " href="contribute.html?from=infrastructure">分享实践与反例<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside>
+  </article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>
