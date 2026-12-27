@@ -400,7 +400,7 @@ textarea {min-height:120px;resize:vertical;line-height:1.7}
 .guide {position:absolute;bottom:5dvh;left:0;width:100%;text-align:center;color:#555b59;font-size:15px;letter-spacing:.09em;pointer-events:none}
 .guide span+span {display:none}
 @media(max-aspect-ratio: 1/1) {
-  .scene {width:max(95vw,min(112dvh,1000px));margin-inline:5vw}
+  .scene {width:min(137vw,108dvh,1000px);margin-inline:5vw}
   .guide {bottom:12dvh}
 }
 @media(pointer:coarse),(max-width:680px) {

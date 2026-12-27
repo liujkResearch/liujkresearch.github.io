@@ -44,7 +44,7 @@ const status = item => `<span class="meta">${caption(item)}${item.date ? '　·�
 function page(title, active, main, description, path) {
   const base = path.includes('/') ? '../' : './'
   const personal = Object.hasOwn(personalNav,active)
-  const links = Object.entries(personal ? personalNav : nav).map(([id,name]) => {
+  const links = Object.entries(active === 'about' ? {index:'书桌', praxis:'AI Praxis', about:'关于我'} : personal ? personalNav : nav).map(([id,name]) => {
     const href = id === 'book' ? url(current) : id+'.html'
     return `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${name}</a>`
   }).join('')
@@ -114,7 +114,7 @@ function personalHome() {
     ${links}
   </div></div>
   <a class="destination" hidden tabindex="-1"></a>
-  <p class="guide"><span>将鼠标悬停在物品上，点击探索我的作品</span><span>左右滑动书桌，轻触物品查看，再点进入</span></p>`
+  <p class="guide"><span>将鼠标悬停在书堆或黑猫上，点击进入</span><span>轻触书堆或黑猫查看，再点一次进入</span></p>`
 }
 
 function about() {
@@ -235,8 +235,8 @@ function format(text) {
 function reader(item) {
   const book = item.sections
   const id = item.id
-  const top = writing.includes(item) ? "文章" : nav[category(item)]
-  const href = book ? 'history.html' : writing.includes(item) ? 'writing.html' : category(item)+'.html'
+  const top = nav[category(item)]
+  const href = book ? 'history.html' : category(item)+'.html'
   const toc = book ? book.map(([anchor,name],i) => `<a href="${url(item)}#${anchor}"><span>0${i+1}</span>${name}</a>`).join('') : ''
   const text = book ? book.map(([anchor,name,body],i)=>`<section id="${anchor}"><div class="chapter">第 ${i+1} 章</div><h2>${name}</h2>${prose(body,item)}</section>`).join('') : prose(item.body,item)
   const links = book ? ['skill','trust','busy'] : item.related
@@ -251,7 +251,6 @@ function reader(item) {
   ${toc ? '<details class="mobile-toc"><summary>章节目录</summary>'+toc+'</details>' : ''}
   <div class="prose">${text}${item.prompt && !item.body.includes('!prompt') ? prompt(item) : ''}</div>
   ${item === topics ? topicExercise : ''}
-  ${writing.includes(item) ? action("praxis.html","相关项目 · AI Praxis") : ""}
   <div class="related"><h2>${book ? '从你的问题继续' : '相关阅读'}</h2>${links.map(id=>action(url(items.get(id)),items.get(id).title)).join('')}</div>
   <aside class="invitation"><h2>你有不同的发现吗？</h2>${action('contribute.html?from='+id,'分享实践与反例')}</aside>
   </article></div>`
@@ -268,7 +267,7 @@ await save('practice.html','实践问题','practice',`<div class="wrap">${headin
 await save('ideas.html','认识索引','ideas',`<div class="wrap narrow">${heading('认识索引','有些办法已经用于实际工作，有些判断还需要新的证据。')}<div class="choices"><a href="ideas.html#methods">方法与判断 ↓</a><a href="ideas.html#notes">实践手记 ↓</a></div>${group('方法与判断',ideas,'methods')}${group('实践手记',notes,'notes')}</div>`,'方法、研究设想、实践记录与反例。')
 await save('history.html','演进记录','history',archive(),'记录每一版的条件、判断与变化。')
 await save('contribute.html','分享实践与反例','contribute',feedback,'整理自己的实践和反馈。')
-for (const item of items.values()) await save(url(item),item.title,writing.includes(item) ? "writing" : category(item),reader(item),item.intro)
+for (const item of items.values()) await save(url(item),item.title,category(item),reader(item),item.intro)
 const entries = articles.map(item => ({
   title:item.title, url:url(item), label:caption(item), text:[item.intro,item.keywords,item.body].join(' ')
 }))

@@ -1,6 +1,6 @@
 # LJK 的个人网站
 
-首页是一张互动书桌。桌面端悬停预览、点击进入，触屏上可左右滑动，轻触预览、再次轻触进入。键盘用 Tab 和 Enter。直接访问 `projects.html` 和 `writing.html` 可浏览列表。AI Praxis 项目首页是 `praxis.html`。
+首页是一张互动书桌。黑猫进入个人简介，左侧书堆进入 AI Praxis，电脑留给未来的项目。桌面端悬停预览、点击进入，触屏上可左右滑动，轻触预览、再次轻触进入。键盘用 Tab 和 Enter。直接访问 `projects.html` 和 `writing.html` 可浏览列表。AI Praxis 项目首页是 `praxis.html`。
 
 在 `content/portfolio.mjs` 维护个人资料、项目与文章列表。在 `content/desk.mjs` 修改物件的标题与去向，轮廓和圆点按 1774 × 887 原画的坐标设置。书桌和项目插图均为生成图。首页只需浏览器运行 CSS 3D 和 JavaScript。
 
