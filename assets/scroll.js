@@ -1,3 +1,4 @@
+;(() => {
 const {nodes,regions,questions,edition}=JSON.parse(select('#scroll-data').textContent)
 const chaptersById=new Map(nodes.map(item=>[item.id,item]))
 const panel=select('.leaf')
@@ -6,10 +7,10 @@ const painting=select('.painting')
 const places=select('.places')
 const viewport=select('.pan')
 const layerNames={f:'基本认识',m:'底层方法论',s:'具体实践知识 · 实践推演'}
-let layer='all'
+
 let stack=[]
 let term=''
-const regionPins=[[42,28],[68,52],[54,80]]
+
 const edges=[]
 for(const item of nodes){
   for(const [id,note] of item.related){
@@ -19,103 +20,135 @@ for(const item of nodes){
   }
 }
 
-function selectLayer(key) {
-  layer=key
-  const graph=key!=='all'
-  for(const button of all('[data-layer]')) button.setAttribute('aria-pressed',String(button.dataset.layer===(graph?'graph':'all')))
-  painting.classList.toggle('focused',graph)
-  select('.inscription').hidden=graph
-  select('.map-caption').hidden=!graph
-  places.replaceChildren()
+const compact=matchMedia('(max-width:700px)')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const hint=select('.hint')
+const follow=select('#follow')
+const marks=new Map()
+let pinned='',active='',frame
+const positions=[
+  [14,10,15,19,12],
+  [44,49,42,52,46,40,50,43,52,45,39,48,43,51,45],
+  [81,89,82,87,79,88]
+]
+function layout(){
+  const narrow=compact.matches
   regions.forEach(([name,question,keys],i)=>{
     const ids=keys.split(' ')
-    if (!graph) {
-      const pin=document.createElement('button')
-      pin.className='pin'
-      pin.dataset.go='region'+i
-      const [x,y]=regionPins[i]
-      pin.style.left=x+'%'
-      pin.style.top=y+'%'
-      pin.innerHTML='<span><small>第'+['一','二','三'][i]+'篇</small>'+name+'<em>'+ids.length+' 节</em></span><i></i>'
-      places.append(pin)
-      return
-    }
-    const row=document.createElement('div')
-    row.className='level'
-    const label=document.createElement('button')
-    label.dataset.go='region'+i
-    label.textContent=name
-    row.append(label)
-    const grid=document.createElement('div')
-    for(const id of ids){
-      const pin=document.createElement('button')
-      pin.dataset.go=id
-      pin.className='concept'
-      pin.innerHTML='<small>'+id.toUpperCase()+'</small>'+chaptersById.get(id).short
-      pin.onmouseenter=pin.onfocus=()=>draw(id)
-      pin.onmouseleave=pin.onblur=()=>draw()
-      grid.append(pin)
-    }
-    row.append(grid)
-    places.append(row)
+    const chapter=select('[data-go=region'+i+']')
+    chapter.style.left=(narrow?6:25)+'%'
+    chapter.style.top=(narrow?[32,56,83]:[14,47,84])[i]+'%'
+    const start=narrow?[22,12,16][i]:[34,30,33][i]
+    const end=[92,96,93][i]
+    ids.forEach((id,j)=>{
+      const mark=marks.get(id)
+      mark.style.left=(start+(end-start)*j/(ids.length-1))+'%'
+      mark.style.top=(narrow&&i===0&&j===0?17:positions[i][j]??[14,47,84][i])+'%'
+    })
   })
-  viewport.scrollLeft=0
+  draw(active,false)
   updatePan()
-  draw()
-  const focus=all('.concept').find(button=>button.dataset.go===key)
-  if(focus) viewport.scrollLeft=focus.offsetLeft-viewport.clientWidth/2+focus.offsetWidth/2
 }
-function draw(hover) {
+function addMark(id,style,html,label){
+  const el=document.createElement('button')
+  el.className=style
+  el.dataset.go=id
+  el.innerHTML=html
+  el.setAttribute('aria-label',label)
+  places.append(el)
+  return el
+}
+for(const [i,[name,question,keys]] of regions.entries()){
+  addMark('region'+i,'chapter','<b>'+['一','二','三'][i]+'</b>'+name,name+'目录')
+  for(const id of keys.split(' ')){
+    const ch=chaptersById.get(id)
+    const el=addMark(id,'concept '+id[0],'<i></i>'+ch.short,ch.title)
+    marks.set(id,el)
+    el.onpointerenter=e=>{if(e.pointerType==='mouse')draw(id)}
+    el.onpointerleave=e=>{if(e.pointerType==='mouse'&&!panel.open)draw(pinned)}
+    el.onfocus=()=>{if(el.matches(':focus-visible'))draw(id)}
+    el.onblur=()=>draw(pinned)
+  }
+}
+function draw(id,animate=true){
+  active=id
+  cancelAnimationFrame(frame)
   const canvas=painting.querySelector('canvas')
   const ratio=Math.min(devicePixelRatio,2)
-  canvas.width=painting.clientWidth*ratio
-  canvas.height=painting.clientHeight*ratio
+  const w=painting.clientWidth,h=painting.clientHeight
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
+    canvas.width=w*ratio
+    canvas.height=h*ratio
+  }
   const ctx=canvas.getContext('2d')
-  ctx.scale(ratio,ratio)
-  const pins=all('.pin')
-  if(layer==='all'){
-    ctx.beginPath()
-    pins.forEach((p,i)=>{
-      if(i===0) ctx.moveTo(p.offsetLeft,p.offsetTop)
-      else {
-        const last=pins[i-1]
-        const middle=(last.offsetTop+p.offsetTop)/2
-        ctx.bezierCurveTo(last.offsetLeft,middle,p.offsetLeft,middle,p.offsetLeft,p.offsetTop)
-      }
-    })
-    ctx.lineWidth=2
-    ctx.setLineDash([5,6])
-    ctx.strokeStyle='#fff7de'
-    ctx.shadowColor='#3c312CCC'
-    ctx.shadowBlur=4
-    ctx.stroke()
-    return
+  ctx.setTransform(ratio,0,0,ratio,0,0)
+  const paths=[]
+  const neighbors=new Set()
+  const center=el=>[el.offsetLeft,el.offsetTop]
+  if(id)for(const edge of edges){
+    if(edge.a!==id&&edge.b!==id)continue
+    const other=edge.a===id?edge.b:edge.a
+    neighbors.add(other)
+    const [x,y]=center(marks.get(id)),[u,v]=center(marks.get(other))
+    const path=new Path2D()
+    path.moveTo(x,y)
+    path.bezierCurveTo(x,y+(v-y)*.58,u,v-(v-y)*.58,u,v)
+    paths.push({path,original:edge.original})
   }
-  const selected=hover || (chaptersById.has(layer)?layer:null)
-  const buttons=new Map(all('.concept').map(b=>[b.dataset.go,b]))
-  const highlighted=new Set([selected])
-  for(const edge of edges){
-    if(selected && edge.a!==selected && edge.b!==selected)continue
-    const a=buttons.get(edge.a),b=buttons.get(edge.b)
-    highlighted.add(edge.a)
-    highlighted.add(edge.b)
-    const start=a.offsetTop<b.offsetTop?a:b
-    const end=start===a?b:a
-    const x=start.offsetLeft+start.offsetWidth/2,y=start.offsetTop+start.offsetHeight
-    const u=end.offsetLeft+end.offsetWidth/2,v=end.offsetTop
-    const mid=(y+v)/2
-    ctx.beginPath()
-    ctx.moveTo(x,y)
-    ctx.bezierCurveTo(x,mid,u,mid,u,v)
-    ctx.setLineDash(edge.original?[]:[5,4])
-    ctx.strokeStyle=selected?'#a23f22':edge.original?'#183c3a77':'#a3412666'
-    ctx.lineWidth=selected?2.3:1.35
-    ctx.stroke()
+  for(const [key,mark] of marks){
+    mark.classList.toggle('hub',key===id)
+    mark.classList.toggle('linked',neighbors.has(key))
+    mark.classList.toggle('dim',!!id&&id!==key&&!neighbors.has(key))
   }
-  for(const [id,button] of buttons){
-    button.classList.toggle('hub',id===selected)
-    button.classList.toggle('dim',!!selected&&!highlighted.has(id))
+  hint.textContent=id?(pinned===id?'再点题名阅读 · 点空白复原':chaptersById.get(id).title):
+    matchMedia('(pointer:coarse)').matches?'滑动看长卷 · 轻触看关联':w>viewport.clientWidth?'横移长卷 · 悬停看关联':'悬停题名看关联，点击阅读'
+  const beyond=[...neighbors].filter(key=>{
+    const el=marks.get(key)
+    const x=el.offsetLeft-viewport.scrollLeft
+    return x<el.offsetWidth/2||x>viewport.clientWidth-el.offsetWidth/2
+  })
+  follow.hidden=!beyond.length||id!==pinned
+  if(!follow.hidden){
+    const next=beyond[0]
+    follow.textContent='循迹至 '+chaptersById.get(next).short+' ↗'
+    follow.onclick=()=>trace(next,true)
   }
+  const paint=t=>{
+    ctx.clearRect(0,0,w,h)
+    ctx.lineCap='round'
+    for(const {path,original} of paths){
+      ctx.setLineDash(original?[]:[4,5])
+      ctx.lineWidth=1.9
+      ctx.shadowColor='#fff4d7'
+      ctx.shadowBlur=4
+      ctx.strokeStyle=original?'#863218':'#98421f'
+      ctx.stroke(path)
+    }
+    if(t<1){
+      ctx.globalCompositeOperation='destination-in'
+      const [x,y]=center(marks.get(id))
+      const r=Math.hypot(w,h)*t
+      const fade=ctx.createRadialGradient(x,y,0,x,y,r)
+      fade.addColorStop(.85,'black')
+      fade.addColorStop(1,'transparent')
+      ctx.fillStyle=fade
+      ctx.fillRect(0,0,w,h)
+      ctx.globalCompositeOperation='source-over'
+    }
+  }
+  if(!id||!animate||reduced.matches)return paint(1)
+  const start=performance.now()
+  const step=now=>{
+    const t=Math.min(1,Math.max(.01,(now-start)/540))
+    paint(t)
+    if(t<1)frame=requestAnimationFrame(step)
+  }
+  step(start)
+}
+function trace(id,move=false){
+  pinned=id
+  draw(id)
+  if(id&&move)viewport.scrollTo({left:marks.get(id).offsetLeft-viewport.clientWidth/2,behavior:reduced.matches?'instant':'smooth'})
 }
 
 function route(id,caption){
@@ -192,15 +225,27 @@ panel.onclick=event=>{
 }
 select('.landscape').addEventListener('click',event=>{
   const button=event.target.closest('button')
-  if(!button)return
-  if(button.dataset.layer)selectLayer(button.dataset.layer)
+  if(!button){
+    if(event.target.closest('.painting'))trace('')
+    return
+  }
+  if(button.classList.contains('concept')){
+    const id=button.dataset.go
+    if(event.pointerType==='touch'||event.pointerType==='pen'||(event.detail&&matchMedia('(pointer:coarse)').matches)){
+      if(pinned!==id)return trace(id)
+    }
+    pinned=''
+    draw('',false)
+  }
   if(button.dataset.go)openPlace(button.dataset.go)
   if(button.id==='seek')openPlace('seek')
   if(button.dataset.focus){
     closePanel()
-    selectLayer(button.dataset.focus)
+    trace(button.dataset.focus,true)
   }
-  if(button.id==='overview')selectLayer('graph')
+})
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!panel.open)trace('')
 })
 all('.glide').forEach((button,i)=>{
   button.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -213,6 +258,9 @@ function updatePan() {
   }
 }
 viewport.addEventListener('scroll',updatePan)
+viewport.addEventListener('scrollend',()=>{if(pinned&&active===pinned)draw(pinned,false)})
+new ResizeObserver(layout).observe(painting)
 new ResizeObserver(updatePan).observe(viewport)
-new ResizeObserver(()=>draw()).observe(painting)
-selectLayer('all')
+compact.onchange=layout
+layout()
+})()

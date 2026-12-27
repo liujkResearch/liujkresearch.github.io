@@ -244,18 +244,17 @@ export function scrollHome() {
   return `<div class="landscape">
     <div class="pan"><div class="painting">
       <div class="inscription">
-        <div class="eyebrow">个人白皮书 <span></span> ${version} 候选稿</div>
         <h1>AI 时代的<br>认识与实践</h1>
-        <p><span class="wide-tip">点选山水间的题签，</span><span class="narrow-tip">向左滑动，点选题签，</span><br>沿着问题，探寻认识之间的联系。</p>
-        <a class="action primary" href="${edition}">阅读全文　→</a>
+        <small>个人白皮书　${version} 候选稿</small>
+        <a href="${edition}">阅读全文　↗</a>
         <a id="resume" hidden></a>
       </div>
       <canvas aria-hidden="true"></canvas><div class="places"></div>
     </div></div>
-    <div class="map-caption" hidden><button id="overview">显示全部关联</button><span>实线 · 原文回看　 虚线 · 编辑导读</span></div>
-    <div class="mapbar"><button class="glide" aria-label="向左展开长卷">←</button><button class="glide" aria-label="向右展开长卷">→</button>
-      <div class="layers-menu" role="group" aria-label="切换长卷层次">
-      ${['山水长卷','三层关系图'].map((name,i)=>`<button data-layer="${i?'graph':'all'}">${name}</button>`).join('')}</div>
+    <div class="mapbar">
+      <button class="glide" aria-label="向左展开长卷">←</button>
+      <div class="ink-guide"><span class="hint">悬停题名看关联，点击阅读</span><button id="follow" hidden></button><span class="legend">实线 · 原文回看　 虚线 · 编辑导读</span></div>
+      <button class="glide" aria-label="向右展开长卷">→</button>
       <button id="seek">从问题出发　↗</button>
     </div>
     <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 返回</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
