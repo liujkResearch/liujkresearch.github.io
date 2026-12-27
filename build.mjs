@@ -70,13 +70,7 @@ ${active === 'index' ? '<body class="desk"><main aria-label="LJK 的互动书桌
 <div class="tools">${active === 'praxis' ? '\n<a class="swap" href="'+(classic ? 'praxis.html' : 'classic.html')+'">⇄ '+(classic ? '山水长卷' : '经典版')+'</a>\n' : '\n'}<button id="find" aria-label="搜索全站">${icon('search')}<span>搜索</span></button>
 <button id="theme" aria-label="切换明暗模式">${icon('moon')}${icon('sun')}</button>
 <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>
-</div></div>
-<div class="return-bar" role="navigation" aria-label="当前位置与返回">
-  <button id="step-back" type="button">← 上一步</button>
-  <a href="index.html">个人主页</a>
-  ${personal?'':'<a href="praxis.html" data-panorama>山水长卷</a>'}
-  <span id="here" aria-current="location">${escape(panorama?'全景':classic?'经典版':path===edition?'阅读全文':title)}</span>
-</div></header>
+</div></div></header>
 <main id="main">${main}</main>
 <footer><div class="wrap">${signature}<span>liujkResearch</span>${personal ? '<a href="about.html">关于我</a>' : '<a href="contribute.html">分享实践与反例</a>'}<a href="${personal ? author.profile : git}">GitHub ↗</a></div></footer>
 <dialog id="search"><form method="dialog"><label for="query">${icon('search')}</label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭">${icon('close')}</button></form><div id="results"></div></dialog>

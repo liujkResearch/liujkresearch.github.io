@@ -240,7 +240,11 @@ export function scrollHome() {
   })
   const assigned=regions.flatMap(region=>region[2].split(' '))
   if (assigned.length!==nodes.length || nodes.some(node=>!assigned.includes(node.id))) throw Error('长卷分区未覆盖原稿')
-  const data=JSON.stringify({nodes,regions,questions,edition,preface:render(byId.get("preface").body)}).replaceAll('<','\\u003c')
+  const records=Object.fromEntries(['history','case000','changes','growth','record','revision','testing','future'].map(id=>{
+    const chapter=byId.get(id)
+    return [id,{heading:chapter.heading,body:render(chapter.body)}]
+  }))
+  const data=JSON.stringify({nodes,regions,questions,edition,records,preface:render(byId.get("preface").body)}).replaceAll('<','\\u003c')
   return `<div class="landscape">
     <div class="pan"><div class="painting" data-scene="0">
       <img class="vista" src="assets/landscape-0.webp" alt="朱日照见云中孤亭、林间书院与柳下渡口，松下一人望向孤帆">
@@ -255,7 +259,6 @@ export function scrollHome() {
         <span class="hint" aria-live="polite"></span>
         <div class="way">
           <button class="glide" aria-label="向左展开长卷">←</button>
-          <button id="home-map" hidden>返回全景</button>
           <button id="guide" aria-pressed="false">加深浮雕</button>
           <button id="contents">三篇目录</button>
           <button id="seek">从问题出发</button>
@@ -265,7 +268,7 @@ export function scrollHome() {
       <div class="read-actions"><a href="${edition}">阅读全文　↗</a><a id="resume" hidden></a></div>
     </div>
     <div class="paths" hidden></div>
-    <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 上一步</button><a href="praxis.html" data-panorama>山水长卷</a><a href="index.html">个人主页</a><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
+    <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 上一步</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
     <script id="scroll-data" type="application/json">${data}</script>
   </div>`
 }

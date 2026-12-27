@@ -61,7 +61,7 @@ body.praxis {--paper:#fbf7ec;--ink:#193735;--accent:#ab381a;--line:#ded2bc}
  .way {justify-content:center;flex-wrap:wrap;gap:0 14px}
  .read-actions {font-size:14px}
  .painting {min-width:clamp(960px,133svh,1360px)}
- .leaf {width:100%}
+ .leaf {width:100%;top:auto;height:80dvh;border-radius:12px 12px 0 0}
  #leaf-body h2 {font-size:25px}
  #leaf-body {padding:24px 6% 50px}
  .paths {gap:0 18px;justify-content:center}
@@ -81,3 +81,9 @@ body.praxis {--paper:#fbf7ec;--ink:#193735;--accent:#ab381a;--line:#ded2bc}
 .leaf-bar a {display:flex;align-items:center;min-height:42px}
 .leaf-bar #previous {color:var(--accent)}
 @media(max-width:380px){.leaf-bar,.leaf-bar button {font-size:13px}.leaf-bar {padding-inline:3%}}
+html:has(.leaf[open]) {overflow:hidden}
+.leaf::backdrop {cursor:zoom-out}
+@media(max-width:900px) {
+ .leaf[open] {animation-name:unroll}
+ @keyframes unroll {from {transform:translateY(48px);opacity:0}}
+}

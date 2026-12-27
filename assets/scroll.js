@@ -1,5 +1,5 @@
 ;(() => {
-const {nodes,regions,questions,edition,preface}=JSON.parse(select('#scroll-data').textContent)
+const {nodes,regions,questions,edition,records,preface}=JSON.parse(select('#scroll-data').textContent)
 const chaptersById=new Map(nodes.map(item=>[item.id,item]))
 const panel=select('.leaf')
 const body=select('#leaf-body')
@@ -24,25 +24,27 @@ const scenes=[
   [41.4,24,8,14,'孤亭','时位与演进',1],
   [89,32,10,16,'书院','底层方法论',2],
   [65.6,87.4,10,15,'渡口','具体实践知识',3],
-  [85.6,71.6,6,15,'观山人','作者自述','author']
+  [85.6,71.6,6,15,'观山人','作者自述','author'],
+  [25.7,86.8,7,14,'归帆','回到书桌','desk']
  ]},
  {name:'山巅孤亭',center:28,spots:[
   [24,48,17,36,'孤亭','认识演进','history'],
   [81.5,11,7.8,18,'朱日','基本认识','region0'],
   [35.9,50,6,24,'远眺者','时位','f04'],
-  [64.3,50,12,14,'江流','去渡口',3]
+  [64.3,50,12,14,'江流','回到全景',0]
  ]},
  {name:'林间书院',center:79,spots:[
   [84.4,52,7.7,21,'灯下','底层方法论','region1'],
   [78,54,5,12,'案头书','构筑环境','m03'],
   [65.7,67.4,8,15,'流水','反馈条件','m06'],
-  [11.6,25,8,16,'远亭','去孤亭',1]
+  [11.6,25,8,16,'远亭','去孤亭',1],
+  [29,36,15,20,'远山','回到全景',0]
  ]},
  {name:'柳下渡口',center:62,spots:[
   [56.5,68,21,21,'乌篷船','具体实践知识','region2'],
   [76,38,15,17,'石桥','问题索引','seek'],
   [68,59,6,19,'行者','反复调优 Skill','s02'],
-  [14.2,45,8,15,'远帆','值得做的事','s05']
+  [14.2,45,8,15,'远帆','回到全景',0]
  ]}
 ]
 const images=scenes.map((_,i)=>{
@@ -52,7 +54,6 @@ const images=scenes.map((_,i)=>{
 })
 let scene=0,trip=0
 const offsets=[]
-const home=select('#home-map')
 function updatePan(){
   const max=viewport.scrollWidth-viewport.clientWidth
   all('.glide').forEach((el,i)=>{
@@ -68,7 +69,8 @@ const cuts=[
   'M394 91Q402 92 409 84Q415 91 424 91L420 96V104L431 107L427 109L410 108L392 111L389 108L398 104V96Z',
   'M846 123L863 119L872 113L879 115L884 111L900 120L904 119L898 125V134L892 138L884 136L878 132L871 134L866 129L855 127Z',
   'M637 345L640 345L640 348L648 347V343H650V346L661 344V341H664V349L660 350L650 352V356H648V352L640 353V356H638Z',
-  'M844 266L848 264L851 266L849 271Q853 273 855 281L868 288L859 287L864 291L859 293L853 290L858 299L842 300L840 281L843 273L846 271Z'
+  'M844 266L848 264L851 266L849 271Q853 273 855 281L868 288L859 287L864 291L859 293L853 290L858 299L842 300L840 281L843 273L846 271Z',
+  'M242 351L255 349L255 331L263 335L264 347L266 348L261 353L246 354Z'
  ],[
   'M134 117Q138 132 193 115L232 89L234 81L239 69L245 72L248 88Q275 110 308 120L314 115Q319 130 353 123Q352 140 325 146V246L290 258L209 264L152 252V243L161 241V219H165V145Q133 138 134 117ZM173 156H203V214L173 217ZM212 158H222V211H212ZM230 159H288V211H230ZM297 156H317V214L297 212Z',
   'M760.6 45a21 21 0 1 0 42 0a21 21 0 1 0 -42 0',
@@ -78,7 +80,8 @@ const cuts=[
   'M798 201Q803 197 808 201L809 212L805 215L805 220L809 224H797L801 220L801 215L797 212Z M818 251V232L809 218L816 213L822 216L829 206L827 199L833 195L837 202L836 206L844 213L843 251Z',
   'M738 213H758V218H766V226H738Z',
   'M592 238L598 236L627 246L631 269Q663 268 663 276L666 298Q647 309 607 302L604 276Q604 271 627 269L624 254L603 248L601 282H596V247L592 245Z',
-  'M101 99L111 93L121 99L119 104L129 109L121 117L110 115L101 120L92 114L96 107L104 104Z'
+  'M101 99L111 93L121 99L119 104L129 109L121 117L110 115L101 120L92 114L96 107L104 104Z',
+  'M204 150Q234 146 243 135L253 136L272 126L285 131L301 124L310 128L325 114L341 119L350 130L363 139L337 156L316 150L269 163L228 159Z'
  ],[
   'M418 278L467 279L468 261H482V278L517 277Q522 249 542 244L621 237Q643 237 646 253L649 277L645 278L645 271L630 272L629 286L598 292L594 309L540 314L483 309L483 318L468 317L467 307Q440 308 418 278Z',
   'M666 164Q695 154 712 142Q742 129 772 143L806 159L783 181L770 185Q768 155 741 154Q720 154 721 185H701L693 173Z',
@@ -112,7 +115,7 @@ function cutPaper(el,i){
   ctx.translate(-x,-y)
   const outline=new Path2D(path)
   ctx.lineJoin='round'
-  const cloud=scene===1&&i===3
+  const cloud=(scene===1&&i===3)||(scene===2&&i===4)
   ctx.strokeStyle=cloud?'transparent':'#957659'
   ctx.lineWidth=1.35
   ctx.translate(0,.65)
@@ -124,12 +127,13 @@ function cutPaper(el,i){
   ctx.clip(outline,'evenodd')
   ctx.drawImage(image,0,0,width,height)
   if(cloud){
+    ctx.setTransform(layer.width,0,0,layer.height,0,0)
     ctx.globalCompositeOperation='destination-in'
-    const fade=ctx.createRadialGradient(615,212,3,615,212,25)
+    const fade=ctx.createRadialGradient(.5,.48,.06,.5,.48,.44)
     fade.addColorStop(0,'#000')
     fade.addColorStop(1,'transparent')
     ctx.fillStyle=fade
-    ctx.fillRect(x,y,w,h)
+    ctx.fillRect(0,0,1,1)
   }
   const base=layer.cloneNode()
   base.className='underlay'
@@ -139,7 +143,8 @@ function cutPaper(el,i){
   dark.fillStyle='#423323'
   dark.fillRect(0,0,base.width,base.height)
   layer.className='cutout'
-  places.before(base,layer)
+  if(!cloud)places.before(base)
+  places.before(layer)
   paperLayers.push({el,layer,x:(x+w/2)/width,y:(y+h/2)/height,extent:Math.max(w,h),dx:0,dy:0,k:0})
 }
 function requestMotion(){
@@ -257,10 +262,9 @@ async function visit(next,id='',origin){
   paperLayers.length=0
   places.replaceChildren()
   spots.forEach(place)
-  select('#here').textContent=scene?name:'全景'
   select('.caption h1').textContent=name
-  hint.textContent=touch.matches?'轻触浮起的景物预览，再点一次进入':'将鼠标移近浮起的景物，悬停看题名'
-  home.hidden=!scene
+  const wayBack=['左侧归帆回书桌','右侧江流回全景','左侧远山回全景','左侧远帆回全景'][scene]
+  hint.textContent=(touch.matches?'轻触预览，再点进入':'悬停浮起的景物看题名')+' · '+wayBack
   select('#contents').textContent=scene?regions[scene-1][0]:'三篇目录'
   const start=painting.clientWidth*center/100-viewport.clientWidth/2
   viewport.scrollLeft=id?start:offsets[scene]??start
@@ -269,7 +273,8 @@ async function visit(next,id='',origin){
   if(id)paths.scrollIntoView({block:'nearest',behavior:'instant'})
   else if(origin)window.scrollTo({top:0,behavior:'instant'})
   if(motion){
-    painting.style.transformOrigin=center+'% 50%'
+    const arrival=next===0?places.querySelector('[data-visit="'+old+'"]'):null
+    painting.style.transformOrigin=arrival?arrival.style.left+' '+arrival.style.top:center+'% 50%'
     const enter=painting.animate([{opacity:.1,transform:'scale('+(next?1.09:1.26)+')'},{opacity:1,transform:'scale(1)'}],{duration:620,easing:'ease-out'})
     enter.finished.then(updatePan,()=>{})
   }
@@ -307,7 +312,10 @@ function present(id){
     html='<small>作者自述 · 序</small><h2>我为什么总在改同一个 Skill</h2><div class="prose">'+preface+'</div><div class="branches"><a href="about.html">关于作者 ↗</a>'+entry('s02','回到实践')+'</div>'
   }else if(id==='history'){
     html='<small>山巅孤亭 · 时位与演进</small><h2>我站在哪里，认识怎样改变</h2><div class="branches">'+entry('f04','基本认识')+
-      '<a href="history.html#history">2026 年 12 月，我站在哪里 ↗</a><a href="history.html#case000">Case 000 · 白皮书自身的实践 ↗</a><a href="history.html#changes">七项变化 ↗</a><a href="history.html#growth">我怎样让这本书继续生长 ↗</a></div>'
+      Object.entries(records).map(([key,item])=>route('record-'+key,item.heading)).join('')+'</div>'
+  }else if(id.startsWith('record-')){
+    const key=id.slice(7),item=records[key]
+    html='<small>山巅孤亭 · 演进记录</small><h2>'+item.heading+'</h2><div class="prose">'+item.body+'</div><a class="to-text" href="history.html#'+key+'">查看完整演进记录 ↗</a>'
   }else if(id==='directory'){
     html='<small>AI Praxis · 个人白皮书</small><h2>三篇目录</h2><div class="branches">'+regions.map(([name,,keys],i)=>route('region'+i,name+' · '+keys.split(' ').length+' 节')).join('')+'</div>'
   }else if(region){
@@ -401,16 +409,21 @@ select('#previous').onclick=()=>{remember();history.back()}
 select('#dismiss').onclick=closePanel
 panel.oncancel=event=>{event.preventDefault();closePanel()}
 panel.onclick=event=>{
-  if(event.target===panel && event.clientX<panel.getBoundingClientRect().left)closePanel()
+  const rect=panel.getBoundingClientRect()
+  if(event.target===panel && (event.clientX<rect.left||event.clientY<rect.top))closePanel()
 }
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href]')
   if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
-  if(link.hasAttribute('data-panorama')){
-    event.preventDefault()
-    if(scene||panel.open||relation)travel(0,'',home)
-    else window.scrollTo({top:0,behavior:'instant'})
-  }else remember()
+  if(body.contains(link)&&!link.classList.contains('to-text')){
+    const key=link.hash.slice(1)
+    if(chaptersById.has(key)||Object.hasOwn(records,key)){
+      event.preventDefault()
+      openPlace(Object.hasOwn(records,key)?'record-'+key:key)
+      return
+    }
+  }
+  remember()
 })
 addEventListener('pagehide',remember)
 addEventListener('popstate',event=>restore(event.state?.journey))
@@ -426,7 +439,7 @@ select('.landscape').addEventListener('click',event=>{
   const {go,visit:destination,focus,locate}=button.dataset
   if(destination)return travel(Number(destination),'',button)
   if(button===guide)return setGuide(!places.classList.contains('show'))
-  if(button.id==='home-map')return travel(0,'',button)
+  if(go==='desk'){remember();location.assign('index.html');return}
   if(button.id==='contents')return openPlace(scene?'region'+(scene-1):'directory')
   if(button.id==='seek')return openPlace('seek')
   if(go)return openPlace(go)
@@ -440,7 +453,7 @@ document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||select('dialog[open]'))return
   if(places.querySelector('.reveal'))clearPreview()
   else if(places.classList.contains('show'))setGuide(false)
-  else if(scene)travel(0,'',home)
+  else if(scene)travel(0,'',places.querySelector('[data-visit="0"]'))
 })
 all('.glide').forEach((el,i)=>{
   el.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.74,behavior:reduced.matches?'instant':'smooth'})
