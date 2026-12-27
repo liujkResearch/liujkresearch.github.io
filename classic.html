@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="./">
+<title>AI 时代的认识与实践 · 经典版 · AI Praxis</title>
+<meta name="description" content="从基本认识、底层方法论与实践推演阅读 AI Praxis 个人白皮书。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/praxis.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/praxis.js" defer></script>
+</head>
+<body class="praxis">
+<a class="skip" href="classic.html#main">跳到正文</a>
+<header><div class="wrap bar"><div class="identity"><a class="brand signature" href="index.html">LJK<i></i></a><a class="brand" href="praxis.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a></div>
+<nav id="navigation" aria-label="主导航"><a href="classic.html" aria-current="page">项目首页</a><a href="editions/v0.2.0.html">阅读全文</a><a href="methods.html">方法探索</a><a href="practice.html">问题索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<a class="swap" href="praxis.html">⇄ 山水长卷</a>
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="hero"><div class="wrap cover">
+    <div class="eyebrow">个人白皮书 <span></span> v0.2.0 候选稿</div>
+    <h1>AI 时代的<br>认识与实践</h1>
+    <p>我想留下的，是每一次我发现自己原先把问题想小了的那个时刻。那一刻之后，我能做什么以前想不到的事？</p>
+    <div class="choices"><a href="editions/v0.2.0.html" class="action primary">开始阅读　→</a><a class="action" href="practice.html">从问题出发　↗</a></div>
+    <a id="resume" hidden></a>
+  </div></div>
+  <div class="wrap paths">
+    <div class="section-head"><h2>认识的三个层次</h2><a href="editions/v0.2.0.html#start">阅读指引 ↗</a></div>
+    <div class="layers"><a class="layer" href="editions/v0.2.0.html#foundations">
+      <img src="assets/scale.webp" alt="">
+      <div><small>第一篇　·　5 节</small><h3>基本认识 ↗</h3>
+      <p>谁在求解，谁获得收益</p></div></a><a class="layer" href="methods.html">
+      <img src="assets/lens.webp" alt="">
+      <div><small>第二篇　·　15 节</small><h3>底层方法论 ↗</h3>
+      <p>我现在会怎样做</p></div></a><a class="layer" href="editions/v0.2.0.html#practice">
+      <img src="assets/maze.webp" alt="">
+      <div><small>第三篇　·　6 节</small><h3>具体实践知识 ↗</h3>
+      <p>回到现场，我会先改变什么</p></div></a></div>
+    <section class="journey"><div class="section-head"><h2>从一个困惑开始</h2><a href="practice.html">全部 50 个问题 ↗</a></div>
+    <div class="routes"><details open><summary>反复改 Skill，先做一次能区分原因的尝试</summary><p>我会拿最近一次失败，把原版本、原始输入、输出与期望放在一起。假设结果遗漏了一条业务约束。先查原始资料是否包含它，再查模型执行时是否真的拿到了它。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s02">读完整推演 →</a><a href="methods.html#m05">M05｜自主基建，先看失败发生在哪个动作上</a><a href="methods.html#m11">M11｜从模型训练借什么，怎样知道借对了</a><a href="methods.html#m14">M14｜系统级 RSI：下一次，谁会发现今天的问题</a></div></details><details ><summary>所有检查都通过，我为什么还不能放心交付</summary><p>在嵌入式研发里，我希望只在业务层面做必要审核。要做到这一点，先挑一条能贯穿全链路的业务承诺。举一个简化例子，配置之后业务应恢复。记录里只有“已发送配置”，我会问有无状态回读。有回读，再问是否观察到预期业务行为。若验证来自模拟器，需要标明真实硬件尚未覆盖的部分。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s03">读完整推演 →</a><a href="methods.html#m06">M06｜四个问题，找出反馈断在哪里</a><a href="methods.html#m07">M07｜让验证环境有能力否定自己</a><a href="methods.html#m08">M08｜把人的一次判断变成未来可以复用的约束</a></div></details><details ><summary>模型升级了，旧工作流还要不要留</summary><p>我把一条旧流程里的步骤分别写成当年的理由。一个 Agent 负责摘要，可能为节省上下文；一个独立复核者，可能为检查交付遗漏；另一个环节，可能承担真实授权。它们看起来都是额外步骤，删除后的后果不同。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s04">读完整推演 →</a><a href="methods.html#m02">M02｜分析主要矛盾，要先说清在哪个现场</a><a href="methods.html#m09">M09｜强封装的边界由实践决定</a><a href="methods.html#m15">M15｜先扩张，再收缩。也要允许删除</a></div></details><details ><summary>我能做出的东西越来越多，为什么还是找不到值得做的事</summary><p>我对肩部三维演示的兴奋，让我看见一个风险。我很容易把“我现在做得出来”直接推成“其他人也需要”。如果下一步投入几周搭通用系统，我可能一直得不到关于需求的新信息。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s05">读完整推演 →</a><a href="methods.html#m01">M01｜先求解，再理解</a><a href="methods.html#m02">M02｜分析主要矛盾，要先说清在哪个现场</a></div></details><details ><summary>写作和选题，先分清容易验证与值得追求</summary><p>对小说开头，我曾用“送信员被认错”作为很少的初始约束。谁认错、为何认错、误认后谁不得不行动，都值得让多个有效候选先出现。如果我过早规定一种叙事框架，模型也许从此只能在这条路上返修。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s06">读完整推演 →</a><a href="methods.html#m04">M04｜AI + Coding，能把哪些想法变成可操作的对象</a><a href="methods.html#m12">M12｜AutoResearch 给我的启发是怎样让一次失败变便宜</a><a href="methods.html#m15">M15｜先扩张，再收缩。也要允许删除</a></div></details><details ><summary>我还没有开始开发，怎样少走一次弯路</summary><p>我会先选一件将来真的会交给系统的任务。譬如接到一条陌生仓库的故障描述，最终我需要一个能在实际环境中确认有效、能说清影响范围的修复。我先画出自己愿意负责的判断，包括什么算业务恢复，哪些行为不可改变，哪些操作需要额外授权。搜索仓库、提出方案、试验实现的路留给模型。</p>
+      <div class="cross"><a href="editions/v0.2.0.html#s01">读完整推演 →</a><a href="methods.html#m03">M03｜为 LLM 构筑环境，从一次真实操作开始</a><a href="methods.html#m06">M06｜四个问题，找出反馈断在哪里</a><a href="methods.html#m13">M13｜RSI Ready：失败尚未发生时，什么值得留下</a></div></details></div></section>
+  </div><div class="wrap">
+  <section class="feature"><div class="section-head"><h2>延伸阅读</h2><a class="action " href="ideas.html">早期认识索引<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><a href="read/topics.html" class="row"><span class="meta">阶段认识　·　2026 . 12 . 27</span><div><h3>当我们开始将创造托付给 AI，选题本身就成为了一种能力</h3><p>尽可能开放求解空间，尽可能明确成功条件，尽可能降低错误被发现的成本。</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
+  <section><div class="section-head"><h2>实践手记</h2><a class="action " href="ideas.html#notes">更多记录<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><a href="read/forecast.html" class="row"><span class="meta">实践记录　·　2026 . 12 . 20</span><div><h3>程序改好了，结果却留在昨天</h3><p>三次会话都用完了 600 秒，只有一份交付能够直接接手。</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="read/papers.html" class="row"><span class="meta">反例　·　2026 . 12 . 20</span><div><h3>检查器放过了两篇文章的互换</h3><p>把结果故意改错，看看原来的验收办法还能不能认出它。</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="read/reader.html" class="row"><span class="meta">开放问题　·　2026 . 12 . 20</span><div><h3>保留一件检查工具，值得多花多久？</h3><p>两组都做对了，只有一组给后来的人留下了额外的检查。</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
+  <aside class="invitation"><h2>你的实践，有没有得出不同的结论？</h2><a class="action " href="contribute.html">分享实践与反例<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside></div></main>
+<footer><div class="wrap"><a class="brand signature" href="index.html">LJK<i></i></a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>

@@ -1,0 +1,140 @@
+body.praxis {--paper:#fbf8ef;--ink:#1b3537;--line:#dcd4c2;--accent:#ae4226}
+.dark body.praxis {--paper:#17282c;--ink:#faf4e7;--line:#415050;--accent:#f69870}
+.landscape {--bar:79px;--controls:88px}
+.pan {overflow:auto;scrollbar-width:thin;scrollbar-color:#a89979 #f6eddb;overscroll-behavior-x:contain}
+.painting {
+  position:relative;isolation:isolate;
+  height:clamp(550px,calc(100svh - var(--bar) - var(--controls)),60vw);
+  min-width:max(100%,1010px);
+  background:url(scroll.webp) center/100% 100% no-repeat;
+}
+.painting:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff6e6a6,transparent 45%)}
+.dark .painting:before {background:linear-gradient(90deg,#0b2025e8,#09252961 52%,#08262c52)}
+.painting canvas,.places {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.inscription {position:absolute;top:15%;left:5.5%;color:#182f30}
+.inscription h1 {font:800 clamp(54px,4.6vw,88px)/1.2 var(--serif);margin:24px 0 20px;letter-spacing:.02em}
+.inscription p {font-size:clamp(16px,1.21vw,21px);line-height:1.9;letter-spacing:.04em}
+.inscription .primary {margin-top:28px;height:48px;background:#193b3a;color:#fffaf0}
+.inscription .primary:hover {background:#a63920}
+.inscription #resume {margin-top:10px;font-size:14px;color:inherit}
+.dark .inscription,.dark .inscription .eyebrow {color:#fff7e7}
+.dark .inscription .primary {background:#fff6e5;color:#152c2f}
+.pin {
+  position:absolute;pointer-events:auto;transform:translate(-50%,-100%);display:flex;
+  flex-direction:column;gap:0;align-items:center;white-space:nowrap;
+}
+.pin span {
+  color:#1c3735;background:#fffaeaf5;border:1px solid #745a3459;
+  box-shadow:0 3px 12px #28180824,inset 0 0 0 3px #fff8e7,inset 0 0 0 4px #b5a38270;
+  font:700 clamp(17px,1.35vw,24px)/1.5 var(--serif);padding:9px 17px;border-radius:3px;
+  letter-spacing:.06em;transition:transform .22s;
+}
+.pin small {font:14px Georgia;color:#ad4222;margin-right:7px}
+.pin:after {content:"";width:1px;height:22px;background:#fffbec;box-shadow:0 1px 3px #26180d;order:1}
+.pin i {width:14px;height:14px;border-radius:50%;background:#c64622;border:2px solid #fffaeb;box-shadow:0 0 0 5px #fffaeb77,0 1px 9px #74332180;order:2;margin-bottom:-7px}
+.pin:hover span,.pin:focus-visible span {transform:translateY(-4px);background:#a7351c;color:white;box-shadow:0 3px 14px #38210d33}
+.pin:hover small,.pin:focus-visible small {color:inherit}
+.mapbar {height:var(--controls);display:flex;align-items:center;justify-content:space-between;width:89%;margin:auto}
+.layers-menu {display:flex;gap:clamp(18px,3vw,56px);align-items:center}
+.mapbar button {font-size:16px;letter-spacing:.04em}
+.layers-menu button {padding:12px 0;position:relative}
+.layers-menu button[aria-pressed=true] {color:var(--accent);font-weight:600}
+.layers-menu button[aria-pressed=true]:after {content:"";position:absolute;bottom:2px;left:25%;width:50%;height:2px;background:currentColor}
+#seek {border:1px solid var(--line);padding:12px 22px;border-radius:40px}
+#seek:hover {border-color:currentColor}
+.praxis footer {margin:0}
+.leaf {position:fixed;inset:0 0 0 auto;margin:0;border:0;background:var(--paper);color:var(--ink);width:min(620px,96vw);max-width:none;height:100dvh;max-height:none;padding:0;overscroll-behavior:contain;box-shadow:-15px 0 50px #17221f29}
+.leaf::backdrop {background:#0c252636}
+.leaf[open] {animation:unfold .25s ease-out}
+@keyframes unfold {from {transform:translateX(80px);opacity:.4}}
+.leaf-bar {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);padding:14px 7%;border-bottom:1px solid var(--line);z-index:1}
+.leaf-bar button {font-size:15px;min-height:36px}
+#dismiss {font-size:27px;justify-content:center;width:36px}
+#leaf-body {padding:36px 7% 64px}
+#leaf-body h2 {margin:12px 0;font-size:30px;text-wrap:balance}
+#leaf-body p {font-size:17px;line-height:1.9}
+#leaf-body small,.to-text,.branches a,#leaf-body .prose a {color:var(--accent);font-size:14px}
+.branches {margin:25px 0}
+.branches h3 {margin:32px 0 14px}
+.branches button,.branches a {display:flex;width:100%;justify-content:space-between;text-align:left;align-items:center;gap:16px;padding:15px 0;border-top:1px solid var(--line);font:600 19px/1.5 var(--serif)}
+.branches small {display:block;font:400 14px/1.8 var(--sans);margin-bottom:4px}
+#filter-map {width:100%;border:1px solid var(--line);padding:12px;font:inherit;background:var(--card);border-radius:6px;margin-top:12px}
+@media(max-width:900px) {
+  .landscape {--bar:67px;--controls:78px}
+  .painting {height:clamp(495px,calc(100svh - var(--bar) - var(--controls)),650px)}
+  .inscription {top:12%;left:4%}
+}
+@media(max-width:680px) {
+  .mapbar {width:92%;flex-wrap:wrap;justify-content:center;height:auto;gap:12px;padding:14px 0}
+  .layers-menu {width:100%;justify-content:space-around;gap:5px}
+  .mapbar button {font-size:14px;letter-spacing:0}
+  #seek {padding:8px 18px}
+  .painting {height:clamp(440px,calc(100svh - 195px),600px);min-width:970px}
+  .inscription {left:24px;top:14%}
+  .inscription h1 {font-size:47px}
+  .inscription p {font-size:15px}
+  .pin span {font-size:16px}
+  .leaf {width:100%}
+  #leaf-body h2 {font-size:25px}
+  #leaf-body {padding:24px 6% 50px}
+}
+@media(prefers-reduced-motion:reduce){.leaf[open] {animation:none}}
+.landscape {position:relative}
+.map-caption {display:flex;align-items:center;justify-content:center;gap:22px;position:absolute;bottom:calc(var(--controls) + 12px);left:50%;transform:translateX(-50%);font-size:14px;background:#fffaedeb;color:#233a39;padding:11px 17px;border-radius:5px;white-space:nowrap}
+.map-caption button {color:#a73c22}
+.leaf-actions {display:flex;align-items:center;gap:24px;margin:20px 0}
+.leaf-actions button {padding:9px 19px;background:var(--ink);color:var(--paper);border-radius:4px}
+.leaf-actions button:hover {background:var(--accent)}
+.glide {position:absolute;bottom:calc(var(--controls) + 14px);background:#fffaeddb;border-radius:50%;width:40px;height:40px;justify-content:center;color:#193b3a}
+.glide:first-child {left:14px}
+.glide:nth-child(2) {right:14px}
+.glide:disabled {opacity:.4;cursor:default}
+.narrow-tip {display:none}
+@media(max-width:1010px) {
+ .narrow-tip {display:inline}
+ .wide-tip {display:none}
+}
+@media(max-width:680px) {
+ .landscape {--controls:122px}
+ .map-caption {gap:8px;font-size:12px;padding:8px;bottom:calc(var(--controls) + 64px)}
+ .mapbar {min-height:122px}
+ .painting {height:clamp(462px,calc(100svh - 189px),550px)}
+}
+.pin small {font:500 13px var(--sans);padding-right:9px;border-right:1px solid #ba8d66}
+.pin em {font:400 13px var(--sans);color:#595447;margin-left:10px}
+.pin:hover em,.pin:focus-visible em {color:white}
+.pin span {font-size:clamp(20px,1.55vw,29px);padding:12px 20px}
+.focused.painting:before {background:#faf5e5d6}
+.focused.painting {min-width:1100px;min-height:580px}
+.focused .places {display:flex;flex-direction:column;justify-content:space-between;padding:5vh 3% 90px}
+.level {display:grid;grid-template-columns:12% 1fr;gap:1.5%}
+.level>button {font:700 20px var(--serif);color:#203939;justify-content:center;pointer-events:auto}
+.level>div {display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.level:last-child>div {grid-template-columns:repeat(6,1fr)}
+.concept {display:flex;flex-direction:column;gap:3px;background:#fffaf0;color:#223933;padding:8px 2px;font:600 16px/1.35 var(--serif);border:1px solid #bfb49d;border-radius:4px;pointer-events:auto}
+.concept small {color:var(--accent);font:13px Georgia}
+.concept.hub {background:#933d24;color:white}
+.concept.hub small {color:white}
+.concept.dim {color:#706c63;background:#ede9df}
+.dark .concept:not(.hub) small {color:#984623}
+@media(max-width:680px) {
+ .pin span {font-size:19px}
+ .focused .places {padding:20px 3% 104px}
+ .landscape:has(.focused) .map-caption {bottom:calc(var(--controls) + 13px)}
+ .landscape:has(.focused) .glide {bottom:calc(var(--controls) + 55px)}
+}
+@media(max-width:760px) {
+ .painting:not(.focused) {min-width:100%;height:clamp(530px,calc(100svh - var(--bar) - var(--controls)),850px);background-size:cover;background-position:58% center}
+ .painting:not(.focused):before {background:linear-gradient(160deg,#fff2d9 3%,#fff2d9bd 22%,transparent 58%)}
+ .dark .painting:not(.focused):before {background:linear-gradient(160deg,#102830 5%,#102830ab 25%,transparent 70%)}
+ .inscription {top:5%;left:6%}
+ .inscription h1 {font-size:clamp(32px,9vw,44px);margin:13px 0}
+ .inscription p {display:none}
+ .inscription .primary {height:38px;margin:0;font-size:14px;padding:0 14px}
+ .inscription #resume {background:var(--paper);color:var(--ink);padding:5px}
+ .pin span {font-size:17px;padding:10px 12px}
+ .pin:after {height:15px}
+ .pin:nth-child(1) {left:61%!important;top:52%!important}
+ .pin:nth-child(2) {left:40%!important;top:72%!important}
+ .pin:nth-child(3) {left:56%!important;top:92%!important}
+}

@@ -1,4 +1,4 @@
-import { edition, version, chapters, fullText, pathsHome, problems, explore, historyPage, indexEntries } from './content/praxis.mjs'
+import { edition, version, chapters, fullText, scrollHome, pathsHome, problems, explore, historyPage, indexEntries } from './content/praxis.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { objects } from './content/desk.mjs'
 import { author, projects, writing } from './content/portfolio.mjs'
@@ -44,8 +44,11 @@ const status = item => `<span class="meta">${caption(item)}${item.date ? '　·�
 function page(title, active, main, description, path) {
   const base = path.includes('/') ? '../' : './'
   const personal = Object.hasOwn(personalNav,active)
+  const classic = path === 'classic.html'
+  const panorama = path === 'praxis.html'
+  const projectHome = classic ? 'classic.html' : 'praxis.html'
   const links = Object.entries(active === 'about' ? {index:'书桌', praxis:'AI Praxis', about:'关于我'} : personal ? personalNav : nav).map(([id,name]) => {
-    const href = id === 'book' ? edition : id+'.html'
+    const href = id === 'book' ? edition : id === 'praxis' ? projectHome : id+'.html'
     return `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${name}</a>`
   }).join('')
   return `<!doctype html>
@@ -59,13 +62,12 @@ function page(title, active, main, description, path) {
 <link rel="icon" href="assets/${personal ? "initial" : "mark"}.svg">
 <link rel="stylesheet" href="assets/site.css">${personal ? '' : '\n<link rel="stylesheet" href="assets/praxis.css">'}
 <script src="assets/${active === 'index' ? 'desk' : 'site'}.js" defer></script>${personal ? '' : '\n<script src="assets/praxis.js" defer></script>'}
-</head>
+${panorama ? '<link rel="stylesheet" href="assets/scroll.css"><script src="assets/scroll.js" defer></script>' : ''}</head>
 ${active === 'index' ? '<body class="desk"><main aria-label="LJK 的互动书桌">'+main+'</main>' : `<body class="${personal ? "personal " : ""}${active}">
 <a class="skip" href="${path}#main">跳到正文</a>
 <header><div class="wrap bar">${personal ? signature : projectBrand}
 <nav id="navigation" aria-label="主导航">${links}</nav>
-<div class="tools">
-<button id="find" aria-label="搜索全站">${icon('search')}<span>搜索</span></button>
+<div class="tools">${active === 'praxis' ? '\n<a class="swap" href="'+(classic ? 'praxis.html' : 'classic.html')+'">⇄ '+(classic ? '山水长卷' : '经典版')+'</a>\n' : '\n'}<button id="find" aria-label="搜索全站">${icon('search')}<span>搜索</span></button>
 <button id="theme" aria-label="切换明暗模式">${icon('moon')}${icon('sun')}</button>
 <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>
 </div></div></header>
@@ -254,7 +256,8 @@ await save('index.html','个人主页','index',personalHome(),author.intro)
 await save('projects.html','项目与作品','projects',`<div class="wrap">${heading('项目与作品','从一个想弄明白的问题开始。')}${projectList()}</div>`,'个人创作与研究项目')
 await save('writing.html','文章','writing',`<div class="wrap narrow">${heading('文章','记录实践中的发现、反例和仍在思考的问题。')}${writing.map(row).join('')}</div>`,'文章与实践手记')
 await save('about.html','关于我','about',about(),author.intro)
-await save('praxis.html',book.title,'praxis',home(),'从基本认识、底层方法论与实践推演阅读 AI Praxis 个人白皮书。')
+await save('praxis.html',book.title+' · 山水长卷','praxis',scrollHome(),'在山水间探索认识、方法与实践的联系。')
+await save('classic.html',book.title+' · 经典版','praxis',home(),'从基本认识、底层方法论与实践推演阅读 AI Praxis 个人白皮书。')
 await save('practice.html','问题索引','practice',problems()+`<div class="wrap"><div class="cards">${cases.slice(0,3).map(card).join('')}</div>${cases.slice(3).map(row).join('')}</div>`,'从五十个问题追溯方法与实践。')
 await save(edition,book.title+' · '+version,'book',fullText(),'AI Praxis 个人白皮书 · '+version+' 候选稿')
 await save('methods.html','方法探索','methods',explore(),'从十五篇底层方法论回到现场。')

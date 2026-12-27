@@ -209,3 +209,56 @@ export const indexEntries = [
   ...chapters.map(ch=>({title:ch.heading,text:ch.body,url:edition+'#'+ch.id,label:labels[ch.parent]||'白皮书'})),
   ...questions.map(q=>({title:q.id.toUpperCase()+'｜'+q.text,text:q.check+' '+byId.get(q.method).heading,url:'practice.html#'+q.id,label:'问题'}))
 ]
+
+// 三层题签直接对应正文的三篇，数量与内容均来自原稿。
+const regions = [
+  ['基本认识','谁在求解，谁在改变条件，谁获得收益',foundations],
+  ['底层方法论','我现在会怎样做',methods],
+  ['具体实践知识','回到现场，我会先改变什么？以下是从个人经历出发写成的实践推演。',situations]
+].map(([name,question,list])=>[name,question,list.map(ch=>ch.id).join(' ')])
+
+export function scrollHome() {
+  const nodes = [...foundations,...methods,...situations].map(ch=>{
+    const related = []
+    if (roots[ch.id]) {
+      related.push([roots[ch.id],'基本认识 · 导读'])
+      for (const s of corresponding(ch.id)) {
+        related.push([s.id,s.body.includes('(#'+ch.id+')')?'原文回看此方法':'关联现场 · 导读'])
+      }
+    } else if (ch.parent==='foundations') {
+      for (const m of methods.filter(m=>roots[m.id]===ch.id)) related.push([m.id,'关联方法 · 导读'])
+    } else {
+      for (const match of ch.body.matchAll(/\(#([mf]\d+)\)/g)) related.push([match[1],'原文回看'])
+      for (const m of methods.filter(m=>trails[m.id]?.includes(ch.id))) related.push([m.id,'关联方法 · 导读'])
+    }
+    const index=methods.indexOf(ch)
+    const short=index>=0 ? methodNames[index] : ({
+      f01:'智能生产力',f02:'人、模型与环境',f03:'人的位置',f04:'时位',f05:'调查与实践',
+      s01:'开发前的选择',s02:'反复调优 Skill',s03:'验收与交付',s04:'旧流程的去留',s05:'值得做的事',s06:'写作与选题'
+    })[ch.id]
+    return {id:ch.id,title:ch.title,short,body:render(ch.body),related,example:examples[ch.id]}
+  })
+  const assigned=regions.flatMap(region=>region[2].split(' '))
+  if (assigned.length!==nodes.length || nodes.some(node=>!assigned.includes(node.id))) throw Error('长卷分区未覆盖原稿')
+  const data=JSON.stringify({nodes,regions,questions,edition}).replaceAll('<','\\u003c')
+  return `<div class="landscape">
+    <div class="pan"><div class="painting">
+      <div class="inscription">
+        <div class="eyebrow">个人白皮书 <span></span> ${version} 候选稿</div>
+        <h1>AI 时代的<br>认识与实践</h1>
+        <p><span class="wide-tip">点选山水间的题签，</span><span class="narrow-tip">向左滑动，点选题签，</span><br>沿着问题，探寻认识之间的联系。</p>
+        <a class="action primary" href="${edition}">阅读全文　→</a>
+        <a id="resume" hidden></a>
+      </div>
+      <canvas aria-hidden="true"></canvas><div class="places"></div>
+    </div></div>
+    <div class="map-caption" hidden><button id="overview">显示全部关联</button><span>实线 · 原文回看　 虚线 · 编辑导读</span></div>
+    <div class="mapbar"><button class="glide" aria-label="向左展开长卷">←</button><button class="glide" aria-label="向右展开长卷">→</button>
+      <div class="layers-menu" role="group" aria-label="切换长卷层次">
+      ${['山水长卷','三层关系图'].map((name,i)=>`<button data-layer="${i?'graph':'all'}">${name}</button>`).join('')}</div>
+      <button id="seek">从问题出发　↗</button>
+    </div>
+    <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 返回</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
+    <script id="scroll-data" type="application/json">${data}</script>
+  </div>`
+}
