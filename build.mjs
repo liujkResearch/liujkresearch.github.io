@@ -1,4 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises'
+import { objects } from './content/desk.mjs'
+import { author, projects, writing } from './content/portfolio.mjs'
 import { book } from './content/book.mjs'
 import { cases } from './content/practice.mjs'
 import { ideas as methods } from './content/ideas.mjs'
@@ -11,7 +13,8 @@ const current = editions.at(-1)
 const articles = [...cases, ...ideas, ...notes]
 const items = new Map([...editions, ...articles].map(item => [item.id, item]))
 if (items.size !== editions.length + articles.length) throw Error('内容编号重复')
-const nav = { index:'首页', book:'白皮书', practice:'实践问题', ideas:'认识索引', history:'演进记录' }
+const personalNav = { index:'首页', projects:'项目与作品', writing:'文章', about:'关于我' }
+const nav = { praxis:'项目首页', book:'白皮书', practice:'实践问题', ideas:'认识索引', history:'演进记录' }
 const git = 'https://github.com/liujkResearch/liujkresearch.github.io'
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths = {
@@ -28,7 +31,8 @@ const paths = {
 }
 const icon = name => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 const mark = '<svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>'
-const brand = `<a class="brand" href="index.html">${mark}AI Praxis</a>`
+const signature = `<a class="brand signature" href="index.html">${author.name}<i></i></a>`
+const projectBrand = `<div class="identity">${signature}<a class="brand" href="praxis.html">${mark}AI Praxis</a></div>`
 const action = (href, label, type='') => `<a class="action ${type}" href="${href}">${label}${icon('arrow')}</a>`
 const url = item => item.sections ? 'editions/'+item.id+'.html' : 'read/'+item.id+'.html'
 const section = (label, href, link) => `<div class="section-head"><h2>${label}</h2>${href ? action(href,link) : ''}</div>`
@@ -39,7 +43,8 @@ const status = item => `<span class="meta">${caption(item)}${item.date ? '　·�
 
 function page(title, active, main, description, path) {
   const base = path.includes('/') ? '../' : './'
-  const links = Object.entries(nav).map(([id,name]) => {
+  const personal = Object.hasOwn(personalNav,active)
+  const links = Object.entries(personal ? personalNav : nav).map(([id,name]) => {
     const href = id === 'book' ? url(current) : id+'.html'
     return `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${name}</a>`
   }).join('')
@@ -49,15 +54,15 @@ function page(title, active, main, description, path) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="${base}">
-<title>${escape(title)} · AI Praxis</title>
+<title>${escape(title)} · ${personal ? author.name : "AI Praxis"}</title>
 <meta name="description" content="${escape(description)}">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/${personal ? "initial" : "mark"}.svg">
 <link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<script src="assets/${active === 'index' ? 'desk' : 'site'}.js" defer></script>
 </head>
-<body class="${active}">
+${active === 'index' ? '<body class="desk"><main aria-label="LJK 的互动书桌">'+main+'</main>' : `<body class="${personal ? "personal " : ""}${active}">
 <a class="skip" href="${path}#main">跳到正文</a>
-<header><div class="wrap bar">${brand}
+<header><div class="wrap bar">${personal ? signature : projectBrand}
 <nav id="navigation" aria-label="主导航">${links}</nav>
 <div class="tools">
 <button id="find" aria-label="搜索全站">${icon('search')}<span>搜索</span></button>
@@ -65,9 +70,9 @@ function page(title, active, main, description, path) {
 <button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation">${icon('menu')}</button>
 </div></div></header>
 <main id="main">${main}</main>
-<footer><div class="wrap">${brand}<span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="${git}">GitHub ↗</a></div></footer>
+<footer><div class="wrap">${signature}<span>liujkResearch</span>${personal ? '<a href="about.html">关于我</a>' : '<a href="contribute.html">分享实践与反例</a>'}<a href="${personal ? author.profile : git}">GitHub ↗</a></div></footer>
 <dialog id="search"><form method="dialog"><label for="query">${icon('search')}</label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭">${icon('close')}</button></form><div id="results"></div></dialog>
-<div role="status" id="message"></div>
+<div role="status" id="message"></div>`}
 </body></html>`
 }
 
@@ -86,12 +91,48 @@ function group(title, list, id) {
   return `<section id="${id}">${section(title)}${list.map(row).join('')}</section>`
 }
 
+function projectList() {
+  return projects.map(project => `<a class="project" href="${project.href}">
+    <img src="${project.image}" alt="">
+    <div><span class="meta">${project.kind}</span>
+    <h3>${project.name}</h3><h4>${project.subtitle}</h4>
+    <p>${project.description}</p><span class="action">进入项目 ${icon('arrow')}</span></div>
+  </a>`).join('')
+}
+
+function personalHome() {
+  const links = objects.map(({title,href,pin,outline}) => {
+    const [x,y] = pin
+    const path = outline.split(' ').map(point => {
+      const [left,top] = point.split(',')
+      return (left / 17.74)+'% '+(top / 8.87)+'%'
+    }).join(',')
+    return `<a class="object" href="${href}" aria-label="${title}" style="--shape:polygon(${path});--x:${x/17.74}%;--y:${y/8.87}%"><i></i></a>`
+  }).join('\n')
+  return `<div class="room"><div class="scene">
+    <img src="assets/studio.webp" width="1774" height="887" alt="LJK 的书桌，台灯、书本、电脑和一只望向山间的猫" draggable="false">
+    ${links}
+  </div></div>
+  <a class="destination" hidden tabindex="-1"></a>
+  <p class="guide"><span>将鼠标悬停在物品上，点击探索我的作品</span><span>左右滑动书桌，轻触物品查看，再点进入</span></p>`
+}
+
+function about() {
+  return `<div class="wrap narrow">${heading('关于我', '你好，我是 '+author.name+'。')}
+  <div class="prose"><p>我想弄明白，当一个人可以把想法交给 AI 去尝试，哪些原本做不到的事会变得可行？还有哪些判断，需要自己来做？</p>
+  <p>有时我从一个很小的问题开始。比如，AI 交来一份看似正确的结果，我怎样才能看出它错在哪里？我会试着改变一个条件，看看答案跟着发生了什么变化。</p>
+  <p>我把这些尝试写进了第一个项目 <a href="praxis.html">AI Praxis</a>。有些想法还在形成，有些已经被后来的实践改变。这里也会收录我在其他方向的创作。</p>
+  <h2>交流</h2><p>如果你有不同的经验，欢迎带着当时的条件和实际结果来交流。</p>
+  <div class="choices">${action('contribute.html','分享实践与反例')}<a href="${author.profile}">GitHub ↗</a></div>
+  </div></div>`
+}
+
 function home() {
   return `<div class="hero"><div class="wrap cover">
   <div class="eyebrow">个人白皮书 <span></span> 第 ${current.id} 版</div>
   <h1>${current.title.replace("的认识","的<br>认识")}</h1>
   <p>我把 AI 视为一种新的生产力。通过真实的实践，<br>重新认识世界，也重新认识自己所处的位置。</p>
-  <div class="choices">${action(url(current),'阅读白皮书','primary')}<a class="action" href="index.html#problems">从问题出发${icon('down')}</a></div>
+  <div class="choices">${action(url(current),'阅读白皮书','primary')}<a class="action" href="praxis.html#problems">从问题出发${icon('down')}</a></div>
   </div></div>
   <div class="wrap home">
   <section id="problems">${section('从问题出发','practice.html','全部问题')}<div class="cards">${cases.slice(0,3).map(card).join('')}</div></section>
@@ -194,8 +235,8 @@ function format(text) {
 function reader(item) {
   const book = item.sections
   const id = item.id
-  const top = nav[category(item)]
-  const href = book ? 'history.html' : category(item)+'.html'
+  const top = writing.includes(item) ? "文章" : nav[category(item)]
+  const href = book ? 'history.html' : writing.includes(item) ? 'writing.html' : category(item)+'.html'
   const toc = book ? book.map(([anchor,name],i) => `<a href="${url(item)}#${anchor}"><span>0${i+1}</span>${name}</a>`).join('') : ''
   const text = book ? book.map(([anchor,name,body],i)=>`<section id="${anchor}"><div class="chapter">第 ${i+1} 章</div><h2>${name}</h2>${prose(body,item)}</section>`).join('') : prose(item.body,item)
   const links = book ? ['skill','trust','busy'] : item.related
@@ -204,12 +245,13 @@ function reader(item) {
   <aside><a class="back" href="${href}">← ${book ? '演进记录' : top}</a>
   ${toc ? '<nav aria-label="章节目录">'+toc+'</nav>' : ''}
   <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share">${icon('link')}<span>复制链接</span></button></div></aside>
-  <article data-id="${id}"><div class="article-head">${status(item)}<h1>${item.title}</h1>${item === topics ? '<div class="byline">liujkResearch</div>' : '<p>'+item.intro+'</p>'}
+  <article data-id="${id}"><div class="article-head">${status(item)}<h1>${item.title}</h1>${item === topics ? '<div class="byline">LJK　·　<a href="praxis.html">AI Praxis</a></div>' : '<p>'+item.intro+'</p>'}
   ${book ? '<div class="byline">liujkResearch　·　<a href="history.html">研究条件与演进记录</a></div>' : ''}
   </div>
   ${toc ? '<details class="mobile-toc"><summary>章节目录</summary>'+toc+'</details>' : ''}
   <div class="prose">${text}${item.prompt && !item.body.includes('!prompt') ? prompt(item) : ''}</div>
   ${item === topics ? topicExercise : ''}
+  ${writing.includes(item) ? action("praxis.html","相关项目 · AI Praxis") : ""}
   <div class="related"><h2>${book ? '从你的问题继续' : '相关阅读'}</h2>${links.map(id=>action(url(items.get(id)),items.get(id).title)).join('')}</div>
   <aside class="invitation"><h2>你有不同的发现吗？</h2>${action('contribute.html?from='+id,'分享实践与反例')}</aside>
   </article></div>`
@@ -217,12 +259,16 @@ function reader(item) {
 
 for (const dir of ['editions','read']) await mkdir(dir, {recursive:true})
 const save = (path,...args) => writeFile(path, page(...args,path).replace(/^ +$/gm, ''))
-await save('index.html',current.title,'index',home(),current.intro)
+await save('index.html','个人主页','index',personalHome(),author.intro)
+await save('projects.html','项目与作品','projects',`<div class="wrap">${heading('项目与作品','从一个想弄明白的问题开始。')}${projectList()}</div>`,'个人创作与研究项目')
+await save('writing.html','文章','writing',`<div class="wrap narrow">${heading('文章','记录实践中的发现、反例和仍在思考的问题。')}${writing.map(row).join('')}</div>`,'文章与实践手记')
+await save('about.html','关于我','about',about(),author.intro)
+await save('praxis.html',current.title,'praxis',home(),current.intro)
 await save('practice.html','实践问题','practice',`<div class="wrap">${heading('实践问题','从最近一次卡住的地方出发，找一个可以亲自验证的办法。')}<div class="cards">${cases.slice(0,3).map(card).join('')}</div>${group('更多问题',cases.slice(3),'more')}</div>`,'从问题出发，寻找下一次实践的方向。')
 await save('ideas.html','认识索引','ideas',`<div class="wrap narrow">${heading('认识索引','有些办法已经用于实际工作，有些判断还需要新的证据。')}<div class="choices"><a href="ideas.html#methods">方法与判断 ↓</a><a href="ideas.html#notes">实践手记 ↓</a></div>${group('方法与判断',ideas,'methods')}${group('实践手记',notes,'notes')}</div>`,'方法、研究设想、实践记录与反例。')
 await save('history.html','演进记录','history',archive(),'记录每一版的条件、判断与变化。')
 await save('contribute.html','分享实践与反例','contribute',feedback,'整理自己的实践和反馈。')
-for (const item of items.values()) await save(url(item),item.title,category(item),reader(item),item.intro)
+for (const item of items.values()) await save(url(item),item.title,writing.includes(item) ? "writing" : category(item),reader(item),item.intro)
 const entries = articles.map(item => ({
   title:item.title, url:url(item), label:caption(item), text:[item.intro,item.keywords,item.body].join(' ')
 }))
@@ -232,5 +278,6 @@ for (const edition of editions) {
     entries.push({title, url:url(edition)+'#'+id, label:'白皮书', text})
   }
 }
+entries.push(...projects.map(project => ({title:project.name, url:project.href, label:project.kind, text:project.subtitle+' '+project.description})))
 await writeFile('assets/search.json',JSON.stringify(entries))
 await writeFile('assets/mark.svg',mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#182b33'))

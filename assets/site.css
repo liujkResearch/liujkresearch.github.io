@@ -305,3 +305,109 @@ textarea {min-height:120px;resize:vertical;line-height:1.7}
   .matrix th {font-size:14px}
   .matrix th:first-child {width:22%}
 }
+
+/* Personal site */
+.brand.signature {font: bold 36px/1 Georgia,serif;letter-spacing:-2px;gap:4px}
+.signature i {width:8px;height:8px;border-radius:50%;background:#d25230;align-self:flex-end;margin-bottom:5px}
+.identity {display:flex;gap:19px;align-items:center}
+.identity .signature {font-size:25px}
+.identity .signature i {width:6px;height:6px}
+.identity .brand + .brand {border-left:1px solid var(--line);padding-left:18px;font-size:23px}
+.identity svg {width:30px}
+.personal .wrap:not(.reader,.narrow) {max-width:1140px}
+.project {display:grid;grid-template-columns:52% 48%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.project>div {padding:34px 8%}
+.project img {width:100%;height:100%;min-height:0;object-fit:cover;object-position:86% 50%}
+.project h3 {font:bold 38px/1.2 Georgia,serif;letter-spacing:-1.5px;margin:12px 0 5px}
+.project h4 {font: bold 22px var(--serif);margin:0}
+.project p {font-size:16px;max-width:100%;margin:14px 0 20px;line-height:1.8}
+.project:hover {border-color:#beab9c}
+.project .action {color:var(--accent)}
+.about .prose a {color:var(--accent)}
+@media(min-width:901px) and (max-width:1180px) {
+  .identity {gap:12px}
+  .identity .brand + .brand {padding-left:12px}
+  header nav {gap:21px;font-size:15px}
+  .tools {gap:14px}
+}
+@media(max-width:900px) {
+  .project>div {padding:24px}
+  .project {grid-template-columns:46% 54%}
+  .project img {object-position:79% center}
+}
+@media(max-width:680px) {
+  .brand.signature {font-size:30px}
+  .identity .signature {font-size:20px}
+  .identity,.identity .brand {gap:6px}
+  .identity .brand + .brand {padding-left:7px;font-size:18px}
+  .identity svg {width:22px}
+  .identity + nav + .tools {gap:12px}
+  .project {display:block}
+  .project img {display:block;height:auto;aspect-ratio:2/1;object-position:88% center}
+  .project h3 {font-size:31px}
+  .project h4 {font-size:20px}
+}
+
+.desk {background:#fff;overflow:hidden}
+.desk main {height:100dvh;display:grid;place-content:center;position:relative}
+.room {width:100vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;perspective:1800px}
+.scene {
+  position:relative;
+  width:min(93vw,158dvh,1900px);
+  aspect-ratio:2;
+  margin:4dvh auto;
+  transform-style:preserve-3d;
+  transition:transform .45s ease-out;
+}
+.scene img {display:block;width:100%;height:auto;user-select:none}
+.object,.object:before {
+  position:absolute;inset:0;
+  clip-path:var(--shape);
+}
+.object {transform:translateZ(1px);transition:transform .32s ease-out;outline:none}
+.object:before {
+  content:"";background:url(studio.webp) center/100% 100%;
+  transition:filter .3s;
+}
+.object.raised {
+  transform:translateZ(24px) translateY(-3px);
+  z-index:2;
+}
+.raised:before {filter:sepia(.35) contrast(1.06) brightness(1.1)}
+.object i {
+  position:absolute;top:var(--y);left:var(--x);
+  width:13px;height:13px;border-radius:50%;background:#d34c26;
+  border:2px solid white;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 6px #ffffff70,0 1px 8px #35180866;
+  transition:transform .3s;
+}
+.object i:before {
+  content:"";position:absolute;inset:-8px;border:1px solid #dc633d;
+  border-radius:50%;animation:signal 3.6s infinite ease-out
+}
+@keyframes signal {from {scale:.55;opacity:1} 65%,to {scale:1.55;opacity:0}}
+.raised i {transform:translate(-50%,-50%) scale(1.4)}
+.raised i:before {animation:none}
+.destination {
+  position:fixed;transform:translateX(-50%);background:#202b2e;color:white;
+  line-height:1.5;white-space:nowrap;padding:10px 17px;border-radius:6px;
+  font-size:15px;box-shadow:0 4px 18px #1f22232b;
+}
+.destination:hover {color:white}
+@media (pointer:fine) {
+  .destination {pointer-events:none}
+}
+.guide {position:absolute;bottom:5dvh;left:0;width:100%;text-align:center;color:#555b59;font-size:15px;letter-spacing:.09em;pointer-events:none}
+.guide span+span {display:none}
+@media(max-aspect-ratio: 1/1) {
+  .scene {width:max(95vw,min(112dvh,1000px));margin-inline:5vw}
+  .guide {bottom:12dvh}
+}
+@media(pointer:coarse),(max-width:680px) {
+  .guide span:first-child {display:none}
+  .guide span+span {display:block;font-size:14px;letter-spacing:.03em}
+}
+@media(prefers-reduced-motion:reduce) {
+  .object i:before {animation:none}
+  .object.raised {transform:none}
+}
