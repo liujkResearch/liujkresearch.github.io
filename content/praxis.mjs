@@ -240,30 +240,31 @@ export function scrollHome() {
   })
   const assigned=regions.flatMap(region=>region[2].split(' '))
   if (assigned.length!==nodes.length || nodes.some(node=>!assigned.includes(node.id))) throw Error('长卷分区未覆盖原稿')
-  const data=JSON.stringify({nodes,regions,questions,edition}).replaceAll('<','\\u003c')
+  const data=JSON.stringify({nodes,regions,questions,edition,preface:render(byId.get("preface").body)}).replaceAll('<','\\u003c')
   return `<div class="landscape">
-    <div class="pan"><div class="painting">
-      <img class="vista" src="assets/journey-0.webp" alt="云崖上的石刻、山间的藏书阁与渡口的石碑">
-      <svg class="trail" viewBox="0 0 918 428" aria-hidden="true">
-        <path d="M177 186 Q148 204 114 190 L167 210 211 225 237 250 282 257 442 263"/>
-        <path d="M442 263 L575 262 Q594 266 613 300 L647 321 Q667 348 707 351 L764 366 812 361"/>
-      </svg>
+    <div class="pan"><div class="painting" data-scene="0">
+      <img class="vista" src="assets/landscape-0.webp" alt="朱日照见云中孤亭、林间书院与柳下渡口，松下一人望向孤帆">
       <div class="places"></div>
     </div></div>
-    <div class="paths" hidden></div>
     <div class="mapbar">
       <div class="caption">
+        <small>AI PRAXIS　/　${version}</small>
         <h1>AI 时代的认识与实践</h1>
+      </div>
+      <div class="directions">
         <span class="hint" aria-live="polite"></span>
+        <div class="way">
+          <button class="glide" aria-label="向左展开长卷">←</button>
+          <button id="home-map" hidden>返回全景</button>
+          <button id="guide" aria-pressed="false">加深浮雕</button>
+          <button id="contents">三篇目录</button>
+          <button id="seek">从问题出发</button>
+          <button class="glide" aria-label="向右展开长卷">→</button>
+        </div>
       </div>
-      <div class="way">
-        <button class="glide" aria-label="向左展开长卷">←</button>
-        <button id="home-map" hidden>返回全景</button>
-        <button id="contents">三篇目录</button>
-        <button class="glide" aria-label="向右展开长卷">→</button>
-      </div>
-      <div class="read-actions"><a href="${edition}">阅读全文 ↗</a><a id="resume" hidden></a><button id="seek">从问题出发 ↗</button></div>
+      <div class="read-actions"><a href="${edition}">阅读全文　↗</a><a id="resume" hidden></a></div>
     </div>
+    <div class="paths" hidden></div>
     <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 返回</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
     <script id="scroll-data" type="application/json">${data}</script>
   </div>`

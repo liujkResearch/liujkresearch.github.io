@@ -1,5 +1,5 @@
 ;(() => {
-const {nodes,regions,questions,edition}=JSON.parse(select('#scroll-data').textContent)
+const {nodes,regions,questions,edition,preface}=JSON.parse(select('#scroll-data').textContent)
 const chaptersById=new Map(nodes.map(item=>[item.id,item]))
 const panel=select('.leaf')
 const body=select('#leaf-body')
@@ -15,45 +15,45 @@ const vista=select('.vista')
 const hint=select('.hint')
 const paths=select('.paths')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-const scenes=['山水长卷','云崖石刻','阁中藏卷','渡口行舟']
-const instructions=['点选崖壁、匾额或石碑，走入三篇','点选石刻，阅读五项基本认识','每卷三题，点选一行阅读方法','点选船帆，阅读六则实践推演']
-// Coordinates in the original paintings, normalized to 918 × 428.
-// Each inscription specifies its center, hit area and type size.
-const surfaces=[
- [[179,111,97,151,27],[445,179,176,40,21],[816,256,76,159,19]],
- [[112,222,80,146,21],[287,250,80,148,16],[455,224,99,174,21],[614,256,83,133,21],[813,239,80,142,20]],
- [181,320,459,598,737].flatMap(x=>[30,0,-30].map(dx=>[x+dx,191,30,204,14])),
- [[102,215,96,128,15],[253,230,83,104,12],[384,208,89,125,16],[541,235,79,96,12],[675,214,79,112,14],[822,231,85,104,14]]
+const touch=matchMedia('(pointer:coarse)')
+const guide=select('#guide')
+// Each point uses percentages of its uncropped painting. The action is a scene
+// number for travel, or a reading identifier for the leaf.
+const scenes=[
+ {name:'AI 时代的认识与实践',center:74.5,spots:[
+  [67.6,8.9,6.8,16,'朱日','基本认识','region0'],
+  [41.4,24,8,14,'孤亭','时位与演进',1],
+  [89,32,10,16,'书院','底层方法论',2],
+  [65.6,87.4,10,15,'渡口','具体实践知识',3],
+  [85.6,71.6,6,15,'观山人','作者自述','author']
+ ]},
+ {name:'山巅孤亭',center:28,spots:[
+  [24,48,17,36,'孤亭','认识演进','history'],
+  [81.5,11,7.8,18,'朱日','基本认识','region0'],
+  [35.9,50,6,24,'远眺者','时位','f04'],
+  [64.3,50,12,14,'江流','去渡口',3]
+ ]},
+ {name:'林间书院',center:79,spots:[
+  [84.4,52,7.7,21,'灯下','底层方法论','region1'],
+  [78,54,5,12,'案头书','构筑环境','m03'],
+  [65.7,67.4,8,15,'流水','反馈条件','m06'],
+  [11.6,25,8,16,'远亭','去孤亭',1]
+ ]},
+ {name:'柳下渡口',center:62,spots:[
+  [56.5,68,21,21,'乌篷船','具体实践知识','region2'],
+  [76,38,15,17,'石桥','问题索引','seek'],
+  [68,59,6,19,'行者','反复调优 Skill','s02'],
+  [14.2,45,8,15,'远帆','值得做的事','s05']
+ ]}
 ]
-const images=surfaces.map((_,i)=>{
+const images=scenes.map((_,i)=>{
   const img=new Image()
-  img.src='assets/journey-'+i+'.webp'
+  img.src='assets/landscape-'+i+'.webp'
   return img
 })
 let scene=0,trip=0
-const offsets=[0,0,0,0]
-function place(box,caption,attrs){
-  const [x,y,w,h,size]=box
-  const el=document.createElement('button')
-  Object.assign(el.dataset,attrs)
-  el.className=attrs.visit?'gate':'concept'
-  el.style.cssText='left:'+x/9.18+'%;top:'+y/4.28+'%;width:'+w/9.18+'%;height:'+h/4.28+'%;--size:'+size/9.18+'cqw'
-  const ch=chaptersById.get(attrs.go)
-  if(ch){
-    const number=document.createElement('small')
-    number.textContent=ch.id.toUpperCase()
-    el.append(number)
-    el.setAttribute('aria-label',ch.title)
-  }
-  el.append(document.createTextNode(caption))
-  const explain=()=>hint.textContent=ch?ch.title:scenes[attrs.visit]+'　·　'+regions[attrs.visit-1][2].split(' ').length+' 节'
-  el.onpointerenter=el.onfocus=explain
-  el.onpointerleave=el.onblur=guide
-  places.append(el)
-}
-function guide(){
-  hint.textContent=(viewport.scrollWidth>viewport.clientWidth+1?'左右滑动 · ':'')+instructions[scene]
-}
+const offsets=[]
+const home=select('#home-map')
 function updatePan(){
   const max=viewport.scrollWidth-viewport.clientWidth
   all('.glide').forEach((el,i)=>{
@@ -61,13 +61,167 @@ function updatePan(){
     el.disabled=i?viewport.scrollLeft>=max-1:viewport.scrollLeft<=1
   })
 }
+// Paths follow the brushwork in each painting. Even-odd winding keeps the
+// pavilion windows and bridge arch open. Coordinates are half-size art units.
+const cuts=[
+ [
+  'M653 35.3a17.9 17.9 0 1 0 35.8 0a17.9 17.9 0 1 0 -35.8 0',
+  'M394 91Q402 92 409 84Q415 91 424 91L420 96V104L431 107L427 109L410 108L392 111L389 108L398 104V96Z',
+  'M846 123L863 119L872 113L879 115L884 111L900 120L904 119L898 125V134L892 138L884 136L878 132L871 134L866 129L855 127Z',
+  'M637 345L640 345L640 348L648 347V343H650V346L661 344V341H664V349L660 350L650 352V356H648V352L640 353V356H638Z',
+  'M844 266L848 264L851 266L849 271Q853 273 855 281L868 288L859 287L864 291L859 293L853 290L858 299L842 300L840 281L843 273L846 271Z'
+ ],[
+  'M134 117Q138 132 193 115L232 89L234 81L239 69L245 72L248 88Q275 110 308 120L314 115Q319 130 353 123Q352 140 325 146V246L290 258L209 264L152 252V243L161 241V219H165V145Q133 138 134 117ZM173 156H203V214L173 217ZM212 158H222V211H212ZM230 159H288V211H230ZM297 156H317V214L297 212Z',
+  'M760.6 45a21 21 0 1 0 42 0a21 21 0 1 0 -42 0',
+  'M338 178L342 176L345 180L343 187L347 190L351 201L379 214L362 212L368 218L351 215L354 224H336L332 203L334 192L339 187Z',
+  'M561 192Q606 196 630 192L650 199L678 211Q650 228 611 229L575 241L547 232Z'
+ ],[
+  'M798 201Q803 197 808 201L809 212L805 215L805 220L809 224H797L801 220L801 215L797 212Z M818 251V232L809 218L816 213L822 216L829 206L827 199L833 195L837 202L836 206L844 213L843 251Z',
+  'M738 213H758V218H766V226H738Z',
+  'M592 238L598 236L627 246L631 269Q663 268 663 276L666 298Q647 309 607 302L604 276Q604 271 627 269L624 254L603 248L601 282H596V247L592 245Z',
+  'M101 99L111 93L121 99L119 104L129 109L121 117L110 115L101 120L92 114L96 107L104 104Z'
+ ],[
+  'M418 278L467 279L468 261H482V278L517 277Q522 249 542 244L621 237Q643 237 646 253L649 277L645 278L645 271L630 272L629 286L598 292L594 309L540 314L483 309L483 318L468 317L467 307Q440 308 418 278Z',
+  'M666 164Q695 154 712 142Q742 129 772 143L806 159L783 181L770 185Q768 155 741 154Q720 154 721 185H701L693 173Z',
+  'M650 219L655 216L659 221L657 226L662 230L669 244L688 258L680 258L675 263L666 260L675 273L666 278L654 280L646 257L648 232L653 226Z',
+  'M128 189L134 187L134 178L139 181V187L141 188L138 191H130Z'
+ ]
+]
+const paperLayers=[]
+let pointer=null,frame=0
+function cutPaper(el,i){
+  const image=images[scene]
+  const width=scene?960:992, height=width*image.naturalHeight/image.naturalWidth
+  const path=cuts[scene][i]
+  // Use the path bounds rather than the touch target to position the paper.
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const shape=document.createElementNS(svg.namespaceURI,'path')
+  shape.setAttribute('d',path)
+  svg.append(shape)
+  svg.style.cssText='position:absolute;visibility:hidden;width:1px;height:1px'
+  painting.append(svg)
+  const box=shape.getBBox()
+  svg.remove()
+  const pad=4,x=box.x-pad,y=box.y-pad,w=box.width+2*pad,h=box.height+2*pad
+  const layer=document.createElement('canvas')
+  layer.setAttribute('aria-hidden','true')
+  layer.width=Math.ceil(w*3)
+  layer.height=Math.ceil(h*3)
+  layer.style.cssText='left:'+x/width*100+'%;top:'+y/height*100+'%;width:'+w/width*100+'%;height:'+h/height*100+'%'
+  const ctx=layer.getContext('2d')
+  ctx.scale(layer.width/w,layer.height/h)
+  ctx.translate(-x,-y)
+  const outline=new Path2D(path)
+  ctx.lineJoin='round'
+  const cloud=scene===1&&i===3
+  ctx.strokeStyle=cloud?'transparent':'#957659'
+  ctx.lineWidth=1.35
+  ctx.translate(0,.65)
+  ctx.stroke(outline)
+  ctx.translate(0,-.65)
+  ctx.strokeStyle=cloud?'transparent':'#f8dfb7'
+  ctx.lineWidth=1.15
+  ctx.stroke(outline)
+  ctx.clip(outline,'evenodd')
+  ctx.drawImage(image,0,0,width,height)
+  if(cloud){
+    ctx.globalCompositeOperation='destination-in'
+    const fade=ctx.createRadialGradient(615,212,3,615,212,25)
+    fade.addColorStop(0,'#000')
+    fade.addColorStop(1,'transparent')
+    ctx.fillStyle=fade
+    ctx.fillRect(x,y,w,h)
+  }
+  const base=layer.cloneNode()
+  base.className='underlay'
+  const dark=base.getContext('2d')
+  dark.drawImage(layer,0,0)
+  dark.globalCompositeOperation='source-in'
+  dark.fillStyle='#423323'
+  dark.fillRect(0,0,base.width,base.height)
+  layer.className='cutout'
+  places.before(base,layer)
+  paperLayers.push({el,layer,x:(x+w/2)/width,y:(y+h/2)/height,extent:Math.max(w,h),dx:0,dy:0,k:0})
+}
+function requestMotion(){
+  if(!frame)frame=requestAnimationFrame(updatePaper)
+}
+function updatePaper(){
+  frame=0
+  const rect=painting.getBoundingClientRect()
+  const moving=pointer&&!reduced.matches&&!panel.open
+  const px=moving?(pointer.x-rect.left)/rect.width:0
+  const py=moving?(pointer.y-rect.top)/rect.height:0
+  let settling=false
+  for(const paper of paperLayers){
+    const {el,layer,x,y,extent}=paper
+    const active=el.classList.contains('reveal')
+    const dx=moving?(px-x)*rect.width:0,dy=moving?(py-y)*rect.height:0
+    const reach=Math.max(110,Math.min(230,extent+92))
+    const distance=Math.hypot(dx,dy)
+    const near=moving?Math.max(0,1-distance/reach):0
+    const pull=near*near*(3-2*near)
+    const depth=places.classList.contains('show')?1.6:1
+    const aim=active?1:.58*pull
+    const tx=moving?(px-.5)*2.4+dx*pull*.062:0
+    const ty=moving?(py-.5)*1.7+dy*pull*.049:0
+    for(const [key,value] of [['dx',tx],['dy',ty],['k',aim]]){
+      const diff=value-paper[key]
+      if(!reduced.matches&&Math.abs(diff)>.002){paper[key]+=diff*.145;settling=true}
+      else paper[key]=value
+    }
+    const k=paper.k
+    const rise=reduced.matches?1:depth*1.05+k*2.7
+    const scale=1+Math.min(.12,2/extent)*depth+Math.min(.25,7/extent)*k
+    layer.style.transform='perspective(750px) translate3d('+paper.dx+'px,'+(paper.dy-rise)+'px,0) rotateX('+(-paper.dy*1.25)+'deg) rotateY('+(paper.dx*1.3)+'deg) scale('+scale+')'
+    layer.style.filter='drop-shadow(0 '+(rise+1.4)+'px '+(depth*1.9+k*2.6)+'px rgba(43,30,15,.48))'
+    layer.style.zIndex=active?2:1
+  }
+  if(settling)requestMotion()
+}
+viewport.addEventListener('pointermove',event=>{
+  if(event.pointerType==='mouse'){pointer={x:event.clientX,y:event.clientY};requestMotion()}
+})
+viewport.addEventListener('pointerleave',()=>{pointer=null;requestMotion()})
+new MutationObserver(requestMotion).observe(places,{subtree:true,attributes:true,attributeFilter:['class'],childList:true})
+reduced.addEventListener('change',requestMotion)
+
+function setGuide(show){
+  guide.setAttribute('aria-pressed',String(show))
+  guide.textContent=show?'还原层次':'加深浮雕'
+  places.classList.toggle('show',show)
+}
+function clearPreview(){
+  for(const spot of places.children)spot.classList.remove('reveal')
+}
+function place([x,y,w,h,name,title,action],i){
+  const el=document.createElement('button')
+  el.className='spot'+(y>63||action==='m03'?' above':'')
+  el.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%'
+  el.setAttribute('aria-label',name+' · '+title)
+  el.innerHTML='<span>'+title+'</span>'
+  if(typeof action==='number')el.dataset.visit=action
+  else el.dataset.go=action
+  el.onpointerenter=e=>{
+    if(e.pointerType==='mouse'){
+      clearPreview()
+      el.classList.add('reveal')
+    }
+  }
+  el.onpointerleave=e=>{if(e.pointerType==='mouse')el.classList.remove('reveal')}
+  el.onfocus=()=>{if(el.matches(':focus-visible')){clearPreview();el.classList.add('reveal')}}
+  el.onblur=()=>el.classList.remove('reveal')
+  places.append(el)
+  cutPaper(el,i)
+}
 function describe(id){
   paths.hidden=!id
   paths.replaceChildren()
   if(!id)return
   const ch=chaptersById.get(id)
-  const label=document.createElement('strong')
-  label.textContent=ch.short+'　→'
+  const label=document.createElement('button')
+  label.dataset.go=id
+  label.innerHTML='<strong>'+ch.short+'　→</strong>'
   paths.append(label)
   for(const [other,note] of ch.related){
     const link=document.createElement('button')
@@ -78,48 +232,49 @@ function describe(id){
     paths.append(link)
   }
 }
-async function visit(next,id='',animate=true){
+async function visit(next,id='',origin){
   const ticket=++trip
   const old=scene
-  const point=surfaces[0][(next||old||1)-1]
-  const origin=point[0]/9.18+'% '+point[1]/4.28+'%'
-  const motion=animate&&!reduced.matches&&old!==next
+  const motion=origin&&!reduced.matches&&old!==next
   painting.getAnimations().forEach(a=>a.cancel())
-  painting.style.transformOrigin=origin
+  const target=origin?.classList.contains('spot')?origin:places.querySelector('[data-visit="'+next+'"]')
+  painting.style.transformOrigin=target?target.style.left+' '+target.style.top:'50% 50%'
+  if(places.childElementCount)offsets[old]=viewport.scrollLeft
+  const ready=images[next].decode().catch(()=>{})
   if(motion){
-    const exit=painting.animate([{opacity:1,transform:'scale(1)'},{opacity:.12,transform:'scale('+(old? .91:1.43)+')'}],{duration:330,fill:'forwards',easing:'ease-in'})
+    const exit=painting.animate([{opacity:1,transform:'scale(1)'},{opacity:.1,transform:'scale('+(next?1.52:.92)+')'}],{duration:440,fill:'forwards',easing:'ease-in'})
     await exit.finished.catch(()=>{})
     exit.cancel()
   }
+  await ready
   if(ticket!==trip)return
-  offsets[old]=viewport.scrollLeft
   scene=next
   painting.dataset.scene=String(scene)
   vista.src=images[scene].src
-  vista.alt=scene?scenes[scene]+' · '+regions[scene-1][0]:'云崖上的石刻、山间的藏书阁与渡口的石碑'
+  const {name,spots,center}=scenes[scene]
+  vista.alt=name+' · '+spots.map(s=>s[5]).join('、')
+  pointer=null
+  painting.querySelectorAll('canvas').forEach(item=>item.remove())
+  paperLayers.length=0
   places.replaceChildren()
-  if(scene){
-    const [name,,keys]=regions[scene-1]
-    select('.caption h1').textContent=scenes[scene]+' · '+name
-    keys.split(' ').forEach((key,i)=>place(surfaces[scene][i],chaptersById.get(key).short,{go:key}))
-  }else{
-    select('.caption h1').textContent='AI 时代的认识与实践'
-    regions.forEach(([name],i)=>place(surfaces[0][i],name,{visit:i+1}))
-  }
-  select('#home-map').hidden=!scene
-  select('#contents').textContent=scene?'本篇目录':'三篇目录'
-  const target=id&&places.querySelector('[data-go="'+id+'"]')
-  if(target)target.classList.add('chosen')
-  viewport.scrollLeft=target?target.offsetLeft-viewport.clientWidth/2:offsets[scene]
+  spots.forEach(place)
+  select('.caption h1').textContent=name
+  hint.textContent=touch.matches?'轻触浮起的景物预览，再点一次进入':'将鼠标移近浮起的景物，悬停看题名'
+  home.hidden=!scene
+  select('#contents').textContent=scene?regions[scene-1][0]:'三篇目录'
+  const start=painting.clientWidth*center/100-viewport.clientWidth/2
+  viewport.scrollLeft=id?start:offsets[scene]??start
   describe(id)
-  if(id)paths.scrollIntoView({block:'nearest',behavior:'instant'})
-  guide()
   updatePan()
-  if(motion)painting.animate([{opacity:.2,transform:'scale('+(next? .96:1.3)+')'},{opacity:1,transform:'scale(1)'}],{duration:470,easing:'ease-out'})
-  if(animate){
-    const first=target||[...places.children].find(el=>el.offsetLeft>=viewport.scrollLeft&&el.offsetLeft<=viewport.scrollLeft+viewport.clientWidth)
-    if(first&&document.activeElement.matches(':focus-visible'))first.focus({preventScroll:true})
+  if(id)paths.scrollIntoView({block:'nearest',behavior:'instant'})
+  else if(origin)viewport.scrollIntoView({block:'start',behavior:'instant'})
+  if(motion){
+    painting.style.transformOrigin=center+'% 50%'
+    const enter=painting.animate([{opacity:.1,transform:'scale('+(next?1.09:1.26)+')'},{opacity:1,transform:'scale(1)'}],{duration:620,easing:'ease-out'})
+    await enter.finished.catch(()=>{})
   }
+  if(ticket!==trip)return
+  updatePan()
 }
 function route(id,caption){
   return '<button data-go="'+id+'">'+caption+'<b>→</b></button>'
@@ -148,7 +303,12 @@ function present(id){
   const q=questions.find(item=>item.id===id)
   const region=regions.find((_,i)=>id==='region'+i)
   let html
-  if(id==='directory'){
+  if(id==='author'){
+    html='<small>作者自述 · 序</small><h2>我为什么总在改同一个 Skill</h2><div class="prose">'+preface+'</div><div class="branches"><a href="about.html">关于作者 ↗</a>'+entry('s02','回到实践')+'</div>'
+  }else if(id==='history'){
+    html='<small>山巅孤亭 · 时位与演进</small><h2>我站在哪里，认识怎样改变</h2><div class="branches">'+entry('f04','基本认识')+
+      '<a href="history.html#history">2026 年 12 月，我站在哪里 ↗</a><a href="history.html#case000">Case 000 · 白皮书自身的实践 ↗</a><a href="history.html#changes">七项变化 ↗</a><a href="history.html#growth">我怎样让这本书继续生长 ↗</a></div>'
+  }else if(id==='directory'){
     html='<small>AI Praxis · 个人白皮书</small><h2>三篇目录</h2><div class="branches">'+regions.map(([name,,keys],i)=>route('region'+i,name+' · '+keys.split(' ').length+' 节')).join('')+'</div>'
   }else if(region){
     const [name,question,ids]=region
@@ -197,27 +357,38 @@ panel.onclick=event=>{
 }
 select('.landscape').addEventListener('click',event=>{
   const button=event.target.closest('button')
+  if(button?.classList.contains('spot')&&event.detail&&(event.pointerType==='touch'||event.pointerType==='pen'||touch.matches)){
+    const seen=button.classList.contains('reveal')
+    clearPreview()
+    if(!seen){button.classList.add('reveal');return}
+  }
+  clearPreview()
   if(!button)return
   const {go,visit:destination,focus,locate}=button.dataset
-  if(destination)return visit(Number(destination))
-  if(button.id==='home-map')return visit(0)
+  if(destination)return visit(Number(destination),'',button)
+  if(button===guide)return setGuide(!places.classList.contains('show'))
+  if(button.id==='home-map')return visit(0,'',button)
   if(button.id==='contents')return openPlace(scene?'region'+(scene-1):'directory')
   if(button.id==='seek')return openPlace('seek')
   if(go)return openPlace(go)
   if(focus||locate){
     const id=focus||locate
     if(panel.open)closePanel()
-    visit('fms'.indexOf(id[0])+1,id)
+    visit('fms'.indexOf(id[0])+1,id,button)
+    if(locate)openPlace(id)
 
   }
 })
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&scene&&!select('dialog[open]'))visit(0)
+  if(event.key!=='Escape'||select('dialog[open]'))return
+  if(places.querySelector('.reveal'))clearPreview()
+  else if(places.classList.contains('show'))setGuide(false)
+  else if(scene)visit(0,'',home)
 })
 all('.glide').forEach((el,i)=>{
   el.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.74,behavior:reduced.matches?'instant':'smooth'})
 })
-viewport.addEventListener('scroll',updatePan)
-new ResizeObserver(()=>{updatePan();guide()}).observe(viewport)
-visit(0,'',false)
+viewport.addEventListener('scroll',()=>{updatePan();if(touch.matches)clearPreview()})
+new ResizeObserver(updatePan).observe(viewport)
+visit(0)
 })()
