@@ -265,7 +265,7 @@ export function scrollHome() {
       <div class="read-actions"><a href="${edition}">阅读全文　↗</a><a id="resume" hidden></a></div>
     </div>
     <div class="paths" hidden></div>
-    <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 返回</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
+    <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 上一步</button><a href="praxis.html" data-panorama>山水长卷</a><a href="index.html">个人主页</a><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
     <script id="scroll-data" type="application/json">${data}</script>
   </div>`
 }

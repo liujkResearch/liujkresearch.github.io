@@ -77,3 +77,7 @@ body.praxis {--paper:#fbf7ec;--ink:#193735;--accent:#ab381a;--line:#ded2bc}
 .spot {pointer-events:auto}
 .spot.above span {bottom:108%}
 @media(prefers-reduced-motion:reduce){.leaf[open]{animation:none}.spot span {transition:none}}
+.leaf-bar {gap:10px;padding:10px 5%;font-size:14px;white-space:nowrap}
+.leaf-bar a {display:flex;align-items:center;min-height:42px}
+.leaf-bar #previous {color:var(--accent)}
+@media(max-width:380px){.leaf-bar,.leaf-bar button {font-size:13px}.leaf-bar {padding-inline:3%}}

@@ -411,3 +411,20 @@ textarea {min-height:120px;resize:vertical;line-height:1.7}
   .object i:before {animation:none}
   .object.raised {transform:none}
 }
+
+/* The return path stays available even when the main menu is collapsed. */
+.return-bar {display:flex;align-items:center;gap:14px;width:92%;max-width:1540px;margin:auto;height:39px;font-size:14px;color:var(--muted);white-space:nowrap}
+.return-bar a,.return-bar button {display:inline-flex;align-items:center;min-height:38px}
+.return-bar button {color:var(--accent);margin-right:5px}
+.return-bar a+a:before,#here:before {content:"/";color:var(--muted);opacity:.5;margin-right:14px}
+#here {text-overflow:ellipsis;overflow:hidden;color:var(--ink);font-family:var(--serif)}
+html:has(.return-bar) {scroll-padding-top:129px}
+.reader>aside {top:157px}
+@media(max-width:900px){
+ .reader>aside {top:105px}
+ .return-bar {gap:9px;font-size:13px}
+ .return-bar a+a:before,#here:before {margin-right:9px}
+ .return-bar button {margin:0}
+}
+body:not(.praxis) .return-bar {width:min(84%,1240px)}
+@media(max-width:900px){body:not(.praxis) .return-bar {width:92%}}

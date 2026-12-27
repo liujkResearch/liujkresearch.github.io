@@ -8,7 +8,6 @@ const places=select('.places')
 const viewport=select('.pan')
 const layerNames={f:'基本认识',m:'底层方法论',s:'具体实践知识 · 实践推演'}
 
-let stack=[]
 let term=''
 
 const vista=select('.vista')
@@ -239,7 +238,7 @@ async function visit(next,id='',origin){
   painting.getAnimations().forEach(a=>a.cancel())
   const target=origin?.classList.contains('spot')?origin:places.querySelector('[data-visit="'+next+'"]')
   painting.style.transformOrigin=target?target.style.left+' '+target.style.top:'50% 50%'
-  if(places.childElementCount)offsets[old]=viewport.scrollLeft
+  if(origin&&places.childElementCount)offsets[old]=viewport.scrollLeft
   const ready=images[next].decode().catch(()=>{})
   if(motion){
     const exit=painting.animate([{opacity:1,transform:'scale(1)'},{opacity:.1,transform:'scale('+(next?1.52:.92)+')'}],{duration:440,fill:'forwards',easing:'ease-in'})
@@ -258,6 +257,7 @@ async function visit(next,id='',origin){
   paperLayers.length=0
   places.replaceChildren()
   spots.forEach(place)
+  select('#here').textContent=scene?name:'全景'
   select('.caption h1').textContent=name
   hint.textContent=touch.matches?'轻触浮起的景物预览，再点一次进入':'将鼠标移近浮起的景物，悬停看题名'
   home.hidden=!scene
@@ -267,11 +267,11 @@ async function visit(next,id='',origin){
   describe(id)
   updatePan()
   if(id)paths.scrollIntoView({block:'nearest',behavior:'instant'})
-  else if(origin)viewport.scrollIntoView({block:'start',behavior:'instant'})
+  else if(origin)window.scrollTo({top:0,behavior:'instant'})
   if(motion){
     painting.style.transformOrigin=center+'% 50%'
     const enter=painting.animate([{opacity:.1,transform:'scale('+(next?1.09:1.26)+')'},{opacity:1,transform:'scale(1)'}],{duration:620,easing:'ease-out'})
-    await enter.finished.catch(()=>{})
+    enter.finished.then(updatePan,()=>{})
   }
   if(ticket!==trip)return
   updatePan()
@@ -328,33 +328,92 @@ function present(id){
     field.oninput=()=>{term=field.value;questionList()}
     questionList()
   }
-  select('#previous').textContent=stack.length?'← 返回上一步':'← 回到长卷'
   panel.setAttribute('aria-label',body.querySelector('h2').textContent)
   if(!panel.open)panel.showModal()
   panel.scrollTop=0
   select('#dismiss').focus({preventScroll:true})
 }
+// Each scene and reading step gets a tab-local history entry. Store only
+// reading coordinates and identifiers, never the text of a feedback draft.
+let depth=0,leafDepth=0,relation='',restoring=false
+history.scrollRestoration='manual'
+function snapshot(){
+  return {scene,depth,leafDepth,relation,term,offsets,left:viewport.scrollLeft,y:scrollY,
+    leaf:panel.open?panel.dataset.current:null,top:panel.scrollTop}
+}
+function remember(){
+  if(restoring||!places.childElementCount)return
+  history.replaceState({...history.state,journey:snapshot()},'')
+}
+function advance(){
+  depth++
+  history.pushState({journey:snapshot()},'')
+}
 function openPlace(id){
-  if(panel.open)stack.push({id:panel.dataset.current,scroll:panel.scrollTop})
+  remember()
+  leafDepth++
   panel.dataset.current=id
   present(id)
+  advance()
+}
+async function travel(next,id='',origin,read=false){
+  remember()
+  panel.close()
+  leafDepth=0
+  relation=id
+  const pending=visit(next,id,origin)
+  const ticket=trip
+  await pending
+  if(ticket!==trip)return
+  advance()
+  if(read)openPlace(id)
+}
+async function restore(state){
+  restoring=true
+  const saved=state||{scene:0,depth:0,leafDepth:0,relation:'',term:'',offsets:[],y:0}
+  depth=saved.depth
+  leafDepth=saved.leafDepth
+  relation=saved.relation
+  term=saved.term
+  if(!saved.leaf)panel.close()
+  clearPreview()
+  offsets.splice(0,offsets.length,...saved.offsets)
+  const pending=visit(saved.scene,relation)
+  const ticket=trip
+  await pending
+  if(ticket!==trip)return
+  if(saved.left!=null)viewport.scrollLeft=saved.left
+  if(saved.leaf){
+    panel.dataset.current=saved.leaf
+    present(saved.leaf)
+    panel.scrollTop=saved.top
+  }
+  window.scrollTo({top:saved.y,behavior:'instant'})
+  restoring=false
+  remember()
 }
 function closePanel(){
-  stack=[]
-  panel.close()
+  remember()
+  if(leafDepth>=history.length){panel.close();leafDepth=0;remember()}
+  else history.go(-Math.max(1,leafDepth))
 }
-select('#previous').onclick=()=>{
-  const prior=stack.pop()
-  if(!prior)return closePanel()
-  panel.dataset.current=prior.id
-  present(prior.id)
-  panel.scrollTop=prior.scroll
-}
+select('#previous').onclick=()=>{remember();history.back()}
 select('#dismiss').onclick=closePanel
-panel.oncancel=closePanel
+panel.oncancel=event=>{event.preventDefault();closePanel()}
 panel.onclick=event=>{
   if(event.target===panel && event.clientX<panel.getBoundingClientRect().left)closePanel()
 }
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]')
+  if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  if(link.hasAttribute('data-panorama')){
+    event.preventDefault()
+    if(scene||panel.open||relation)travel(0,'',home)
+    else window.scrollTo({top:0,behavior:'instant'})
+  }else remember()
+})
+addEventListener('pagehide',remember)
+addEventListener('popstate',event=>restore(event.state?.journey))
 select('.landscape').addEventListener('click',event=>{
   const button=event.target.closest('button')
   if(button?.classList.contains('spot')&&event.detail&&(event.pointerType==='touch'||event.pointerType==='pen'||touch.matches)){
@@ -365,17 +424,15 @@ select('.landscape').addEventListener('click',event=>{
   clearPreview()
   if(!button)return
   const {go,visit:destination,focus,locate}=button.dataset
-  if(destination)return visit(Number(destination),'',button)
+  if(destination)return travel(Number(destination),'',button)
   if(button===guide)return setGuide(!places.classList.contains('show'))
-  if(button.id==='home-map')return visit(0,'',button)
+  if(button.id==='home-map')return travel(0,'',button)
   if(button.id==='contents')return openPlace(scene?'region'+(scene-1):'directory')
   if(button.id==='seek')return openPlace('seek')
   if(go)return openPlace(go)
   if(focus||locate){
     const id=focus||locate
-    if(panel.open)closePanel()
-    visit('fms'.indexOf(id[0])+1,id,button)
-    if(locate)openPlace(id)
+    travel('fms'.indexOf(id[0])+1,id,button,!!locate)
 
   }
 })
@@ -383,12 +440,12 @@ document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||select('dialog[open]'))return
   if(places.querySelector('.reveal'))clearPreview()
   else if(places.classList.contains('show'))setGuide(false)
-  else if(scene)visit(0,'',home)
+  else if(scene)travel(0,'',home)
 })
 all('.glide').forEach((el,i)=>{
   el.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.74,behavior:reduced.matches?'instant':'smooth'})
 })
 viewport.addEventListener('scroll',()=>{updatePan();if(touch.matches)clearPreview()})
 new ResizeObserver(updatePan).observe(viewport)
-visit(0)
+restore(history.state?.journey)
 })()

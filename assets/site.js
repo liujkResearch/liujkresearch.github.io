@@ -266,3 +266,34 @@ if (topicTest) {
   }
   for (const field of fields) field.onchange = assess
 }
+
+// Only retrace local navigation. A directly opened page returns to its parent.
+const stepBack=select('#step-back')
+function hasLocalParent(){
+  if(window.navigation){
+    const previous=navigation.entries()[navigation.currentEntry.index-1]
+    return !!previous?.url && new URL(previous.url).origin===location.origin
+  }
+  return history.state?.journey?.depth>0 ||
+    (history.length>1 && document.referrer && new URL(document.referrer).origin===location.origin)
+}
+stepBack.onclick=()=>{
+  if(hasLocalParent())history.back()
+  else location.assign(select('[data-panorama]')&&!select('.landscape')?'praxis.html':'index.html')
+}
+
+// Keep the reader's place even when a deep link would align to a heading again.
+if(!select('.landscape')){
+  function savePlace(){
+    history.replaceState({...history.state,readingY:scrollY},'')
+  }
+  function restorePlace(){
+    const y=history.state?.readingY
+    if(Number.isFinite(y))requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))
+  }
+  document.addEventListener('click',event=>{
+    if(event.target.closest('a[href]')&&!event.metaKey&&!event.ctrlKey)savePlace()
+  },true)
+  addEventListener('pageshow',restorePlace)
+  addEventListener('popstate',restorePlace)
+}
