@@ -1,3 +1,4 @@
+import { edition, version, chapters, fullText, pathsHome, problems, explore, historyPage, indexEntries } from './content/praxis.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { objects } from './content/desk.mjs'
 import { author, projects, writing } from './content/portfolio.mjs'
@@ -9,12 +10,11 @@ import { notes, history } from './content/notes.mjs'
 
 const ideas = [topics, ...methods]
 const editions = [book]
-const current = editions.at(-1)
 const articles = [...cases, ...ideas, ...notes]
 const items = new Map([...editions, ...articles].map(item => [item.id, item]))
 if (items.size !== editions.length + articles.length) throw Error('内容编号重复')
 const personalNav = { index:'首页', projects:'项目与作品', writing:'文章', about:'关于我' }
-const nav = { praxis:'项目首页', book:'白皮书', practice:'实践问题', ideas:'认识索引', history:'演进记录' }
+const nav = { praxis:'项目首页', book:'阅读全文', methods:'方法探索', practice:'问题索引', history:'演进记录' }
 const git = 'https://github.com/liujkResearch/liujkresearch.github.io'
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const paths = {
@@ -45,7 +45,7 @@ function page(title, active, main, description, path) {
   const base = path.includes('/') ? '../' : './'
   const personal = Object.hasOwn(personalNav,active)
   const links = Object.entries(active === 'about' ? {index:'书桌', praxis:'AI Praxis', about:'关于我'} : personal ? personalNav : nav).map(([id,name]) => {
-    const href = id === 'book' ? url(current) : id+'.html'
+    const href = id === 'book' ? edition : id+'.html'
     return `<a href="${href}"${active === id ? ' aria-current="page"' : ''}>${name}</a>`
   }).join('')
   return `<!doctype html>
@@ -57,8 +57,8 @@ function page(title, active, main, description, path) {
 <title>${escape(title)} · ${personal ? author.name : "AI Praxis"}</title>
 <meta name="description" content="${escape(description)}">
 <link rel="icon" href="assets/${personal ? "initial" : "mark"}.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/${active === 'index' ? 'desk' : 'site'}.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">${personal ? '' : '\n<link rel="stylesheet" href="assets/praxis.css">'}
+<script src="assets/${active === 'index' ? 'desk' : 'site'}.js" defer></script>${personal ? '' : '\n<script src="assets/praxis.js" defer></script>'}
 </head>
 ${active === 'index' ? '<body class="desk"><main aria-label="LJK 的互动书桌">'+main+'</main>' : `<body class="${personal ? "personal " : ""}${active}">
 <a class="skip" href="${path}#main">跳到正文</a>
@@ -128,24 +128,16 @@ function about() {
 }
 
 function home() {
-  return `<div class="hero"><div class="wrap cover">
-  <div class="eyebrow">个人白皮书 <span></span> 第 ${current.id} 版</div>
-  <h1>${current.title.replace("的认识","的<br>认识")}</h1>
-  <p>我把 AI 视为一种新的生产力。通过真实的实践，<br>重新认识世界，也重新认识自己所处的位置。</p>
-  <div class="choices">${action(url(current),'阅读白皮书','primary')}<a class="action" href="praxis.html#problems">从问题出发${icon('down')}</a></div>
-  </div></div>
-  <div class="wrap home">
-  <section id="problems">${section('从问题出发','practice.html','全部问题')}<div class="cards">${cases.slice(0,3).map(card).join('')}</div></section>
-  <a id="resume" hidden></a>
-  <section class="feature">${section('最新文章','ideas.html','认识索引')}${row(topics)}</section>
+  return pathsHome() + `<div class="wrap">
+  <section class="feature">${section('延伸阅读','ideas.html','早期认识索引')}${row(topics)}</section>
   <section>${section('实践手记','ideas.html#notes','更多记录')}${notes.map(row).join('')}</section>
-  <aside class="invitation"><h2>你的实践，有没有得出不同的结论？</h2>${action('contribute.html','分享实践与反例')}</aside>
-  </div>`
+  <aside class="invitation"><h2>你的实践，有没有得出不同的结论？</h2>${action('contribute.html','分享实践与反例')}</aside></div>`
 }
+
 const heading = (title, intro) => `<div class="heading"><h1>${title}</h1><p>${intro}</p></div>`
 
 function archive() {
-  return `<div class="wrap narrow">${heading('演进记录','回到当时的条件，看看一个判断为什么成立，又为什么需要改变。')}
+  return `<div class="wrap narrow">${heading('早期网站试作','保留旧网站的研究条件、阅读材料和独立版本。')}
   <section class="context"><h2>第一版的研究条件</h2>
   <p>第一版基于个人项目中的实践。主要对照使用 Codex CLI、同一模型（gpt-6.3-astra，推理档 xhigh），在独立新会话中运行。关闭记忆和子代理，每项任务限时 600 秒，允许搜索和运行代码。任务使用公开材料，由研究者设定目标与验收方式。</p>
   <p>共 19 次会话，16 次自然结束，3 次超时。资源共享、缓存和下载会影响用时。没有测量长期商业收益，也没有证实对其他模型的普遍优势。本文中的观察来自本地研究记录，原始材料未随站点公开。</p></section>
@@ -156,11 +148,11 @@ function archive() {
 
 const feedback = `<div class="wrap narrow">${heading('分享实践与反例','哪一句话让你想去试一试？什么结果让你改变了看法？')}
 <form id="feedback">
-<label>关联的文章<select id="subject"><option value="">其他问题</option>${[...editions,...articles].map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label>
-<label>当时的条件<textarea placeholder="你想解决什么问题？使用了什么模型、工具和材料？" required></textarea></label>
-<label>做过的尝试<textarea placeholder="你改变了什么？有什么可以比较的结果？" required></textarea></label>
+<label>关联的章节或文章<select id="subject"><option value="">其他问题</option>${chapters.map(ch=>`<option value="${ch.id}">${version} · ${ch.heading}</option>`).join('')}${[...editions,...articles].map(item => `<option value="${item.id}">${item.title}</option>`).join('')}</select></label>
+<label>当时的条件<textarea placeholder="你想解决什么问题？使用了什么模型、工具和材料？"></textarea></label>
+<label>做过的尝试<textarea placeholder="你改变了什么？有什么可以比较的结果？"></textarea></label>
 <label>观察与疑问<textarea placeholder="什么结果与预期不同？有哪些还无法判断的地方？" required></textarea></label>
-<p>内容只在当前页面整理。请先去除凭据、私人信息和内部资料。GitHub 议题公开可见，需由你亲自确认发布。</p>
+<p>只写观察或反例也可以。内容只在当前页面整理。请先去除凭据、私人信息和内部资料。GitHub 议题公开可见，需由你亲自确认发布。</p>
 <button class="primary" type="submit">整理反馈 ${icon('arrow')}</button>
 <section id="draft" hidden><h2>反馈草稿</h2><pre></pre><div class="choices"><button class="primary" data-copy type="button">复制草稿 ${icon('copy')}</button><a class="action" href="${git}/issues/new" target="_blank" rel="noopener noreferrer">打开 GitHub 议题 ↗</a></div></section>
 </form></div>`
@@ -235,18 +227,18 @@ function format(text) {
 function reader(item) {
   const book = item.sections
   const id = item.id
-  const top = nav[category(item)]
-  const href = book ? 'history.html' : category(item)+'.html'
+  const top = nav[category(item)] || '早期认识索引'
+  const href = book ? 'archive.html' : category(item)+'.html'
   const toc = book ? book.map(([anchor,name],i) => `<a href="${url(item)}#${anchor}"><span>0${i+1}</span>${name}</a>`).join('') : ''
   const text = book ? book.map(([anchor,name,body],i)=>`<section id="${anchor}"><div class="chapter">第 ${i+1} 章</div><h2>${name}</h2>${prose(body,item)}</section>`).join('') : prose(item.body,item)
   const links = book ? ['skill','trust','busy'] : item.related
   if (links.some(id=>!items.has(id))) throw Error('关联内容不存在 '+id)
   return `<div class="wrap reader">
-  <aside><a class="back" href="${href}">← ${book ? '演进记录' : top}</a>
+  <aside><a class="back" href="${href}">← ${book ? '旧版记录' : top}</a>
   ${toc ? '<nav aria-label="章节目录">'+toc+'</nav>' : ''}
   <div class="reading-tools"><button id="size" aria-label="切换正文字号">Aa <span>字号</span></button><button id="share">${icon('link')}<span>复制链接</span></button></div></aside>
-  <article data-id="${id}"><div class="article-head">${status(item)}<h1>${item.title}</h1>${item === topics ? '<div class="byline">LJK　·　<a href="praxis.html">AI Praxis</a></div>' : '<p>'+item.intro+'</p>'}
-  ${book ? '<div class="byline">liujkResearch　·　<a href="history.html">研究条件与演进记录</a></div>' : ''}
+  <article data-id="${id}"><div class="article-head">${book ? '<a class="meta" href="praxis.html">早期网站试作 · 阅读新版 ↗</a><br>' : ''}${status(item)}<h1>${item.title}</h1>${item === topics ? '<div class="byline">LJK　·　<a href="praxis.html">AI Praxis</a></div>' : '<p>'+item.intro+'</p>'}
+  ${book ? '<div class="byline">liujkResearch　·　<a href="archive.html">研究条件与演进记录</a></div>' : ''}
   </div>
   ${toc ? '<details class="mobile-toc"><summary>章节目录</summary>'+toc+'</details>' : ''}
   <div class="prose">${text}${item.prompt && !item.body.includes('!prompt') ? prompt(item) : ''}</div>
@@ -262,21 +254,24 @@ await save('index.html','个人主页','index',personalHome(),author.intro)
 await save('projects.html','项目与作品','projects',`<div class="wrap">${heading('项目与作品','从一个想弄明白的问题开始。')}${projectList()}</div>`,'个人创作与研究项目')
 await save('writing.html','文章','writing',`<div class="wrap narrow">${heading('文章','记录实践中的发现、反例和仍在思考的问题。')}${writing.map(row).join('')}</div>`,'文章与实践手记')
 await save('about.html','关于我','about',about(),author.intro)
-await save('praxis.html',current.title,'praxis',home(),current.intro)
-await save('practice.html','实践问题','practice',`<div class="wrap">${heading('实践问题','从最近一次卡住的地方出发，找一个可以亲自验证的办法。')}<div class="cards">${cases.slice(0,3).map(card).join('')}</div>${group('更多问题',cases.slice(3),'more')}</div>`,'从问题出发，寻找下一次实践的方向。')
+await save('praxis.html',book.title,'praxis',home(),'从基本认识、底层方法论与实践推演阅读 AI Praxis 个人白皮书。')
+await save('practice.html','问题索引','practice',problems()+`<div class="wrap"><div class="cards">${cases.slice(0,3).map(card).join('')}</div>${cases.slice(3).map(row).join('')}</div>`,'从五十个问题追溯方法与实践。')
+await save(edition,book.title+' · '+version,'book',fullText(),'AI Praxis 个人白皮书 · '+version+' 候选稿')
+await save('methods.html','方法探索','methods',explore(),'从十五篇底层方法论回到现场。')
+await save('archive.html','早期网站试作','archive',archive(),'早期研究记录与网站版本。')
 await save('ideas.html','认识索引','ideas',`<div class="wrap narrow">${heading('认识索引','有些办法已经用于实际工作，有些判断还需要新的证据。')}<div class="choices"><a href="ideas.html#methods">方法与判断 ↓</a><a href="ideas.html#notes">实践手记 ↓</a></div>${group('方法与判断',ideas,'methods')}${group('实践手记',notes,'notes')}</div>`,'方法、研究设想、实践记录与反例。')
-await save('history.html','演进记录','history',archive(),'记录每一版的条件、判断与变化。')
+await save('history.html','演进记录','history',historyPage(),'记录每一版的条件、判断与变化。')
 await save('contribute.html','分享实践与反例','contribute',feedback,'整理自己的实践和反馈。')
 for (const item of items.values()) await save(url(item),item.title,category(item),reader(item),item.intro)
 const entries = articles.map(item => ({
   title:item.title, url:url(item), label:caption(item), text:[item.intro,item.keywords,item.body].join(' ')
 }))
 for (const edition of editions) {
-  entries.unshift({title:edition.title, url:url(edition), label:caption(edition), text:edition.intro})
+  entries.unshift({title:edition.title, url:url(edition), label:'旧站试作', text:edition.intro})
   for (const [id,title,text] of edition.sections) {
-    entries.push({title, url:url(edition)+'#'+id, label:'白皮书', text})
+    entries.push({title, url:url(edition)+'#'+id, label:'旧站试作', text})
   }
 }
 entries.push(...projects.map(project => ({title:project.name, url:project.href, label:project.kind, text:project.subtitle+' '+project.description})))
-await writeFile('assets/search.json',JSON.stringify(entries))
+await writeFile('assets/search.json',JSON.stringify([...indexEntries,...entries]))
 await writeFile('assets/mark.svg',mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#182b33'))

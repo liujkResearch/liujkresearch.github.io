@@ -113,7 +113,7 @@ const article = select('article[data-id]')
 const resume = select('#resume')
 if (resume) {
   const saved = storage.read('resume')
-  if (saved && /^editions\/[a-z0-9-]+\.html#[a-z0-9-]+$/.test(saved)) {
+  if (saved && /^editions\/[a-z0-9.-]+\.html#[a-z0-9-]+$/.test(saved)) {
     resume.href = saved
     resume.textContent = '继续阅读白皮书 →'
     resume.hidden = false
@@ -139,16 +139,20 @@ if (article) {
     if (anchor) window.scrollBy({top:anchor.getBoundingClientRect().top - top, behavior:'instant'})
   }
   let chapter
-  const sections = all('.prose section')
+  const sections = all('.prose section, .paper tr[id]')
   function trackChapter() {
     const active = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .4).at(-1)
-    if (!active || chapter === active.id) return
+    if (!active) {
+      chapter = null
+      return
+    }
+    if (chapter === active.id) return
     chapter = active.id
-    for (const link of all('.reader nav a')) {
-      if (link.hash === '#' + chapter) link.setAttribute('aria-current','location')
+    for (const link of all('.reader nav a, .contents nav a')) {
+      if (link.hash === '#' + (active.closest('section')?.id || chapter)) link.setAttribute('aria-current','location')
       else link.removeAttribute('aria-current')
     }
-    storage.save('resume', 'editions/' + article.dataset.id + '.html#' + chapter)
+    if (article.classList.contains('paper')) storage.save('resume', 'editions/' + article.dataset.id + '.html#' + chapter)
   }
   if (sections.length) {
     trackChapter()
@@ -234,7 +238,7 @@ if (feedback) {
     const labels = ['当时的条件','做过的尝试','观察与疑问']
     const draft = select('#draft')
     draft.querySelector('pre').textContent = '关于 ' + subject.selectedOptions[0].textContent + '\n\n' +
-      labels.map((label,i) => '## ' + label + '\n\n' + values[i]).join('\n\n')
+      labels.flatMap((label,i) => values[i] ? ['## ' + label + '\n\n' + values[i]] : []).join('\n\n')
     draft.hidden = false
     draft.scrollIntoView()
   }

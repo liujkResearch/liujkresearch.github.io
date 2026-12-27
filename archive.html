@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="./">
+<title>早期网站试作 · AI Praxis</title>
+<meta name="description" content="早期研究记录与网站版本。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/praxis.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/praxis.js" defer></script>
+</head>
+<body class="archive">
+<a class="skip" href="archive.html#main">跳到正文</a>
+<header><div class="wrap bar"><div class="identity"><a class="brand signature" href="index.html">LJK<i></i></a><a class="brand" href="praxis.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a></div>
+<nav id="navigation" aria-label="主导航"><a href="praxis.html">项目首页</a><a href="editions/v0.2.0.html">阅读全文</a><a href="methods.html">方法探索</a><a href="practice.html">问题索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap narrow"><div class="heading"><h1>早期网站试作</h1><p>保留旧网站的研究条件、阅读材料和独立版本。</p></div>
+  <section class="context"><h2>第一版的研究条件</h2>
+  <p>第一版基于个人项目中的实践。主要对照使用 Codex CLI、同一模型（gpt-6.3-astra，推理档 xhigh），在独立新会话中运行。关闭记忆和子代理，每项任务限时 600 秒，允许搜索和运行代码。任务使用公开材料，由研究者设定目标与验收方式。</p>
+  <p>共 19 次会话，16 次自然结束，3 次超时。资源共享、缓存和下载会影响用时。没有测量长期商业收益，也没有证实对其他模型的普遍优势。本文中的观察来自本地研究记录，原始材料未随站点公开。</p></section>
+  <section class="timeline"><article><span class="meta">2026-12-27</span><h2>第一版 · 把判断放回实际交付</h2><p>我开始把模型、工具、运行环境、验收与人的分工放在一起研究。把系统级 RSI 留作待验证的方向，先从能够重放错误和修正检查开始。</p><div class="related"><a class="action " href="editions/01.html">AI 时代的认识与实践<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/system-loop.html">改进系统，也改进它的改进机制<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article><article><span class="meta">2026-12-20</span><h2>短说明带来的收益有了边界</h2><p>在录音定位任务中，短说明组约 101 秒就留下了完整正确的结果。普通组约 268 秒，原版约 300 秒。可是在预测任务中，短说明组留下的文件与程序失配。于是我把早得到可用结果和最后能否交接分开记录。</p><div class="related"><a class="action " href="read/forecast.html">程序改好了，结果却留在昨天<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/papers.html">检查器放过了两篇文章的互换<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article><article><span class="meta">研究前期</span><h2>为什么要先读完整手册</h2><p>最初希望一次没有上下文的新会话也能找到已有工具，读懂怎样复验。完整手册和工具包被放到项目里，作为自动加载的工作约定。后来普通会话也主动建立了检查，我开始怀疑强制阅读的收益。</p><div class="related"><a class="action " href="read/reader.html">保留一件检查工具，值得多花多久？<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="action " href="read/workflow.html">给旧工作流留一个出口<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></section>
+  <section><div class="section-head"><h2>白皮书版本</h2></div><a href="editions/01.html" class="row"><span class="meta">第 01 版　·　2026 . 12 . 27</span><div><h3>AI 时代的认识与实践</h3><p>我想知道，在智能越来越容易取得的时代，人应该把自己的力气用在哪里。</p></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
+  <p class="footnote">目前只有第一版。上面的记录是它形成之前的研究过程。各版正文和章节链接独立保存。</p></div></main>
+<footer><div class="wrap"><a class="brand signature" href="index.html">LJK<i></i></a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>

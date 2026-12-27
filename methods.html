@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="./">
+<title>方法探索 · AI Praxis</title>
+<meta name="description" content="从十五篇底层方法论回到现场。">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/praxis.css">
+<script src="assets/site.js" defer></script>
+<script src="assets/praxis.js" defer></script>
+</head>
+<body class="methods">
+<a class="skip" href="methods.html#main">跳到正文</a>
+<header><div class="wrap bar"><div class="identity"><a class="brand signature" href="index.html">LJK<i></i></a><a class="brand" href="praxis.html"><svg width="39" height="34" viewBox="0 0 42 36" aria-hidden="true" fill="currentColor"><path d="M0 32 17 3l4 7L8 32zM12 32 24 12l4 7-8 13zM24 32l6-10 6 10z"/><circle fill="#d55b33" cx="33" cy="8" r="5"/></svg>AI Praxis</a></div>
+<nav id="navigation" aria-label="主导航"><a href="praxis.html">项目首页</a><a href="editions/v0.2.0.html">阅读全文</a><a href="methods.html" aria-current="page">方法探索</a><a href="practice.html">问题索引</a><a href="history.html">演进记录</a></nav>
+<div class="tools">
+<button id="find" aria-label="搜索全站"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg><span>搜索</span></button>
+<button id="theme" aria-label="切换明暗模式"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<button id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></div></header>
+<main id="main"><div class="wrap atlas">
+  <div class="intro-line"><h1>底层方法论</h1><p>以下方法都有适用条件。一个人第一次构筑系统时可以用它们打开思路，已经有了系统的人也可以用它们决定删掉什么。</p></div>
+  <div class="atlas-layout"><aside>
+  <select id="choose-method" aria-label="切换方法"><option value="m01">M01｜先求解，再理解</option><option value="m02">M02｜分析主要矛盾，要先说清在哪个现场</option><option value="m03">M03｜为 LLM 构筑环境，从一次真实操作开始</option><option value="m04">M04｜AI + Coding，能把哪些想法变成可操作的对象</option><option value="m05">M05｜自主基建，先看失败发生在哪个动作上</option><option value="m06">M06｜四个问题，找出反馈断在哪里</option><option value="m07">M07｜让验证环境有能力否定自己</option><option value="m08">M08｜把人的一次判断变成未来可以复用的约束</option><option value="m09">M09｜强封装的边界由实践决定</option><option value="m10">M10｜我说的“拟合”，指整个产物</option><option value="m11">M11｜从模型训练借什么，怎样知道借对了</option><option value="m12">M12｜AutoResearch 给我的启发是怎样让一次失败变便宜</option><option value="m13">M13｜RSI Ready：失败尚未发生时，什么值得留下</option><option value="m14">M14｜系统级 RSI：下一次，谁会发现今天的问题</option><option value="m15">M15｜先扩张，再收缩。也要允许删除</option></select>
+  <nav aria-label="方法目录"><div><h2>打开求解空间</h2><a href="methods.html#m01"><small>M01</small>先求解，再理解</a><a href="methods.html#m02"><small>M02</small>定位主要矛盾</a><a href="methods.html#m03"><small>M03</small>为 LLM 构筑环境</a><a href="methods.html#m04"><small>M04</small>AI + Coding</a><a href="methods.html#m05"><small>M05</small>自主基建</a></div><div><h2>让反馈可以被检验</h2><a href="methods.html#m06"><small>M06</small>四种反馈条件</a><a href="methods.html#m07"><small>M07</small>验证与反例</a><a href="methods.html#m08"><small>M08</small>复用人的判断</a></div><div><h2>重新组织分工</h2><a href="methods.html#m09"><small>M09</small>强封装的边界</a><a href="methods.html#m10"><small>M10</small>整个产物的拟合</a></div><div><h2>让改进经得起复查</h2><a href="methods.html#m11"><small>M11</small>从模型训练借鉴</a><a href="methods.html#m12"><small>M12</small>AutoResearch</a><a href="methods.html#m13"><small>M13</small>RSI Ready</a><a href="methods.html#m14"><small>M14</small>系统级 RSI</a><a href="methods.html#m15"><small>M15</small>先扩张，再收缩</a></div></nav>
+  </aside><div class="method-text"><article id="m01">
+    <div class="locator"><span>M01　/　15</span><a href="editions/v0.2.0.html#m01">回到原文 ↗</a></div>
+    <h2>先求解，再理解</h2>
+    <div class="field-check" hidden><a data-question="p02" href="practice.html#p02" hidden><small>← P02　需求无法预先完整表达</small><strong>看过两个不同成品后，选择会变吗？</strong></a><a data-question="p03" href="practice.html#p03" hidden><small>← P03　人的专业认识限制求解</small><strong>有没有保留一次不带我原方案的独立探索？</strong></a><a data-question="p11" href="practice.html#p11" hidden><small>← P11　不主动发现更优工具</small><strong>已有工具是否可发现、可调用、可比较？</strong></a></div>
+    <div class="prose"><p>在陌生专业里，我往往连好方案叫什么都不知道。过去我曾经把复杂任务的执行问题理解成怎样设计一张 Graph。后来有人提醒我，某些工作流职责也可以由 Skill 承担。我原来使用的工具已经提供了相关能力，但这条路一直没有进入我的视野。</p>
+<p>我得到的教训很具体。发起探索时，先给出最后要看到的效果、资源和不能破坏的条件。把我想到的方案单独保留，待模型独立探索后再拿出来比较。对候选解，我会要求看到同一个小任务在不同方案下的结果，尤其看遇到意外时哪里会停、谁能恢复、我需要判断什么。</p>
+<p>我不需要先掌握所有底层实现，才能判断一个应用有没有帮我省去重复劳动。但如果关键后果超出我的判断能力，简短说明也不能替代专业复核。把深层求解带回我能检验的地方，才完成了“再理解”。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f02">F02｜人、模型和环境都在变化</a><a href="editions/v0.2.0.html#s05">S05｜我能做出的东西越来越多，为什么还是找不到值得做的事</a><a href="practice.html#p02">P02｜需求无法预先完整表达</a><a href="practice.html#p03">P03｜人的专业认识限制求解</a><a href="practice.html#p11">P11｜不主动发现更优工具</a></div>
+    <div class="pager"><a href="contribute.html?from=m01">分享反例 ↗</a><a href="methods.html#m02">下一篇 · 定位主要矛盾 →</a></div>
+  </article><article id="m02">
+    <div class="locator"><span>M02　/　15</span><a href="editions/v0.2.0.html#m02">回到原文 ↗</a></div>
+    <h2>分析主要矛盾，要先说清在哪个现场</h2>
+    <div class="field-check" hidden><a data-question="p04" href="practice.html#p04" hidden><small>← P04　候选方案被误当硬约束</small><strong>删掉指定技术以后，用户目标还完整吗？</strong></a><a data-question="p06" href="practice.html#p06" hidden><small>← P06　局部目标替代整体目标</small><strong>子任务成功后，最终使用者的处境变了吗？</strong></a></div>
+    <div class="prose"><p>假设一项任务耗费很久。站在执行者位置，可能是查询太慢。站在交付者位置，可能是反复返工。站在我的生活里，可能是我花了一个月自动化一件几乎不会再做的事。三者都叫“效率低”，行动却完全不同。</p>
+<p>我会先限定对象、目标、发展阶段和客观条件。随后找出两三个能解释同一现象的原因，追问哪一个制约着其余问题的解决。主要矛盾指向起支配作用的关系，直接瓶颈指向眼前卡住的位置，优先行动还要考虑资源、代价和可逆性。</p>
+<p>“矛盾的主要方面”又是另一个问题。以自动生产规模与质量判断能力之间的张力为例，当待审积压、正确性又无从独立判断时，再加一个生产 Agent 只会增加积压。此时我会把可判断的证据作为先改造的一侧。等审核已经足够快，若新需求仍长期无人实现，就要重查原判断。这个例子是工程上的借用，不能用术语替代调查。</p>
+<p><strong>一个可用的判断必须敢于预告后果。</strong> 如果我说主要限制是缺反馈，就应该能说明补哪一条反馈、哪个结果应先改变、什么结果会使我放弃这个解释。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f05">F05｜调查、矛盾与实践</a><a href="editions/v0.2.0.html#s04">S04｜模型升级了，旧工作流还要不要留</a><a href="editions/v0.2.0.html#s05">S05｜我能做出的东西越来越多，为什么还是找不到值得做的事</a><a href="practice.html#p04">P04｜候选方案被误当硬约束</a><a href="practice.html#p06">P06｜局部目标替代整体目标</a></div>
+    <div class="pager"><a href="contribute.html?from=m02">分享反例 ↗</a><a href="methods.html#m03">下一篇 · 为 LLM 构筑环境 →</a></div>
+  </article><article id="m03">
+    <div class="locator"><span>M03　/　15</span><a href="editions/v0.2.0.html#m03">回到原文 ↗</a></div>
+    <h2>为 LLM 构筑环境，从一次真实操作开始</h2>
+    <div class="field-check" hidden><a data-question="p08" href="practice.html#p08" hidden><small>← P08　潜在能力缺乏发挥环境</small><strong>模型能看到、改变并确认哪个真实状态？</strong></a><a data-question="p14" href="practice.html#p14" hidden><small>← P14　理论方案不能落地</small><strong>方案落地的第一个不可执行动作在哪里？</strong></a><a data-question="p21" href="practice.html#p21" hidden><small>← P21　不能识别外部介入需要</small><strong>哪项决定确需权限、资源或外部专业知识？</strong></a><a data-question="p36" href="practice.html#p36" hidden><small>← P36　人持续监督纠偏</small><strong>人每次代替模型提供了什么条件？</strong></a></div>
+    <div class="prose"><p>我想过一个有点激进的设想。假如初始运行环境只给模型一个 Bash 接口，它能否自己写出需要的其余能力？这个想法逼我把原先视为必需的组件重新放回问题里。模型调用、权限、持久状态、故障恢复都需要现实保障。一条命令行本身不能保证这些条件。最小接口是值得比较的起点。</p>
+<p>以故障定位为例，我会先观察模型追查一次错误的实际过程。它能不能定位故障前后的配置差异？看到的是完整状态还是一张截断的截图？采取一次操作后，它能否确认设备已经实际生效？异常中断以后，下一次能否知道哪些动作已经发生？</p>
+<p>让模型自己指出为了回答这些问题还缺什么，再看是已有接口未被发现、需要组合现有工具、值得写新工具，还是必须获得现场资源。工具建成后，换一个没见过的故障，观察它能否自行取证。只有在减少人代查、代解释的同时保住结果质量，这个环境才算更适合它。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f01">F01｜把 LLM 当作一种新的生产力</a><a href="editions/v0.2.0.html#s01">S01｜我还没有开始开发，怎样少走一次弯路</a><a href="editions/v0.2.0.html#s03">S03｜所有检查都通过，我为什么还不能放心交付</a><a href="practice.html#p08">P08｜潜在能力缺乏发挥环境</a><a href="practice.html#p14">P14｜理论方案不能落地</a><a href="practice.html#p21">P21｜不能识别外部介入需要</a><a href="practice.html#p36">P36｜人持续监督纠偏</a></div>
+    <div class="pager"><a href="contribute.html?from=m03">分享反例 ↗</a><a href="methods.html#m04">下一篇 · AI + Coding →</a></div>
+  </article><article id="m04">
+    <div class="locator"><span>M04　/　15</span><a href="editions/v0.2.0.html#m04">回到原文 ↗</a></div>
+    <h2>AI + Coding，能把哪些想法变成可操作的对象</h2>
+    <div class="field-check" hidden><a data-question="p13" href="practice.html#p13" hidden><small>← P13　重复推理可程序化工作</small><strong>两次计算中的哪些规则完全相同？</strong></a><a data-question="p15" href="practice.html#p15" hidden><small>← P15　不主动探索编码模拟</small><strong>模拟结果能用什么现实观察校准？</strong></a><a data-question="p32" href="practice.html#p32" hidden><small>← P32　确定性代码表达错误规律</small><strong>有哪条独立的现实样本与代码结果冲突？</strong></a></div>
+    <div class="prose"><p>“AI + Coding = Everything”表达的是我第一次强烈感到求解空间被打开时的兴奋。我现在把它当作一个不断向外追问的问题。</p>
+<p>写小说时，某个人物在第十章做出决定，可能用了第十五章才知道的信息。模型一次次阅读全文当然可以尝试判断。我也可以让它构造一个能查询事件与人物所知信息的世界。先分清“听见”“相信”“有权行动”“实际行动”，再让程序检查某次行动到底依赖什么。证据缺失时保留待证，不能擅自补成事实，也不能直接判定为矛盾。</p>
+<p>这里有三种不同工作。按照明确的依赖关系查时序，可以程序化。在假设人物没有听见消息的情况下推演后果，可以做模拟。读者是否因此更在乎这个人物，仍要回到真实阅读体验。</p>
+<p>Lean 给我的启发是，证明探索可以开放，已经写明的命题可以交给独立内核检查。Blender 给我的启发是，空间关系可以变成能反复操作、计算和观察的对象。证明内核无法替我选择真正想问的命题，渲染引擎也无法替观众决定是否感动。<strong>会写代码的模型既能利用已有世界，也能为某个问题构造一个局部世界。人要追问，这个世界漏掉了现实中的什么。</strong></p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f02">F02｜人、模型和环境都在变化</a><a href="editions/v0.2.0.html#s06">S06｜写作和选题，先分清容易验证与值得追求</a><a href="practice.html#p13">P13｜重复推理可程序化工作</a><a href="practice.html#p15">P15｜不主动探索编码模拟</a><a href="practice.html#p32">P32｜确定性代码表达错误规律</a></div>
+    <div class="pager"><a href="contribute.html?from=m04">分享反例 ↗</a><a href="methods.html#m05">下一篇 · 自主基建 →</a></div>
+  </article><article id="m05">
+    <div class="locator"><span>M05　/　15</span><a href="editions/v0.2.0.html#m05">回到原文 ↗</a></div>
+    <h2>自主基建，先看失败发生在哪个动作上</h2>
+    <div class="field-check" hidden><a data-question="p09" href="practice.html#p09" hidden><small>← P09　不主动发现环境不足</small><strong>执行者能否指出自己缺少哪条证据？</strong></a><a data-question="p10" href="practice.html#p10" hidden><small>← P10　反复改 Skill 而不建基建</small><strong>最近几次修改究竟改变了哪个动作？</strong></a><a data-question="p18" href="practice.html#p18" hidden><small>← P18　全局搜索不足</small><strong>缺失内容是不可见、未检索还是被误读？</strong></a></div>
+    <div class="prose"><p>那次 Skill 反复调试让我发现，交给 AI 的工作可能暗含一个范围限制。我给它一个能修改的文档，却期待它主动改变整个执行环境。如果它只看得到最终答案，它甚至没有足够证据判断缺陷发生在哪里。</p>
+<p>我现在会找一次重复失败，追到最早出现差异的动作。若模型每次都要从格式稳定的记录里重算同一批字段，试着造一个可复核的提取器。若资料本来就没有记录所需字段，应先改变采集条件。若字段齐全而判断口径相互冲突，要回到业务目标。三种情况在最终报告上都可能只留下“结果错误”。</p>
+<p>自主建设还应包括发现和复用现成能力。先找最便宜的办法验证这个缺失是否真的重要，能借用就先借用。一次性的整理工作不一定值得维护一套新服务。若新工具只能在作者手把手指导下调用，它还没有成为下次任务可独立使用的能力。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f01">F01｜把 LLM 当作一种新的生产力</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="practice.html#p09">P09｜不主动发现环境不足</a><a href="practice.html#p10">P10｜反复改 Skill 而不建基建</a><a href="practice.html#p18">P18｜全局搜索不足</a></div>
+    <div class="pager"><a href="contribute.html?from=m05">分享反例 ↗</a><a href="methods.html#m06">下一篇 · 四种反馈条件 →</a></div>
+  </article><article id="m06">
+    <div class="locator"><span>M06　/　15</span><a href="editions/v0.2.0.html#m06">回到原文 ↗</a></div>
+    <h2>四个问题，找出反馈断在哪里</h2>
+    <div class="field-check" hidden><a data-question="p16" href="practice.html#p16" hidden><small>← P16　跳过必要步骤</small><strong>跳过步骤损害了什么必要性质？</strong></a><a data-question="p27" href="practice.html#p27" hidden><small>← P27　测试通过真实环境失败</small><strong>实际设备比测试环境多了什么条件？</strong></a><a data-question="p31" href="practice.html#p31" hidden><small>← P31　缺证据误当无问题</small><strong>这项结论来自实际观测还是记录空白？</strong></a><a data-question="p35" href="practice.html#p35" hidden><small>← P35　解释多但可判断证据少</small><strong>能把解释落到哪一条可回查的结果上？</strong></a></div>
+    <div class="prose"><p>以一次业务配置为例。在真实项目里，我关心配置顺序、设备是否生效、状态怎样回读，以及结果能否解释实际业务表现。把一次操作拆开来看，四种经常被混用的要求会变得很具体。</p>
+<table class="paper-table"><thead><tr><th>性质</th><th>对 LLM 的意义</th><th>人应当能判断什么</th></tr></thead>
+  <tbody><tr><td data-key="性质">可操作性</td><td data-key="对 LLM 的意义">能定位对象，在权限内修改它，检查动作是否发生</td><td data-key="人应当能判断什么">我的目标能否实际实施，哪里需要我授权</td></tr><tr><td data-key="性质">可观测性</td><td data-key="对 LLM 的意义">能取得输入、关键状态、动作及其后果，并把同一次执行串起来</td><td data-key="人应当能判断什么">失败前后发生了什么，哪些事实没有留下</td></tr><tr><td data-key="性质">可验证性</td><td data-key="对 LLM 的意义">有独立的预期或反例，能判断观察结果支持还是推翻主张</td><td data-key="人应当能判断什么">此次究竟验证了写入、回读还是最终业务效果</td></tr><tr><td data-key="性质">可审核性</td><td data-key="对 LLM 的意义">能把深层求解转换为可追问、可复查的业务证据</td><td data-key="人应当能判断什么">我能否发现一个错误判断，并指出具体错在哪里</td></tr></tbody></table>
+<p>接口返回成功，可能只说明请求被接受。设备回读正确，也可能只覆盖了局部状态。把这两项观测写成“业务已经恢复”，就是证据越界。下一步取决于缺失的是动作、观测、判据，还是给人做判断的表达。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f02">F02｜人、模型和环境都在变化</a><a href="editions/v0.2.0.html#s01">S01｜我还没有开始开发，怎样少走一次弯路</a><a href="editions/v0.2.0.html#s03">S03｜所有检查都通过，我为什么还不能放心交付</a><a href="practice.html#p16">P16｜跳过必要步骤</a><a href="practice.html#p27">P27｜测试通过真实环境失败</a><a href="practice.html#p31">P31｜缺证据误当无问题</a><a href="practice.html#p35">P35｜解释多但可判断证据少</a></div>
+    <div class="pager"><a href="contribute.html?from=m06">分享反例 ↗</a><a href="methods.html#m07">下一篇 · 验证与反例 →</a></div>
+  </article><article id="m07">
+    <div class="locator"><span>M07　/　15</span><a href="editions/v0.2.0.html#m07">回到原文 ↗</a></div>
+    <h2>让验证环境有能力否定自己</h2>
+    <div class="field-check" hidden><a data-question="p19" href="practice.html#p19" hidden><small>← P19　多 Agent 错误传播</small><strong>多个判断是否共享未经核实的前提？</strong></a><a data-question="p25" href="practice.html#p25" hidden><small>← P25　AI 相互认可错误</small><strong>验收是否引用了生成者之外的证据？</strong></a><a data-question="p26" href="practice.html#p26" hidden><small>← P26　Benchmark 缺少独立保障</small><strong>已知错误能否穿过现有判据？</strong></a><a data-question="p28" href="practice.html#p28" hidden><small>← P28　测试遗漏与不合理打桩</small><strong>替换外部依赖时消掉了哪些故障路径？</strong></a><a data-question="p30" href="practice.html#p30" hidden><small>← P30　不主动建设纠错环境</small><strong>什么结果能让当前解释站不住脚？</strong></a></div>
+    <div class="prose"><p>我曾想用 Benchmark 为全 AI 研发兜底。后来我意识到，如果需求解释、实现和测试都沿用了同一个错误理解，三者可以高度一致。再来一个模型检查一致性，仍然可能得到完全相同的结论。</p>
+<p>以嵌入式测试为例。为了隔离硬件，测试替换了一个外部调用。如果替换同时消掉了真实等待和锁竞争，原本要验证的故障就失去了发生条件。通过的测试可以证明受控条件下的局部行为，无法单独证明真实并发行为。</p>
+<p>我希望从已确认的业务知识反向构造检查依据。把适用条件、动作、外部可观察结果、禁止结果及证据来源联系起来，再用过去出过问题的行为挑战它。故意改变一个应被拒绝的结果，看验证能否发现；再给一个不同实现但业务正确的样本，看它是否误拒。若检查从未见过反例，我还不知道它能不能保护我。</p>
+<p>我曾借用 Lean 的思路，设想让程序行为与业务约束在给定范围内等价。不同场景的取证能力有差别。有限样例、在模型内证明、真实环境观察支持的主张范围不同。每次写下“通过”，我希望同时看见它覆盖的边界。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f05">F05｜调查、矛盾与实践</a><a href="editions/v0.2.0.html#s03">S03｜所有检查都通过，我为什么还不能放心交付</a><a href="practice.html#p19">P19｜多 Agent 错误传播</a><a href="practice.html#p25">P25｜AI 相互认可错误</a><a href="practice.html#p26">P26｜Benchmark 缺少独立保障</a><a href="practice.html#p28">P28｜测试遗漏与不合理打桩</a><a href="practice.html#p30">P30｜不主动建设纠错环境</a><a href="read/papers.html">延伸阅读｜检查器放过了两篇文章的互换</a></div>
+    <div class="pager"><a href="contribute.html?from=m07">分享反例 ↗</a><a href="methods.html#m08">下一篇 · 复用人的判断 →</a></div>
+  </article><article id="m08">
+    <div class="locator"><span>M08　/　15</span><a href="editions/v0.2.0.html#m08">回到原文 ↗</a></div>
+    <h2>把人的一次判断变成未来可以复用的约束</h2>
+    <div class="field-check" hidden><a data-question="p01" href="practice.html#p01" hidden><small>← P01　任务书遵守但真实需求未实现</small><strong>哪条用户承诺在转成任务时消失了？</strong></a><a data-question="p05" href="practice.html#p05" hidden><small>← P05　自行引入时间承诺</small><strong>谁要求了承诺，取消它会损害什么？</strong></a><a data-question="p07" href="practice.html#p07" hidden><small>← P07　概念理解偏差</small><strong>能否举出双方会作出相反判断的同一场景？</strong></a><a data-question="p22" href="practice.html#p22" hidden><small>← P22　交付遗漏实际能力</small><strong>新使用者从头操作会卡在哪一步？</strong></a><a data-question="p33" href="practice.html#p33" hidden><small>← P33　人无法独立审核</small><strong>人能否依据一个业务反例独立否决结论？</strong></a><a data-question="p34" href="practice.html#p34" hidden><small>← P34　审核成本随产量增长</small><strong>这次真正新增或改变了几条业务语义？</strong></a><a data-question="p38" href="practice.html#p38" hidden><small>← P38　易认可不等于正确</small><strong>放入已知的错例，审核者能察觉吗？</strong></a></div>
+    <div class="prose"><p>在我称作 System A 的研发探索里，任务书从 V1 改到 V5。一个印象很深的偏差，是要求保质保量实现已确认的需求，讨论中却出现了完成时间的承诺。我没有要求这项承诺。如果它进入验收条件，后续执行者即使完全遵守，也可能做出不符合我意图的取舍。</p>
+<p>我更愿意先看两个会导致不同决定的具体场景。例如需求没有全部实现，到了预计日期，能否算交付？这种问题让我直接判断价值取舍。模型再将判断追溯到设计、验证和交付条件。遇到新场景时，优先呈现新增语义、与旧判断的冲突、仍然没有证据的地方。必要时我能向下复查。</p>
+<p>我的目标是让人工审核负担主要随业务语义变化增长。大量实现修改如果引入新的实际风险，就必须重新浮现给人。用一句“业务没变”藏住风险，破坏了审核本身。给审阅者一份藏有已知错误的材料，看他能否发现，比只问他“是否容易阅读”更有价值。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f03">F03｜生产能力增加以后，我处在什么位置</a><a href="editions/v0.2.0.html#s01">S01｜我还没有开始开发，怎样少走一次弯路</a><a href="editions/v0.2.0.html#s03">S03｜所有检查都通过，我为什么还不能放心交付</a><a href="practice.html#p01">P01｜任务书遵守但真实需求未实现</a><a href="practice.html#p05">P05｜自行引入时间承诺</a><a href="practice.html#p07">P07｜概念理解偏差</a><a href="practice.html#p22">P22｜交付遗漏实际能力</a><a href="practice.html#p33">P33｜人无法独立审核</a><a href="practice.html#p34">P34｜审核成本随产量增长</a><a href="practice.html#p38">P38｜易认可不等于正确</a></div>
+    <div class="pager"><a href="contribute.html?from=m08">分享反例 ↗</a><a href="methods.html#m09">下一篇 · 强封装的边界 →</a></div>
+  </article><article id="m09">
+    <div class="locator"><span>M09　/　15</span><a href="editions/v0.2.0.html#m09">回到原文 ↗</a></div>
+    <h2>强封装的边界由实践决定</h2>
+    <div class="field-check" hidden><a data-question="p12" href="practice.html#p12" hidden><small>← P12　预设架构限制探索</small><strong>去掉一项组织限制后，哪种解才有机会出现？</strong></a><a data-question="p17" href="practice.html#p17" hidden><small>← P17　职责混杂与短视</small><strong>哪些职责要求同一执行者同时追求冲突目标？</strong></a><a data-question="p20" href="practice.html#p20" hidden><small>← P20　局部成功整体失败</small><strong>拼接时哪个状态被两方解释成不同含义？</strong></a></div>
+    <div class="prose"><p>我从 WeaveLayer 的讨论中最想带走的是四个逐层加深的问题。一个任务能否独立理解？能否在明确依赖下独立求解？能否独立验证与演进？最后，它能否与别的成果组合、融合，而且整体仍然成立？</p>
+<p>我用单一职责来对付一种常见混乱。假如同一个执行者既要按设计完成开发，又要立即为验收成绩负责，遇到困难时，它可能顺手调整规则。我希望第一次开发、独立诊断、验证分别对自己的目标负责。是否需要拆成多个 Agent，要看分离以后能否减少遗漏、保留上下文并控制交接成本。</p>
+<p>如果两个局部都通过，合到一起却总在同一处失败，就去看两边是否对同一状态拥有不同解释。可以改接口，也可能应合并原有边界。拆分方案同样需要被检验。为每个动作都安排一个 Agent，有时只会制造更多信息丢失的机会。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f01">F01｜把 LLM 当作一种新的生产力</a><a href="editions/v0.2.0.html#s04">S04｜模型升级了，旧工作流还要不要留</a><a href="practice.html#p12">P12｜预设架构限制探索</a><a href="practice.html#p17">P17｜职责混杂与短视</a><a href="practice.html#p20">P20｜局部成功整体失败</a></div>
+    <div class="pager"><a href="contribute.html?from=m09">分享反例 ↗</a><a href="methods.html#m10">下一篇 · 整个产物的拟合 →</a></div>
+  </article><article id="m10">
+    <div class="locator"><span>M10　/　15</span><a href="editions/v0.2.0.html#m10">回到原文 ↗</a></div>
+    <h2>我说的“拟合”，指整个产物</h2>
+    <div class="field-check" hidden><a data-question="p39" href="practice.html#p39" hidden><small>← P39　重复消耗智能</small><strong>哪一段工作在多次任务中保持不变？</strong></a><a data-question="p45" href="practice.html#p45" hidden><small>← P45　不知应优化哪个变量</small><strong>谁把可改范围限定在一个组件里？</strong></a></div>
+    <div class="prose"><p>假设我想得到一套能在陌生仓库持续使用的研发能力。LLM 提供通用智能。Agent Runtime 决定智能如何被调用、如何行动和保存状态。Skill 可记住一段已知做法。编排可保存协作经验。代码则可以在不重复推理的情况下直接执行一段已验证的认识。它们的组合才是我实际拿到的东西。</p>
+<p>我借用训练的眼光看这个组合。对同一类任务，输入是什么？用户真正需要的输出与过程保障是什么？哪里能观察到偏差？系统允许改变哪些东西？如果每次只能改一段提示词，我已经替求解者关闭了大部分优化空间。</p>
+<p>把模型权重暂时固定是一种有用的实验条件。外部环境还可以变化，甚至引入原先没有的工具和表达。这个类比有边界，外部系统没有现成的梯度，用户的需求也会在看到结果后变化。保留目标版本，才能分清是系统做得更好，还是目标已经改变。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f02">F02｜人、模型和环境都在变化</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="practice.html#p39">P39｜重复消耗智能</a><a href="practice.html#p45">P45｜不知应优化哪个变量</a></div>
+    <div class="pager"><a href="contribute.html?from=m10">分享反例 ↗</a><a href="methods.html#m11">下一篇 · 从模型训练借鉴 →</a></div>
+  </article><article id="m11">
+    <div class="locator"><span>M11　/　15</span><a href="editions/v0.2.0.html#m11">回到原文 ↗</a></div>
+    <h2>从模型训练借什么，怎样知道借对了</h2>
+    <div class="field-check" hidden><a data-question="p24" href="practice.html#p24" hidden><small>← P24　失败难以归因</small><strong>能替换哪个中间结果来区分失败原因？</strong></a><a data-question="p42" href="practice.html#p42" hidden><small>← P42　无法判断真实能力增长</small><strong>收益在没参与调优的任务上还存在吗？</strong></a><a data-question="p43" href="practice.html#p43" hidden><small>← P43　修复导致退化</small><strong>哪个旧行为最容易因这次变化受损？</strong></a></div>
+    <div class="prose"><p>我希望从模型训练中学习如何利用反馈。一张“算法名对应组件名”的表，无法告诉我下次失败该改哪里。更值得迁移的是训练者必须回答的问题。</p>
+<table class="paper-table"><thead><tr><th>我遇到的困难</th><th>借鉴的思路</th><th>我可以做的实验</th></tr></thead>
+  <tbody><tr><td data-key="我遇到的困难">只有一个好结果，下一次复现不了</td><td data-key="借鉴的思路">示范学习</td><td data-key="我可以做的实验">留下成功时的输入、选择依据和关键动作，换一批任务看能否复用</td></tr><tr><td data-key="我遇到的困难">最终失败，所有环节都声称成功</td><td data-key="借鉴的思路">信用分配、过程监督</td><td data-key="我可以做的实验">固定其他环节，用已核对的中间结果替换其中一步，观察最终结果是否恢复</td></tr><tr><td data-key="我遇到的困难">一改就好，换样本又坏</td><td data-key="借鉴的思路">泛化、经验回放</td><td data-key="我可以做的实验">同时保留历史失败和未参与调优的新任务，分别报告结果</td></tr><tr><td data-key="我遇到的困难">指标上升，使用体验变差</td><td data-key="借鉴的思路">奖励投机、偏好反馈</td><td data-key="我可以做的实验">让使用者在不知道方案来源时比较结果，并记录实际返工</td></tr><tr><td data-key="我遇到的困难">一直沿用旧办法</td><td data-key="借鉴的思路">探索与利用</td><td data-key="我可以做的实验">在相近预算下保留一次独立探索机会，比较收益与额外成本</td></tr></tbody></table>
+<p>一次替换使结果恢复，说明这条路径值得查。若两个环节共同出错，单独替换任何一个都可能无效。真实用户偏好也可能随使用场景改变。表中的操作属于实验借鉴，不等同于实施强化学习或模型微调。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f05">F05｜调查、矛盾与实践</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="editions/v0.2.0.html#s03">S03｜所有检查都通过，我为什么还不能放心交付</a><a href="practice.html#p24">P24｜失败难以归因</a><a href="practice.html#p42">P42｜无法判断真实能力增长</a><a href="practice.html#p43">P43｜修复导致退化</a><a href="read/forecast.html">延伸阅读｜程序改好了，结果却留在昨天</a></div>
+    <div class="pager"><a href="contribute.html?from=m11">分享反例 ↗</a><a href="methods.html#m12">下一篇 · AutoResearch →</a></div>
+  </article><article id="m12">
+    <div class="locator"><span>M12　/　15</span><a href="editions/v0.2.0.html#m12">回到原文 ↗</a></div>
+    <h2>AutoResearch 给我的启发是怎样让一次失败变便宜</h2>
+    <div class="field-check" hidden><a data-question="p29" href="practice.html#p29" hidden><small>← P29　优化指标而非目标</small><strong>得分上升时，用户的返工时间怎样变化？</strong></a><a data-question="p41" href="practice.html#p41" hidden><small>← P41　缺少低成本实验闭环</small><strong>能否以相近条件重跑修改前的任务？</strong></a></div>
+    <div class="prose"><p>我对 AutoResearch 最感兴趣的地方，是候选修改可以在相近的实验条件下落到一个可比较的结果上。研究者敢于提出许多可能失败的猜想，因为失败能留下证据，下一次也有起点。</p>
+<p>迁移到 Skill 调优，我想先保留一份能重跑的真实输入、原版本和未改动的结果。每次尝试说明想区分哪两个解释。若怀疑改善来自更长推理时间，就要在相近资源下重做。波动很大就重复运行，展示分布和失败，不取最好的一次。若反馈很贵，先用便宜的检查排除明显错误，再把剩余方案交给更接近现实的验证。</p>
+<p>创作领域尤其能暴露这个类比的局限。一段文字的因果是否自洽、读者是否看懂、是否在乎、是否想接着读，可能给出四个不同答案。固定一项指标不断优化，可能使作品越来越偏离我想写的东西。保留分歧本身就是实验所得。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f05">F05｜调查、矛盾与实践</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="editions/v0.2.0.html#s06">S06｜写作和选题，先分清容易验证与值得追求</a><a href="practice.html#p29">P29｜优化指标而非目标</a><a href="practice.html#p41">P41｜缺少低成本实验闭环</a><a href="read/topics.html">延伸阅读｜选题本身就成为了一种能力</a></div>
+    <div class="pager"><a href="contribute.html?from=m12">分享反例 ↗</a><a href="methods.html#m13">下一篇 · RSI Ready →</a></div>
+  </article><article id="m13">
+    <div class="locator"><span>M13　/　15</span><a href="editions/v0.2.0.html#m13">回到原文 ↗</a></div>
+    <h2>RSI Ready：失败尚未发生时，什么值得留下</h2>
+    <div class="field-check" hidden><a data-question="p23" href="practice.html#p23" hidden><small>← P23　执行黑盒</small><strong>还能还原当时的输入、版本和工具返回吗？</strong></a><a data-question="p37" href="practice.html#p37" hidden><small>← P37　忽视真实使用体验</small><strong>哪个时刻让用户不得不换回旧办法？</strong></a><a data-question="p46" href="practice.html#p46" hidden><small>← P46　开发初期缺少演进条件</small><strong>哪些今天不留的证据下次无法复原？</strong></a></div>
+    <div class="prose"><p>系统第一次跑不通时，它可能根本没有能力改进自己。可以先让外部的人或另一个独立会话利用证据诊断。问题在于，等诊断开始时，关键证据还在不在？</p>
+<p>我愿意提前保存那些事后难以还原的信息。举例说，用户原始目标与后来的改动、当次实际使用的工具版本、关键调用的输入输出、被跳过的结果、人工接管的时刻和原因。涉及敏感内容时，只保留经授权的必要信息。观察的是行动与后果，不能据此声称看见了模型内心。</p>
+<p>判断是否就绪，我会请一个没有跟过现场的人依据记录复述失败，并提出一个可以区分原因的实验。如果连任务当时面对哪个版本都说不清，先补那一个缺口。若记录足够却仍然缺用户反馈，继续加日志也帮不上忙。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f04">F04｜时位：同一个办法，到今天还值得吗</a><a href="editions/v0.2.0.html#s01">S01｜我还没有开始开发，怎样少走一次弯路</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="practice.html#p23">P23｜执行黑盒</a><a href="practice.html#p37">P37｜忽视真实使用体验</a><a href="practice.html#p46">P46｜开发初期缺少演进条件</a></div>
+    <div class="pager"><a href="contribute.html?from=m13">分享反例 ↗</a><a href="methods.html#m14">下一篇 · 系统级 RSI →</a></div>
+  </article><article id="m14">
+    <div class="locator"><span>M14　/　15</span><a href="editions/v0.2.0.html#m14">回到原文 ↗</a></div>
+    <h2>系统级 RSI：下一次，谁会发现今天的问题</h2>
+    <div class="field-check" hidden><a data-question="p40" href="practice.html#p40" hidden><small>← P40　经验未转化持久能力</small><strong>上次修复能否被新会话发现和使用？</strong></a><a data-question="p47" href="practice.html#p47" hidden><small>← P47　RSI 自身缺乏观测纠错</small><strong>诊断者最近的改动建议究竟有几次有效？</strong></a><a data-question="p50" href="practice.html#p50" hidden><small>← P50　学习机制依赖人指导</small><strong>人反复提供的是哪一种改进判断？</strong></a></div>
+    <div class="prose"><p>一次修复消除了一个错误。把修复保存为回归检查，积累了一项能力。系统若还能从新任务中自行识别同类盲区、提出候选修改、用独立证据决定去留，就出现了值得研究的自主改进。再进一步，当它能发现原有改进方法长期找错对象，修改这种方法，并在未见问题上验证收益，才有更强的理由讨论递归式自我改进。</p>
+<p>我的关注对象包括多 Agent 的分工、共享工具、知识、验证器和改进者自身。举例说，诊断者每次都建议修改 Skill。可以记录它在看到什么证据时做了什么判断，尝试比较不同诊断方法对新故障的定位质量。若改进者能同时改掉验收目标、删去失败记录，它很容易把自己变得“更成功”。我希望保留旧标准下的表现、修改理由和可恢复版本。</p>
+<p>如果一项任务只做一次，买得起一次直接求解，就未必值得构筑这套能力。我目前有的是一个方向和检验它的办法，还没有证明自己获得了一套可长期自主成长的系统。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f04">F04｜时位：同一个办法，到今天还值得吗</a><a href="editions/v0.2.0.html#s02">S02｜反复改 Skill，先做一次能区分原因的尝试</a><a href="editions/v0.2.0.html#s04">S04｜模型升级了，旧工作流还要不要留</a><a href="practice.html#p40">P40｜经验未转化持久能力</a><a href="practice.html#p47">P47｜RSI 自身缺乏观测纠错</a><a href="practice.html#p50">P50｜学习机制依赖人指导</a></div>
+    <div class="pager"><a href="contribute.html?from=m14">分享反例 ↗</a><a href="methods.html#m15">下一篇 · 先扩张，再收缩 →</a></div>
+  </article><article id="m15">
+    <div class="locator"><span>M15　/　15</span><a href="editions/v0.2.0.html#m15">回到原文 ↗</a></div>
+    <h2>先扩张，再收缩。也要允许删除</h2>
+    <div class="field-check" hidden><a data-question="p44" href="practice.html#p44" hidden><small>← P44　已知案例有效但泛化不足</small><strong>换一个表面不同的例子，机制仍然有效吗？</strong></a><a data-question="p48" href="practice.html#p48" hidden><small>← P48　过早抽象</small><strong>抽象之前是否已经得到多种不同的有效解？</strong></a><a data-question="p49" href="practice.html#p49" hidden><small>← P49　经验增加却不收束</small><strong>哪些条目重复，哪些只在旧条件下成立？</strong></a></div>
+    <div class="prose"><p>我在小说创作里想过，能否先让大量有效解涌现，再反过来研究它们为什么有效。假如一个故事恰好靠隐瞒信息让读者想继续读，立刻把“隐藏信息”写成全局规则，下一篇就可能只剩让人看不懂的谜语。</p>
+<p>我更愿意留住不同机制。有人想知道事实，有人在乎一个人能否兑现承诺，还有人已经知道结果，却想看角色何时知道。同一段阅读体验背后有不同路径。要在其他故事里复现，才知道保存的是生成能力，还是一次偶然。为此，失败样本和“看懂了但不在乎”的反馈都值得保留。</p>
+<p>收缩还有另一面。旧模型需要的上下文摘要、分工和提醒，在新模型上可能只剩代价。拿原先促成设计的失败样本，分别运行保留版和简化版，再看新任务、恢复能力与风险边界。只要证据支持，删除一层工作流也可以是实质性的进步。</p></div>
+    <div class="cross"><h3>关联导读 · 从认识到现场</h3><a href="editions/v0.2.0.html#f04">F04｜时位：同一个办法，到今天还值得吗</a><a href="editions/v0.2.0.html#s04">S04｜模型升级了，旧工作流还要不要留</a><a href="editions/v0.2.0.html#s06">S06｜写作和选题，先分清容易验证与值得追求</a><a href="practice.html#p44">P44｜已知案例有效但泛化不足</a><a href="practice.html#p48">P48｜过早抽象</a><a href="practice.html#p49">P49｜经验增加却不收束</a></div>
+    <div class="pager"><a href="contribute.html?from=m15">分享反例 ↗</a><a href="methods.html#m01">回到第一篇 →</a></div>
+  </article></div></div></div></main>
+<footer><div class="wrap"><a class="brand signature" href="index.html">LJK<i></i></a><span>liujkResearch</span><a href="contribute.html">分享实践与反例</a><a href="https://github.com/liujkResearch/liujkresearch.github.io">GitHub ↗</a></div></footer>
+<dialog id="search"><form method="dialog"><label for="query"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2 6 5 5"/></svg></label><input type="search" id="query" placeholder="搜索问题、认识和实践记录" aria-label="搜索问题、认识和实践记录" autocomplete="off"><button aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><div id="results"></div></dialog>
+<div role="status" id="message"></div>
+</body></html>
