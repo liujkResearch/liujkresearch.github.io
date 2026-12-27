@@ -11,146 +11,116 @@ const layerNames={f:'基本认识',m:'底层方法论',s:'具体实践知识 · 
 let stack=[]
 let term=''
 
-const edges=[]
-for(const item of nodes){
-  for(const [id,note] of item.related){
-    const prior=edges.find(e=>e.a===id&&e.b===item.id)
-    if(!prior)edges.push({a:item.id,b:id,original:note.includes('原文')})
-    else if(note.includes('原文'))prior.original=true
-  }
-}
-
-const compact=matchMedia('(max-width:700px)')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const vista=select('.vista')
 const hint=select('.hint')
-const follow=select('#follow')
-const marks=new Map()
-let pinned='',active='',frame
-const positions=[
-  [14,10,15,19,12],
-  [44,49,42,52,46,40,50,43,52,45,39,48,43,51,45],
-  [81,89,82,87,79,88]
+const paths=select('.paths')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const scenes=['山水长卷','云崖石刻','阁中藏卷','渡口行舟']
+const instructions=['点选崖壁、匾额或石碑，走入三篇','点选石刻，阅读五项基本认识','每卷三题，点选一行阅读方法','点选船帆，阅读六则实践推演']
+// Coordinates in the original paintings, normalized to 918 × 428.
+// Each inscription specifies its center, hit area and type size.
+const surfaces=[
+ [[179,111,97,151,27],[445,179,176,40,21],[816,256,76,159,19]],
+ [[112,222,80,146,21],[287,250,80,148,16],[455,224,99,174,21],[614,256,83,133,21],[813,239,80,142,20]],
+ [181,320,459,598,737].flatMap(x=>[30,0,-30].map(dx=>[x+dx,191,30,204,14])),
+ [[102,215,96,128,15],[253,230,83,104,12],[384,208,89,125,16],[541,235,79,96,12],[675,214,79,112,14],[822,231,85,104,14]]
 ]
-function layout(){
-  const narrow=compact.matches
-  regions.forEach(([name,question,keys],i)=>{
-    const ids=keys.split(' ')
-    const chapter=select('[data-go=region'+i+']')
-    chapter.style.left=(narrow?6:25)+'%'
-    chapter.style.top=(narrow?[32,56,83]:[14,47,84])[i]+'%'
-    const start=narrow?[22,12,16][i]:[34,30,33][i]
-    const end=[92,96,93][i]
-    ids.forEach((id,j)=>{
-      const mark=marks.get(id)
-      mark.style.left=(start+(end-start)*j/(ids.length-1))+'%'
-      mark.style.top=(narrow&&i===0&&j===0?17:positions[i][j]??[14,47,84][i])+'%'
-    })
-  })
-  draw(active,false)
-  updatePan()
-}
-function addMark(id,style,html,label){
+const images=surfaces.map((_,i)=>{
+  const img=new Image()
+  img.src='assets/journey-'+i+'.webp'
+  return img
+})
+let scene=0,trip=0
+const offsets=[0,0,0,0]
+function place(box,caption,attrs){
+  const [x,y,w,h,size]=box
   const el=document.createElement('button')
-  el.className=style
-  el.dataset.go=id
-  el.innerHTML=html
-  el.setAttribute('aria-label',label)
+  Object.assign(el.dataset,attrs)
+  el.className=attrs.visit?'gate':'concept'
+  el.style.cssText='left:'+x/9.18+'%;top:'+y/4.28+'%;width:'+w/9.18+'%;height:'+h/4.28+'%;--size:'+size/9.18+'cqw'
+  const ch=chaptersById.get(attrs.go)
+  if(ch){
+    const number=document.createElement('small')
+    number.textContent=ch.id.toUpperCase()
+    el.append(number)
+    el.setAttribute('aria-label',ch.title)
+  }
+  el.append(document.createTextNode(caption))
+  const explain=()=>hint.textContent=ch?ch.title:scenes[attrs.visit]+'　·　'+regions[attrs.visit-1][2].split(' ').length+' 节'
+  el.onpointerenter=el.onfocus=explain
+  el.onpointerleave=el.onblur=guide
   places.append(el)
-  return el
 }
-for(const [i,[name,question,keys]] of regions.entries()){
-  addMark('region'+i,'chapter','<b>'+['一','二','三'][i]+'</b>'+name,name+'目录')
-  for(const id of keys.split(' ')){
-    const ch=chaptersById.get(id)
-    const el=addMark(id,'concept '+id[0],'<i></i>'+ch.short,ch.title)
-    marks.set(id,el)
-    el.onpointerenter=e=>{if(e.pointerType==='mouse')draw(id)}
-    el.onpointerleave=e=>{if(e.pointerType==='mouse'&&!panel.open)draw(pinned)}
-    el.onfocus=()=>{if(el.matches(':focus-visible'))draw(id)}
-    el.onblur=()=>draw(pinned)
-  }
+function guide(){
+  hint.textContent=(viewport.scrollWidth>viewport.clientWidth+1?'左右滑动 · ':'')+instructions[scene]
 }
-function draw(id,animate=true){
-  active=id
-  cancelAnimationFrame(frame)
-  const canvas=painting.querySelector('canvas')
-  const ratio=Math.min(devicePixelRatio,2)
-  const w=painting.clientWidth,h=painting.clientHeight
-  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
-    canvas.width=w*ratio
-    canvas.height=h*ratio
-  }
-  const ctx=canvas.getContext('2d')
-  ctx.setTransform(ratio,0,0,ratio,0,0)
-  const paths=[]
-  const neighbors=new Set()
-  const center=el=>[el.offsetLeft,el.offsetTop]
-  if(id)for(const edge of edges){
-    if(edge.a!==id&&edge.b!==id)continue
-    const other=edge.a===id?edge.b:edge.a
-    neighbors.add(other)
-    const [x,y]=center(marks.get(id)),[u,v]=center(marks.get(other))
-    const path=new Path2D()
-    path.moveTo(x,y)
-    path.bezierCurveTo(x,y+(v-y)*.58,u,v-(v-y)*.58,u,v)
-    paths.push({path,original:edge.original})
-  }
-  for(const [key,mark] of marks){
-    mark.classList.toggle('hub',key===id)
-    mark.classList.toggle('linked',neighbors.has(key))
-    mark.classList.toggle('dim',!!id&&id!==key&&!neighbors.has(key))
-  }
-  hint.textContent=id?(pinned===id?'再点题名阅读 · 点空白复原':chaptersById.get(id).title):
-    matchMedia('(pointer:coarse)').matches?'滑动看长卷 · 轻触看关联':w>viewport.clientWidth?'横移长卷 · 悬停看关联':'悬停题名看关联，点击阅读'
-  const beyond=[...neighbors].filter(key=>{
-    const el=marks.get(key)
-    const x=el.offsetLeft-viewport.scrollLeft
-    return x<el.offsetWidth/2||x>viewport.clientWidth-el.offsetWidth/2
+function updatePan(){
+  const max=viewport.scrollWidth-viewport.clientWidth
+  all('.glide').forEach((el,i)=>{
+    el.hidden=max<=1
+    el.disabled=i?viewport.scrollLeft>=max-1:viewport.scrollLeft<=1
   })
-  follow.hidden=!beyond.length||id!==pinned
-  if(!follow.hidden){
-    const next=beyond[0]
-    follow.textContent='循迹至 '+chaptersById.get(next).short+' ↗'
-    follow.onclick=()=>trace(next,true)
-  }
-  const paint=t=>{
-    ctx.clearRect(0,0,w,h)
-    ctx.lineCap='round'
-    for(const {path,original} of paths){
-      ctx.setLineDash(original?[]:[4,5])
-      ctx.lineWidth=1.9
-      ctx.shadowColor='#fff4d7'
-      ctx.shadowBlur=4
-      ctx.strokeStyle=original?'#863218':'#98421f'
-      ctx.stroke(path)
-    }
-    if(t<1){
-      ctx.globalCompositeOperation='destination-in'
-      const [x,y]=center(marks.get(id))
-      const r=Math.hypot(w,h)*t
-      const fade=ctx.createRadialGradient(x,y,0,x,y,r)
-      fade.addColorStop(.85,'black')
-      fade.addColorStop(1,'transparent')
-      ctx.fillStyle=fade
-      ctx.fillRect(0,0,w,h)
-      ctx.globalCompositeOperation='source-over'
-    }
-  }
-  if(!id||!animate||reduced.matches)return paint(1)
-  const start=performance.now()
-  const step=now=>{
-    const t=Math.min(1,Math.max(.01,(now-start)/540))
-    paint(t)
-    if(t<1)frame=requestAnimationFrame(step)
-  }
-  step(start)
 }
-function trace(id,move=false){
-  pinned=id
-  draw(id)
-  if(id&&move)viewport.scrollTo({left:marks.get(id).offsetLeft-viewport.clientWidth/2,behavior:reduced.matches?'instant':'smooth'})
+function describe(id){
+  paths.hidden=!id
+  paths.replaceChildren()
+  if(!id)return
+  const ch=chaptersById.get(id)
+  const label=document.createElement('strong')
+  label.textContent=ch.short+'　→'
+  paths.append(label)
+  for(const [other,note] of ch.related){
+    const link=document.createElement('button')
+    link.dataset.locate=other
+    const via=document.createElement('small')
+    via.textContent=note.includes('原文')?'原文':'导读'
+    link.append(via,chaptersById.get(other).short)
+    paths.append(link)
+  }
 }
-
+async function visit(next,id='',animate=true){
+  const ticket=++trip
+  const old=scene
+  const point=surfaces[0][(next||old||1)-1]
+  const origin=point[0]/9.18+'% '+point[1]/4.28+'%'
+  const motion=animate&&!reduced.matches&&old!==next
+  painting.getAnimations().forEach(a=>a.cancel())
+  painting.style.transformOrigin=origin
+  if(motion){
+    const exit=painting.animate([{opacity:1,transform:'scale(1)'},{opacity:.12,transform:'scale('+(old? .91:1.43)+')'}],{duration:330,fill:'forwards',easing:'ease-in'})
+    await exit.finished.catch(()=>{})
+    exit.cancel()
+  }
+  if(ticket!==trip)return
+  offsets[old]=viewport.scrollLeft
+  scene=next
+  painting.dataset.scene=String(scene)
+  vista.src=images[scene].src
+  vista.alt=scene?scenes[scene]+' · '+regions[scene-1][0]:'云崖上的石刻、山间的藏书阁与渡口的石碑'
+  places.replaceChildren()
+  if(scene){
+    const [name,,keys]=regions[scene-1]
+    select('.caption h1').textContent=scenes[scene]+' · '+name
+    keys.split(' ').forEach((key,i)=>place(surfaces[scene][i],chaptersById.get(key).short,{go:key}))
+  }else{
+    select('.caption h1').textContent='AI 时代的认识与实践'
+    regions.forEach(([name],i)=>place(surfaces[0][i],name,{visit:i+1}))
+  }
+  select('#home-map').hidden=!scene
+  select('#contents').textContent=scene?'本篇目录':'三篇目录'
+  const target=id&&places.querySelector('[data-go="'+id+'"]')
+  if(target)target.classList.add('chosen')
+  viewport.scrollLeft=target?target.offsetLeft-viewport.clientWidth/2:offsets[scene]
+  describe(id)
+  if(id)paths.scrollIntoView({block:'nearest',behavior:'instant'})
+  guide()
+  updatePan()
+  if(motion)painting.animate([{opacity:.2,transform:'scale('+(next? .96:1.3)+')'},{opacity:1,transform:'scale(1)'}],{duration:470,easing:'ease-out'})
+  if(animate){
+    const first=target||[...places.children].find(el=>el.offsetLeft>=viewport.scrollLeft&&el.offsetLeft<=viewport.scrollLeft+viewport.clientWidth)
+    if(first&&document.activeElement.matches(':focus-visible'))first.focus({preventScroll:true})
+  }
+}
 function route(id,caption){
   return '<button data-go="'+id+'">'+caption+'<b>→</b></button>'
 }
@@ -178,7 +148,9 @@ function present(id){
   const q=questions.find(item=>item.id===id)
   const region=regions.find((_,i)=>id==='region'+i)
   let html
-  if(region){
+  if(id==='directory'){
+    html='<small>AI Praxis · 个人白皮书</small><h2>三篇目录</h2><div class="branches">'+regions.map(([name,,keys],i)=>route('region'+i,name+' · '+keys.split(' ').length+' 节')).join('')+'</div>'
+  }else if(region){
     const [name,question,ids]=region
     html='<small>长卷导读</small><h2>'+name+'</h2><p>'+question+'</p><div class="branches">'+
       ids.split(' ').map(key=>entry(key,layerNames[key[0]])).join('')+'</div>'
@@ -225,42 +197,27 @@ panel.onclick=event=>{
 }
 select('.landscape').addEventListener('click',event=>{
   const button=event.target.closest('button')
-  if(!button){
-    if(event.target.closest('.painting'))trace('')
-    return
-  }
-  if(button.classList.contains('concept')){
-    const id=button.dataset.go
-    if(event.pointerType==='touch'||event.pointerType==='pen'||(event.detail&&matchMedia('(pointer:coarse)').matches)){
-      if(pinned!==id)return trace(id)
-    }
-    pinned=''
-    draw('',false)
-  }
-  if(button.dataset.go)openPlace(button.dataset.go)
-  if(button.id==='seek')openPlace('seek')
-  if(button.dataset.focus){
-    closePanel()
-    trace(button.dataset.focus,true)
+  if(!button)return
+  const {go,visit:destination,focus,locate}=button.dataset
+  if(destination)return visit(Number(destination))
+  if(button.id==='home-map')return visit(0)
+  if(button.id==='contents')return openPlace(scene?'region'+(scene-1):'directory')
+  if(button.id==='seek')return openPlace('seek')
+  if(go)return openPlace(go)
+  if(focus||locate){
+    const id=focus||locate
+    if(panel.open)closePanel()
+    visit('fms'.indexOf(id[0])+1,id)
+
   }
 })
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!panel.open)trace('')
+  if(event.key==='Escape'&&scene&&!select('dialog[open]'))visit(0)
 })
-all('.glide').forEach((button,i)=>{
-  button.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+all('.glide').forEach((el,i)=>{
+  el.onclick=()=>viewport.scrollBy({left:(i?1:-1)*viewport.clientWidth*.74,behavior:reduced.matches?'instant':'smooth'})
 })
-function updatePan() {
-  const max=viewport.scrollWidth-viewport.clientWidth
-  for(const [i,button] of all('.glide').entries()){
-    button.hidden=max<=1
-    button.disabled=i?viewport.scrollLeft>=max-1:viewport.scrollLeft<=1
-  }
-}
 viewport.addEventListener('scroll',updatePan)
-viewport.addEventListener('scrollend',()=>{if(pinned&&active===pinned)draw(pinned,false)})
-new ResizeObserver(layout).observe(painting)
-new ResizeObserver(updatePan).observe(viewport)
-compact.onchange=layout
-layout()
+new ResizeObserver(()=>{updatePan();guide()}).observe(viewport)
+visit(0,'',false)
 })()

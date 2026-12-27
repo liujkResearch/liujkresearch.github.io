@@ -243,19 +243,26 @@ export function scrollHome() {
   const data=JSON.stringify({nodes,regions,questions,edition}).replaceAll('<','\\u003c')
   return `<div class="landscape">
     <div class="pan"><div class="painting">
-      <div class="inscription">
-        <h1>AI 时代的<br>认识与实践</h1>
-        <small>个人白皮书　${version} 候选稿</small>
-        <a href="${edition}">阅读全文　↗</a>
-        <a id="resume" hidden></a>
-      </div>
-      <canvas aria-hidden="true"></canvas><div class="places"></div>
+      <img class="vista" src="assets/journey-0.webp" alt="云崖上的石刻、山间的藏书阁与渡口的石碑">
+      <svg class="trail" viewBox="0 0 918 428" aria-hidden="true">
+        <path d="M177 186 Q148 204 114 190 L167 210 211 225 237 250 282 257 442 263"/>
+        <path d="M442 263 L575 262 Q594 266 613 300 L647 321 Q667 348 707 351 L764 366 812 361"/>
+      </svg>
+      <div class="places"></div>
     </div></div>
+    <div class="paths" hidden></div>
     <div class="mapbar">
-      <button class="glide" aria-label="向左展开长卷">←</button>
-      <div class="ink-guide"><span class="hint">悬停题名看关联，点击阅读</span><button id="follow" hidden></button><span class="legend">实线 · 原文回看　 虚线 · 编辑导读</span></div>
-      <button class="glide" aria-label="向右展开长卷">→</button>
-      <button id="seek">从问题出发　↗</button>
+      <div class="caption">
+        <h1>AI 时代的认识与实践</h1>
+        <span class="hint" aria-live="polite"></span>
+      </div>
+      <div class="way">
+        <button class="glide" aria-label="向左展开长卷">←</button>
+        <button id="home-map" hidden>返回全景</button>
+        <button id="contents">三篇目录</button>
+        <button class="glide" aria-label="向右展开长卷">→</button>
+      </div>
+      <div class="read-actions"><a href="${edition}">阅读全文 ↗</a><a id="resume" hidden></a><button id="seek">从问题出发 ↗</button></div>
     </div>
     <dialog class="leaf" aria-label="长卷导读"><div class="leaf-bar"><button id="previous">← 返回</button><button id="dismiss" aria-label="收起导读">×</button></div><div id="leaf-body"></div></dialog>
     <script id="scroll-data" type="application/json">${data}</script>

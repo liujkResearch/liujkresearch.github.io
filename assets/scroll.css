@@ -21,65 +21,52 @@ body.praxis {--paper:#fbf7ec;--ink:#193735;--accent:#ab381a;--line:#ded2bc}
 .dark body.praxis {--paper:#162728;--ink:#fff4df;--accent:#ffaa89;--line:#435454}
 .swap {border:none;padding-inline:0}
 .praxis footer {margin:0}
-.landscape {--height:calc(100svh - 155px);--brush:"Kaiti SC",STKaiti,KaiTi,var(--serif)}
-.pan {overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-.painting {position:relative;isolation:isolate;min-width:1160px;height:clamp(570px,var(--height),59vw);background:url(scroll.webp) center/100% 100% no-repeat;color:#102f2f;container-type:inline-size}
-.painting:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff2d986,transparent 31%),linear-gradient(#fff4dc26,#fff4dc44 48%,transparent 76%,#ffeed038)}
-.inscription {position:absolute;left:4%;top:27%}
-.inscription h1 {font:800 3.25cqw/1.35 var(--brush);letter-spacing:.035em}
-.inscription small {display:block;color:#993719;font:500 1.08cqw var(--serif);letter-spacing:.05em;margin:1.4em 0 3em}
-.inscription a {font:700 1.33cqw var(--serif)}
-.inscription #resume {font-size:15px;color:#94351d;margin-top:16px}
-.painting canvas,.places {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.places button {position:absolute;pointer-events:auto;transform:translate(-50%,-50%);font:700 1.46cqw/1.22 var(--brush);white-space:nowrap;letter-spacing:.065em;gap:.42em;transition:opacity .32s,color .18s;text-shadow:0 0 2px #fff6df,0 0 4px #fff6df,0 0 8px #fff3d7,0 0 12px #ffefd3;min-height:44px;justify-content:center}
-.places button:before {content:"";position:absolute;inset:6% -15%;background:radial-gradient(ellipse,#fff3daca 20%,#fff1d59e 46%,transparent 73%);z-index:-1;pointer-events:none}
-.places .chapter {writing-mode:vertical-rl;font-size:1.62cqw;letter-spacing:.16em;min-width:44px}
-.chapter b {font:500 .78em var(--brush);background:#aa371f;color:#fff4d8;text-shadow:none;padding:.2em .12em;letter-spacing:0;border-radius:48% 42% 44% 40%;transform:rotate(-6deg)}
-.places .f {font-size:1.75cqw;letter-spacing:.095em}
-.places .m {writing-mode:vertical-rl;min-width:44px;padding-block:6px}
-.places .m:before,.places .chapter:before {inset:-16% -19%}
-.concept i {width:.36em;height:.36em;background:#aa361a;border-radius:53% 45% 42% 53%;box-shadow:0 0 4px #ffedce;flex:none}
-.places .dim {opacity:.21}
-.places .linked,.places .hub,.places button:hover,.places button:focus-visible {color:#97270b}
-.places .linked:before,.places .hub:before {background:radial-gradient(ellipse,#fff3d9 26%,#fff1d5d9 51%,transparent 73%)}
-.places .hub i {box-shadow:0 0 0 4px #b03e2240,0 0 12px #fff0d5;transform:scale(1.38)}
-.mapbar {display:flex;align-items:center;gap:20px;min-height:76px;padding:10px 4%;font-size:15px}
-.ink-guide {display:flex;align-items:center;gap:2em;flex:1}
-.legend {font-size:13px;opacity:.8}
-#seek,.glide {color:var(--accent);min-height:44px;font-weight:600}
-.glide {font-size:22px;justify-content:center;min-width:32px}
-.glide:disabled {opacity:.3}
-@media(max-width:900px){.landscape {--height:calc(100svh - 143px)}.legend {display:none}}
-@media(max-width:700px){
+.landscape {--brush:"Kaiti SC",STKaiti,KaiTi,var(--serif)}
+.pan {overflow:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;background:#eed8b8}
+.painting {position:relative;container-type:inline-size;width:100%;min-width:970px;aspect-ratio:918/428;isolation:isolate}
+.painting[data-scene="2"] {min-width:1320px}
+.vista,.places,.trail {position:absolute;inset:0;width:100%;height:100%}
+.vista {user-select:none;pointer-events:none}
+.trail {opacity:0;fill:none;stroke:#fff4af;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #d26816);stroke-dasharray:2 5;transition:opacity .45s}
+.painting[data-scene="0"]:has(button:is(:hover,:focus-visible)) .trail {opacity:1;animation:walk 1.6s linear infinite}
+@keyframes walk {to {stroke-dashoffset:-28}}
+.places button {position:absolute;transform:translate(-50%,-50%);writing-mode:vertical-rl;font:800 var(--size) / 1.15 var(--brush);letter-spacing:.1em;white-space:nowrap;justify-content:center;align-items:center;gap:.42em;color:#3a2d20;text-shadow:0 1px 1px #fff2cbad;transition:color .32s,text-shadow .32s;-webkit-tap-highlight-color:transparent}
+.places button:before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#ffe09d99,transparent 70%);z-index:-1;opacity:0;transition:opacity .4s}
+.places button:is(:hover,:focus-visible,.chosen):before {opacity:1}
+.places button:is(:hover,:focus-visible,.chosen) {color:#9e2d13;text-shadow:0 0 8px #fff0b6}
+.places button:focus-visible {outline:2px dashed #8a3015;outline-offset:-3px}
+.places .gate {color:#512b1e;letter-spacing:.17em}
+.places .gate[data-visit="2"] {writing-mode:horizontal-tb;color:#ffda87;text-shadow:0 2px 2px #2a1209;letter-spacing:.24em;text-indent:.24em}
+.places .gate[data-visit="2"]:is(:hover,:focus-visible) {color:#fff3bc;text-shadow:0 0 10px #ffaa32}
+.places .concept small {font:600 .6em Georgia;color:#9e321d;letter-spacing:.03em;writing-mode:horizontal-tb}
+.painting[data-scene="2"] .concept {justify-content:flex-start;padding-block-start:0;letter-spacing:.055em}
+.mapbar,.way,.read-actions,.paths {display:flex;align-items:center;gap:24px}
+.mapbar {justify-content:space-between;padding:23px 4%;font-size:15px;min-height:110px}
+.caption h1 {font:700 clamp(21px,1.8vw,34px) var(--serif);letter-spacing:.08em}
+.hint {display:block;font-size:14px;margin-top:8px;color:var(--muted)}
+.mapbar button,.mapbar a,.paths button {min-height:42px;display:flex;align-items:center}
+.mapbar #resume {margin:0}
+.read-actions:has(#resume:not([hidden])) a:first-child {display:none}
+#seek,#home-map,.glide,.paths strong {color:var(--accent)}
+.glide {font-size:24px;min-width:32px;justify-content:center}
+.glide:disabled {opacity:.32}
+.paths {padding:14px 4% 0;gap:6px 24px;flex-wrap:wrap;font-family:var(--serif)}
+.paths small {color:var(--muted);font-family:var(--sans)}
+@media(max-width:1100px){
+ .mapbar {flex-wrap:wrap;gap:6px 16px;padding:15px 3%}
+ .way,.read-actions {gap:16px}
+}
+@media(max-width:760px){
+ .painting {min-width:clamp(960px,115svh,1290px)}
+ .painting[data-scene="2"] {min-width:1390px}
+ .mapbar {justify-content:center;text-align:center;font-size:14px;padding:14px 8px}
+ .caption,.way {width:100%}
+ .way,.read-actions {justify-content:space-evenly;gap:10px}
+ .read-actions {width:100%}
  .leaf {width:100%}
  #leaf-body h2 {font-size:25px}
  #leaf-body {padding:24px 6% 50px}
- .landscape {--height:calc(100svh - 172px)}
- .painting {min-width:1040px;height:clamp(550px,var(--height),780px)}
- .inscription {left:2%;top:4%}
- .inscription h1 {font-size:24px;line-height:1.25}
- .inscription small {font-size:11px;margin:8px 0 12px}
- .inscription #resume {font-size:12px;margin-top:6px}
- .places .chapter {font-size:18px}
- .places .concept {font-size:17px}
- .places .f {font-size:19px}
- .mapbar {gap:4px 10px;flex-wrap:wrap;justify-content:center;font-size:14px;padding:4px 3%}
- .ink-guide {justify-content:center;text-align:center}
- #seek {flex-basis:100%;justify-content:center}
 }
-@media(prefers-reduced-motion:reduce){.leaf[open] {animation:none}.places button {transition:none}}
-#follow {color:var(--accent);min-height:40px;font-size:14px}
-.ink-guide:has(#follow:not([hidden])) .legend {display:none}
-@media(max-width:700px){
- .ink-guide:has(#follow:not([hidden])) .hint {display:none}
- .ink-guide {min-height:44px}
- .places .chapter[data-go=region0] {left:5%!important}
- .inscription small {letter-spacing:0}
-}
-.places button {-webkit-tap-highlight-color:transparent}
-@media(max-width:700px){
- .inscription {top:2%}
- .inscription small {margin:5px 0 0}
- .inscription a,.inscription #resume {position:absolute;left:150px;top:0;margin:0;white-space:nowrap;padding:9px 0;font-size:14px}
- .inscription:has(#resume:not([hidden])) a:first-of-type {display:none}
-}
+@media(prefers-reduced-motion:reduce){.leaf[open],.painting .trail {animation:none!important}}
+.painting[data-scene="3"] .concept {letter-spacing:.045em}
+.painting[data-scene="3"] .concept small {position:absolute;right:9%;top:7%;font-size:.58em}
