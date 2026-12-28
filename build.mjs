@@ -1,5 +1,5 @@
 import { edition, version, chapters, fullText, scrollHome, pathsHome, problems, explore, historyPage, indexEntries } from './content/praxis.mjs'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { objects } from './content/desk.mjs'
 import { author, projects, writing } from './content/portfolio.mjs'
 import { book } from './content/book.mjs'
@@ -86,7 +86,7 @@ function card(item) {
 }
 
 function row(item) {
-  return `<a href="${url(item)}" class="row">${status(item)}<div><h3>${item.title}</h3><p>${item.intro}</p></div>${icon('arrow')}</a>`
+  return `<a href="${item.url ?? url(item)}" class="row">${status(item)}<div><h3>${item.title}</h3><p>${item.intro}</p></div>${icon('arrow')}</a>`
 }
 
 function group(title, list, id) {
@@ -129,8 +129,22 @@ function about() {
   </div></div>`
 }
 
+const seriesPath = 'read/ai-praxis/index.html'
+const series = await Promise.all([
+  ['01-ai-boundaries', '从一次没有传到下游的撤销决定，看 AI 做事的难度藏在哪里。'],
+  ['02-personal-runtime', '一次叫停之后，个人 AI 要留下哪些记录，才能在下一次任务里用上它？'],
+  ['03-wooden-ox', '试着改变两袋货的卸货顺序，看看人需要用多大的力托住车把。'],
+  ['04-Delegating-to-AI', '给计时器加一个关闭按钮，能找回修改前的版本吗？一次验收让我重新想了想，怎样把任务交给 AI。']
+].map(async ([file, intro], i) => {
+  const text = await readFile(`read/ai-praxis/${file}.md`, 'utf8')
+  const title = text.split('\n')[0].replace(/^# /, '').trim()
+  return { title, intro, text, label: '实践笔记', date: '2026-12-28', url: seriesPath+'#s'+(i+1) }
+}))
+const seriesSection = `<section id="ai-praxis">${section('关于 AI 的理解',seriesPath,'连读四篇')}${series.map(row).join('')}</section>`
+
 function home() {
   return pathsHome() + `<div class="wrap">
+  ${seriesSection}
   <section class="feature">${section('延伸阅读','ideas.html','早期认识索引')}${row(topics)}</section>
   <section>${section('实践手记','ideas.html#notes','更多记录')}${notes.map(row).join('')}</section>
   <aside class="invitation"><h2>你的实践，有没有得出不同的结论？</h2>${action('contribute.html','分享实践与反例')}</aside></div>`
@@ -254,7 +268,7 @@ for (const dir of ['editions','read']) await mkdir(dir, {recursive:true})
 const save = (path,...args) => writeFile(path, page(...args,path).replace(/^ +$/gm, ''))
 await save('index.html','个人主页','index',personalHome(),author.intro)
 await save('projects.html','项目与作品','projects',`<div class="wrap">${heading('项目与作品','从一个想弄明白的问题开始。')}${projectList()}</div>`,'个人创作与研究项目')
-await save('writing.html','文章','writing',`<div class="wrap narrow">${heading('文章','记录实践中的发现、反例和仍在思考的问题。')}${writing.map(row).join('')}</div>`,'文章与实践手记')
+await save('writing.html','文章','writing',`<div class="wrap narrow">${heading('文章','记录实践中的发现、反例和仍在思考的问题。')}${seriesSection}<section>${section('其他文章')}${writing.map(row).join('')}</section></div>`,'文章与实践手记')
 await save('about.html','关于我','about',about(),author.intro)
 await save('praxis.html',book.title+' · 山水长卷','praxis',scrollHome(),'在山水间探索认识、方法与实践的联系。')
 await save('classic.html',book.title+' · 经典版','praxis',home(),'从基本认识、底层方法论与实践推演阅读 AI Praxis 个人白皮书。')
@@ -276,5 +290,5 @@ for (const edition of editions) {
   }
 }
 entries.push(...projects.map(project => ({title:project.name, url:project.href, label:project.kind, text:project.subtitle+' '+project.description})))
-await writeFile('assets/search.json',JSON.stringify([...indexEntries,...entries]))
+await writeFile('assets/search.json',JSON.stringify([...indexEntries,...series.map(({title,url,label,text}) => ({title,url,label,text})),...entries]))
 await writeFile('assets/mark.svg',mark.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#182b33'))

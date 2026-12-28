@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>木牛流马实验 01 · 先卸哪一袋</title>
+<style>*{box-sizing:border-box}body{overflow-wrap:anywhere}#choices button{white-space:nowrap}@media(max-width:460px){table{font-size:12px}#choices button{padding:4px 6px;margin:1px}}
+body{max-width:830px;margin:auto;padding:24px;color:#183e39;background:#f8f6ee;font:16px/1.65 system-ui}h1,h2{line-height:1.28}h2{font-size:20px;margin-top:30px}small,footer{color:#526560}article{background:#e3eee4;border-left:5px solid #147063;padding:14px}button,select{font:inherit;color:inherit;padding:6px 11px;border:1px solid #638077;background:transparent;border-radius:6px;margin:4px;cursor:pointer}button.on{background:#15554c;color:white}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px 2px;border-bottom:1px solid #cad0c7}th:first-child,td:first-child{text-align:left}svg,input{width:100%;accent-color:#186354}svg{display:block}.bad{color:#a33a16}p{margin:10px 0}footer{margin-top:22px;border-top:1px solid;padding-top:12px}@media(max-width:520px){body{padding:14px;font-size:14px}h1{font-size:25px}}
+</style>
+<small>木牛流马　/　独轮载具假说　/　静力实验 01</small>
+<h1>同一辆车，先卸哪一袋？</h1>
+<p>试想两袋货沿途分两站卸下。希望人始终只需上托车把，并让最费力一刻的托力尽量小。允许改变货架位置和卸货次序，先不改车体。</p>
+<article id="result"></article>
+<p><button onclick="el('err').value=2;set(-9,0)">看误差 ±2 厘米的优胜者</button><button onclick="el('err').value=5;set(-9,0);stage=0;draw()">用 ±5 厘米挑战同一方案</button></p><h2>逐步回放卸货</h2>
+<div id="stage"><button>满载</button><button>卸掉第一袋</button><button>空车</button></div>
+<svg viewBox="0 0 600 174" role="img" aria-label="单轮车侧视，左为前方，右为车把"><g stroke="#21443c" stroke-width="5"><circle cx="220" cy="128" r="33" fill="none"/><path d="M220 128V90M35 90H560M10 163H589"/></g><g id="bags"></g><g fill="#183e39" font-size="16"><text x="220" y="134" text-anchor="middle">轴</text><text x="304" y="116" text-anchor="middle">车体重心</text><path d="M300 80l-6 9h12Z"/><text x="540" y="115" text-anchor="middle">车把</text><text id="force" x="580" y="23" text-anchor="end"/></g></svg>
+<div id="order"><button>先卸前袋</button><button>先卸后袋</button></div>
+<label>货架整体移动　<b id="shift"></b><input type="range" id="rail" min="-20" max="20" value="0"></label>
+<label>每袋重心位置误差 ±<select id="err"><option>0</option><option selected>2</option><option>5</option></select>厘米</label>
+<table><thead><tr><th>卸货阶段</th><th>车把托力范围（公斤力）</th></tr></thead><tbody id="ranges"></tbody></table>
+<h2>让机器把 82 种组合都算一遍</h2>
+<p>每行点“试看”可回放。负值表示需要向下压，直接淘汰。所有数值都来自下面的假设。</p>
+<table><thead><tr><th>方案</th><th>移动</th><th>最小</th><th>最大</th><th></th></tr></thead><tbody id="choices"></tbody></table>
+<h2>下一轮，先测一个能推翻模型的数</h2>
+<p>用直尺、支点和小配重做缩比桌面试验。按长度 1∶5、质量 1∶100，支点到手柄 20 厘米，空架 40 克，重心在支点后 5 厘米，两袋各 80 克。在手柄处用秤支撑，保持尺水平，空架应读 10 克。</p>
+<article id="test"></article>
+<p>读数超出预测范围和秤的误差时，先复测空架重心与实际支点距离，再重算排名。即使读数吻合，也只验证这一种静止状态。</p>
+<footer>计算假设　轮轴为零，向车把为正。车把在 100 厘米，车体 4 千克、重心 +25 厘米。前后袋各 8 千克，初始位置 −20、+30 厘米。托力（公斤力）＝（4×25＋各剩余袋的质量乘位置之和）÷100。货架质量忽略，整厘米移动，允许 ±20 厘米。只比较三个静止状态，未模拟卸货过程、侧翻、坡道、牵引力或结构强度。这是假设设计，不是史实复原或实车操作建议。</footer>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>n.toFixed(2),move=d=>d?(d>0?'后':'前')+Math.abs(d)+' cm':'原位';
+let order=1,stage=1;
+function calc(d,o){
+ const e=+el('err').value,all=[-20+d,30+d],rows=[all,[all[1-o]],[]].map(xs=>{
+ let m=100+8*xs.reduce((s,x)=>s+x,0),b=8*xs.length*e;
+ return {xs,l:(m-b)/100,h:(m+b)/100}});
+ return {d,o,rows,l:Math.min(...rows.map(r=>r.l)),h:Math.max(...rows.map(r=>r.h))}}
+function set(d,o){el('rail').value=d;order=o;stage=1;draw()}
+function draw(){
+ let a=calc(+el('rail').value,order),r=a.rows[stage],pool=[];
+ for(let d=-20;d<=20;d++)for(let o of [0,1])pool.push(calc(d,o));
+ let valid=pool.filter(v=>v.l>=0).sort((a,b)=>a.h-b.h),best=valid[0],base=calc(0,0),t=best.rows[1];
+ el('result').innerHTML='原位先卸后袋，剩下的前袋会让车把上翘。改为<b>把货架往前移 '+(-best.d)+' 厘米后装货，先卸前袋</b>，最坏托力从原位先卸前袋的 '+fmt(base.h)+' 降到 <b>'+fmt(best.h)+' 公斤力</b>，降低 '+Math.round(100*(1-best.h/base.h))+'%。';
+ el('shift').textContent=move(a.d);
+ for(let [id,k] of [['order',order],['stage',stage]])Array.from(el(id).children).forEach((b,i)=>{b.className=i===k?'on':'';b.onclick=()=>{if(id==='order')order=i;else stage=i;draw()}});
+ el('bags').innerHTML=r.xs.map(x=>'<g transform="translate('+(220+3.2*x)+' 37)"><rect x="-44" width="88" height="50" rx="9" fill="#b76635"/><text y="31" fill="white" text-anchor="middle">'+(x>0?'+':'')+x+' cm</text></g>').join('');
+ el('force').textContent='托力 '+fmt(r.l)+' 至 '+fmt(r.h)+' 公斤力';
+ el('ranges').innerHTML=a.rows.map((v,i)=>'<tr class="'+(v.l<0?'bad':'')+'"><td>'+(stage===i?'● ':'')+['满载','剩一袋','空车'][i]+'</td><td>'+fmt(v.l)+' 至 '+fmt(v.h)+(v.l<0?'　需下压风险':'')+'</td></tr>').join('');
+ el('choices').innerHTML=[calc(0,1),base,valid.find(v=>v.o===1),best].map(v=>'<tr class="'+(v.l<0?'bad':'')+'"><td>先卸'+(v.o?'后':'前')+'袋</td><td>'+move(v.d)+'</td><td>'+fmt(v.l)+'</td><td>'+fmt(v.h)+'</td><td><button onclick="set('+v.d+','+v.o+')">试看</button></td></tr>').join('');
+ el('test').textContent='按当前最优组合，只留后袋，放在支点后 '+(t.xs[0]/5).toFixed(1)+' 厘米处。允许位置误差 ±'+(+el('err').value/5)+' 厘米。预测秤读数为 '+fmt(t.l*10)+' 至 '+fmt(t.h*10)+' 克。';
+}
+el('rail').oninput=el('err').onchange=draw;draw()
+</script></html>
