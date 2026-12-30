@@ -317,7 +317,7 @@ function present(id){
     const key=id.slice(7),item=records[key]
     html='<small>山巅孤亭 · 演进记录</small><h2>'+item.heading+'</h2><div class="prose">'+item.body+'</div><a class="to-text" href="history.html#'+key+'">查看完整演进记录 ↗</a>'
   }else if(id==='directory'){
-    html='<small>AI Praxis · 个人白皮书</small><h2>三篇目录</h2><div class="branches">'+regions.map(([name,,keys],i)=>route('region'+i,name+' · '+keys.split(' ').length+' 节')).join('')+'</div><a class="to-text" href="writing.html#ai-praxis">关于 AI 的理解 · 四篇实践笔记 ↗</a>'
+    html='<small>AI Praxis · 个人白皮书</small><h2>三篇目录</h2><div class="branches">'+regions.map(([name,,keys],i)=>route('region'+i,name+' · '+keys.split(' ').length+' 节')).join('')+'</div><a class="to-text" href="writing.html#ai-praxis">关于 AI 的理解 · 五篇实践笔记 ↗</a>'
   }else if(region){
     const [name,question,ids]=region
     html='<small>长卷导读</small><h2>'+name+'</h2><p>'+question+'</p><div class="branches">'+
