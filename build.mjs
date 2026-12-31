@@ -135,13 +135,14 @@ const series = await Promise.all([
   ['02-personal-runtime', '一次叫停之后，个人 AI 要留下哪些记录，才能在下一次任务里用上它？'],
   ['03-wooden-ox', '试着改变两袋货的卸货顺序，看看人需要用多大的力托住车把。'],
   ['04-Delegating-to-AI', '给计时器加一个关闭按钮，能找回修改前的版本吗？一次验收让我重新想了想，怎样把任务交给 AI。'],
-  ['05-benchmark', '32 组实验做完了 15 组。我想知道的是，凭什么决定继续做第 16 组？', '2026-12-30']
+  ['05-benchmark', '32 组实验做完了 15 组。我想知道的是，凭什么决定继续做第 16 组？', '2026-12-30'],
+  ['06-methods', '上一次我希望 AI 先问我，下一次我却希望它先别问。两次之间，究竟缺了什么？', '2026-12-31']
 ].map(async ([file, intro, date = '2026-12-28'], i) => {
   const text = await readFile(`read/ai-praxis/${file}.md`, 'utf8')
   const title = text.split('\n')[0].replace(/^# /, '').trim()
   return { title, intro, text, label: '实践笔记', date, url: seriesPath+'#s'+(i+1) }
 }))
-const seriesSection = `<section id="ai-praxis">${section('关于 AI 的理解',seriesPath,'连读五篇')}${series.map(row).join('')}</section>`
+const seriesSection = `<section id="ai-praxis">${section('关于 AI 的理解',seriesPath,'连读六篇')}${series.map(row).join('')}</section>`
 
 function home() {
   return pathsHome() + `<div class="wrap">

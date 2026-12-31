@@ -1,7 +1,7 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让 AI 做成我想做的事 · 五篇实践笔记</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>让 AI 做成我想做的事 · 六篇实践笔记</title>
 <style>
 *{box-sizing:border-box}html{scroll-padding-top:65px}body{margin:0;background:#faf8f1;color:#202f2c;font:17px/1.95 system-ui,sans-serif}header,main,nav div,footer{width:min(740px,90%);margin:auto}header{padding:68px 0 40px}b,small,footer{font:600 13px/1.6 system-ui;color:#9e4c29;letter-spacing:.08em}h1,h2,.hero{font-family:Songti SC,STSong,serif;line-height:1.36;text-wrap:balance}.hero{font-size:clamp(35px,6vw,54px);margin:22px 0 16px;font-weight:800}header p{margin:0;color:#58615c}nav{background:#15473f;position:sticky;top:0;z-index:2}nav div{display:flex;justify-content:space-between}nav a{color:#fff8e6;text-decoration:none;font-size:15px;padding:12px 0}a{color:#116359;text-underline-offset:5px}section{padding:55px 0 45px;border-bottom:1px solid #c5c8bd}h1{font-size:clamp(29px,5vw,40px);margin:.6em 0}h2{font-size:1.44em;margin:2em 0 .65em;color:#18483e}p{margin:1em 0}strong{color:#0f584b}li{margin:.65em 0}ul,ol{padding-left:1.4em}table{border-collapse:collapse;font-size:.92em;width:100%;line-height:1.7}td,th{border-bottom:1px solid #cad3c9;text-align:left;vertical-align:top;padding:12px 10px}th{background:#e3ebe2}td:first-child{width:25%;font-weight:bold}blockquote{border-left:4px solid #b46740;margin:24px 0;padding:4px 24px;background:#f3eee2}summary{cursor:pointer;color:#fff;background:#185248;padding:14px 18px;border-radius:6px}iframe{display:block;width:100%;border:0;height:780px}footer{padding:40px 0 70px}@media(max-width:540px){body{font-size:16px}nav a{font-size:13px}header{padding:40px 0 28px}td,th{padding:9px 6px}section{padding-top:34px}h2{font-size:1.3em}}@media print{nav,details{display:none}section{break-before:page}#s1{break-before:auto}}
-section{overflow-wrap:anywhere}nav div{gap:10px;overflow-x:auto}nav a{white-space:nowrap}@media(max-width:420px){nav div{width:96%;gap:6px}nav a{font-size:clamp(11px,3.3vw,13px);white-space:nowrap;letter-spacing:-.03em}blockquote{padding:4px 14px}}</style><header><small><a href="../../praxis.html">← AI Praxis</a>　<a href="../../writing.html#ai-praxis">文章目录</a></small><br><small>人机协作　 /　实践笔记　　2026.12.28 — 12.30</small><div class="hero">让 AI 做成我想做的事</div><p>从一次没传到下游的撤销决定，走到一辆还没造出来的车，再回头看怎样才算把事情办好。</p></header><nav><div><a href="#s1">01 能力边界</a><a href="#s2">02 个人 AI</a><a href="#s3">03 木牛流马</a><a href="#s4">04 委托 AI</a><a href="#s5">05 验收</a></div></nav><main><section id="s1"><b>01　/　使用 AI</b><h1 id="为什么别人的-ai-好像比我的强">为什么别人的 AI 好像比我的强？</h1>
+section{overflow-wrap:anywhere}nav div{gap:10px;overflow-x:auto}nav a{white-space:nowrap}@media(max-width:420px){nav div{width:96%;gap:6px}nav a{font-size:clamp(11px,3.3vw,13px);white-space:nowrap;letter-spacing:-.03em}blockquote{padding:4px 14px}}#s6 td:first-child{width:47%;font-weight:400}nav a:focus-visible{outline:2px solid white;outline-offset:-2px}@media(max-width:510px){nav div{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav a{padding:4px 0;text-align:center;font-size:13px;line-height:1.6}html{scroll-padding-top:68px}}</style><header><small><a href="../../praxis.html">← AI Praxis</a>　<a href="../../writing.html#ai-praxis">文章目录</a></small><br><small>人机协作　 /　实践笔记　　2026.12.28 — 12.31</small><div class="hero">让 AI 做成我想做的事</div><p>从一次没传到下游的撤销决定，走到一辆还没造出来的车，再回头看怎样才算把事情办好。</p></header><nav><div><a href="#s1">01 能力边界</a><a href="#s2">02 个人 AI</a><a href="#s3">03 木牛流马</a><a href="#s4">04 委托 AI</a><a href="#s5">05 验收</a><a href="#s6">06 求解方法</a></div></nav><main><section id="s1"><b>01　/　使用 AI</b><h1 id="为什么别人的-ai-好像比我的强">为什么别人的 AI 好像比我的强？</h1>
 <p>我只说了一句话，AI 就做出了一段让我很惊喜的肩部训练演示。可我花了很长时间，反复修改一份教 AI 做事的 Skill，还是得亲自盯着它哪里又做错了。</p>
 <p>我一直想知道，手上这套 AI 究竟能帮我做多少事。还有多少愿望，其实已经可以实现，只是我还不知道怎么把它们交出去？</p>
 <h2 id="一句话里藏了多少工作">一句话里藏了多少工作</h2>
@@ -431,4 +431,48 @@ el(&#x27;rail&#x27;).oninput=el(&#x27;err&#x27;).onchange=draw;draw()
 <p>等到收尾，我想再拿出开工时那两个例子，看看交到手里的东西究竟怎样。如果中途发现题出错了，就把旧题也留下来，写清楚哪条事实使我们改了主意。尤其要让我看见，按照原来的约定，这次到底做到了哪一步。</p>
 <p>下次再看到“15 组已完成”，我希望自己能追问一句。</p>
 <p><strong>把你决定继续做第 16 组时，手上已经有的证据给我看看。</strong></p>
+</section>
+<section id="s6">
+<b>06　/　求解方法　·　2026.12.31</b>
+<h1>一种方法做完了，下一步能拿它做什么？</h1>
+<p>上篇写到那批长时间运行的实验。我想在另一个会话看一眼进度，又不打断正在干活的 AI。</p>
+<p>AI 很快有了主意。它要给我做一个独立的只读网页，告诉我正在试什么，哪条路走不通了，下一步打算干什么。</p>
+<p>我叫住了它。我想在同一个项目里另开一个会话，输入一个命令，先看一段简报，有兴趣再展开。它还没问过我希望怎么看，就替我选好了网页。</p>
+<p>后来我把用途讲得更清楚了。我想从旁边看清整个过程，回头能追查工作流在哪一步出了问题。AI 又把一道选择题交给了我。记录到研究步骤就够了，还是要细到每次调用工具、运行命令？</p>
+<p>这次我反倒希望它先别问我。</p>
+<h2>同样是问一句，为什么这回可以省？</h2>
+<p>我在哪儿看，用它判断什么，AI 能帮我想出几种可能，很难从一条运行日志里读出我的偏好。</p>
+<p>可要知道记录得够不够细，手上就有一道试题。一条命令跑了三个样本，中间一个失败，整条命令却正常退出。先把命令记录给一个没见过答案的人，他能找出哪个样本失败了吗？再把样本输出给他看看。差别就能告诉我们，为了追到这一次失败，记录至少要留到哪里。</p>
+<p>如果留得更细会增加开销，或者多收集了我不愿意留下的内容，再把这笔取舍交给我。到那时，我知道自己在选什么了。</p>
+<p><strong>头一次缺的是我的选择。第二次缺的是一次调查。</strong> 如果我只教 AI「行动前先问我」，它很可能改好了前一个问题，又把后一个问题做得更糟。</p>
+<h2>换一件想拿到的东西</h2>
+<p>后来我和 AI 做了一道纸面练习。假设一家出版社手里只有古籍识别出来的文字，还没拿到原图。以往抽查的大多是横排，竖排几乎没查。</p>
+<p>如果编辑问「这本书能付印了吗」，我希望它明确说，眼前的材料还不够。哪怕这几页横排的字全对了，也无法据此排除竖排漏行、注疏错位的问题。</p>
+<p>如果编辑问「下一批先去找哪些原图」，同样这些材料，已经能帮上忙了。可以先补竖排的代表页，留几页横排作对照。还可以从文字里找出疑似漏行的段落，给采集人员一张查找清单。</p>
+<p>两张清单也有区别。第一张帮助我们补上没看过的地方，第二张帮助我们尽快追查几个疑点。拿第二张清单查出来的错误比例，去估计整本书有多少错字，恐怕又要出问题。</p>
+<p>我开始习惯把一种方法从两头看。</p>
+<p><strong>动手以前，要有什么，它才使得上劲？做完以后，谁拿到什么，可以放心地做哪一个决定？</strong></p>
+<h2>我试着给方法记一份小档案</h2>
+<p>有时我只需要写下两三项。有时一项要反复使用，得多留一点。</p>
+<table>
+<tr><th>使用以前看什么</th><th>做完以后看什么</th></tr>
+<tr><td>目标和成功标准清楚了吗</td><td>留下的是一个设想、一件实物，还是一项判断</td></tr>
+<tr><td>问题的结构和已有知识清楚多少</td><td>谁能用它做什么决定</td></tr>
+<tr><td>手上的材料可信、够用吗</td><td>做到了样品、可运行，还是实际用过</td></tr>
+<tr><td>多久能看到反馈，能分出好坏吗</td><td>证据支持到哪里，还有什么未知</td></tr>
+<tr><td>做错了能撤回吗，代价多大</td><td>换一批材料，哪些结论还成立</td></tr>
+<tr><td>工具、时间和权限够吗</td><td>别人拿到它能复查、能接着做吗</td></tr>
+<tr><td>所依赖的旧结果现在还有效吗</td><td>谁承担后续成本，有什么副作用</td></tr>
+</table>
+<p>两列可以各自读。对我来说，最有意思的地方是把前一种方法的右栏，放到后一种方法的左栏旁边。</p>
+<p>比如，提出三种看进度的办法，交给我选择，已经很有用了。交给一个准备比较三种办法的人，他还要知道，拿哪一次失败来试，三种办法各自应该看见什么。再交给准备把它装进日常环境的人，他还要知道，实际加载的是哪一版，旧功能有没有受影响，出了问题怎么退回来。</p>
+<p>同一份好方案，到了不同的人手上，离够用还差不同的东西。</p>
+<h2>我想先看清楚其中的一次</h2>
+<p>我曾和 AI 讨论过很久，怎样让它连续做一项需要很长时间的研究。我们画过好几种循环。做一次，得到反馈，修正认识，再做一次。</p>
+<p>可下一回谈起这个问题时，我仍然得提醒它，先看看其中的一次做得怎么样。</p>
+<p>现在我会挑出一次具体的决定来查。假如在那一次就选错了该问谁，先改那一次。假如那一次已经查清楚，下一次却又从头问起，再去看那条认识留在了哪里。还有一种更麻烦的情况，每一次都做成了，合起来仍然帮不上最初想做的事。</p>
+<p>我不想让 AI 每次替我填完上面的表。我更愿意下次打开一个新会话时，看到它拿着上次留下的那个失败样本，已经试过了两种记录办法。</p>
+<p>到那时它再问我，愿不愿意为了找回中间那个失败，多留下一份记录。这个问题，我愿意答。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://conceptbase.sourceforge.net/mjf/ralyteacutej-2006-107.pdf#page=8">情境方法工程中的方法片段</a>给了我一个看方法适用条件的角度。<a href="https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf">NASA 系统工程手册</a>让我注意到，检查一件东西合不合规格，和确认它在真实环境里能不能满足需要，要分别去做。上面这份小档案是我们在这次实践中试着整理的，还会继续改。</p>
 </section></main><footer>实践笔记　 ·　 <a href="#s1">回到第一篇 ↑</a></footer></html>
